@@ -185,19 +185,29 @@ class VerificationResult:
 
 ---
 
-## 10. 环境与命令（重要，能省下重复排查）
+## 10. 环境与命令
 
-- `pyproject.toml` 要求 **Python ≥ 3.10**，但当前机器系统 Python 是 **3.9.6**，且**没有安装 `uv`**（项目文档推荐的 `uv run pytest` 不可用）。
-- 现有权宜方案：工作区内已创建临时虚拟环境 `.venv-test`（不应进版本管理）。
-- **测试命令必须带 PATH 前缀**：
+- **Python 3.12.13 + `uv` 0.11.30 已配好**，虚拟环境在项目内 `.venv`（`uv sync` 生成，已 gitignore）。`pyproject.toml` 要求 Python ≥ 3.10，运行时依赖为空，开发依赖只有 `pytest` 与 `ruff`（声明在 `[dependency-groups] dev`）。
+- **常规命令**：
 
   ```bash
-  PATH="$PWD/.venv-test/bin:$PATH" .venv-test/bin/python -m pytest tests -q
+  uv sync                        # 同步环境（含 dev 依赖）
+  uv run pytest tests -q         # 全量测试
+  uv run ruff check pico tests scripts
+  uv run pico "task"             # 跑一次任务
   ```
 
-  原因：`tests/test_allowed_tools.py` 的 benchmark 任务里，验证命令要调用 `python`；不加 PATH 前缀会因为找不到 `python` 而误报失败——这不是代码问题。
-- 最近一次全量结果：**156 passed**（既有 134 + 新增 22）。
-- **当前目录不是 git 仓库**（`git status` 报 not a git repository），因此无法用 diff 审查；如需按 diff 走读，需要先 `git init` 并建立基线提交。
+- **若 `uv run` 因缓存目录不可写而失败**，可以直接用项目内解释器，**但必须把 `.venv/bin` 加到 PATH**：
+
+  ```bash
+  PATH="$PWD/.venv/bin:$PATH" .venv/bin/python -m pytest tests -q
+  ```
+
+  原因：`tests/test_allowed_tools.py` 里有一个 benchmark 任务的验证命令调用裸 `python`。不加 PATH 前缀时，那个用例会因为找不到 `python` 而失败（报 1 failed / 155 passed）——这不是代码问题。`uv run pytest` 自己会处理 PATH，所以不需要前缀。
+
+- 最近一次全量结果：**156 passed**（既有 134 + 验证模块 22），Python 3.12 下全绿。
+- **已知的 lint 现状**：装的是 ruff 0.16.2，而 `pyproject.toml` 只约束 `>=0.4.4`，新版默认规则集大幅扩张，因此 `ruff check` 在存量代码上报约 91 个问题（I001 / BLE001 / SIM117 / DTZ005 等），**属于 ruff 版本漂移，不是本次改造引入的回归**。项目没有 `[tool.ruff]` 配置。是否要固定规则集或清理存量问题，属于未定的项目标准决策，不要顺手改动。
+- **版本管理**：已是 git 仓库，`main` 分支。约定是**只做本地提交，不主动 push**；推送远程必须由用户显式指示。改造按阶段一提交，便于用 `git show HEAD` 逐阶段走读。
 
 ---
 

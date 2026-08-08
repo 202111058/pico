@@ -7,6 +7,7 @@ Composite 组合与短路、结果不可变与序列化、证据裁剪、安全�
 
 import os
 import subprocess
+from dataclasses import FrozenInstanceError
 
 import pytest
 
@@ -34,7 +35,7 @@ def test_verification_result_defaults_and_immutability():
     result = VerificationResult(passed=False, reason="command_failed", evidence="boom")
 
     assert result.retryable is True
-    with pytest.raises(Exception):
+    with pytest.raises(FrozenInstanceError):
         result.passed = True
 
 
