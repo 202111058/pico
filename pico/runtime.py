@@ -23,6 +23,7 @@ from .security import REDACTED_VALUE
 from .session_store import SessionStore
 from .tool_context import ToolContext
 from .tool_executor import ToolExecutor
+from .verification import NoOpVerifier
 from . import tools as toolkit
 from .workspace import IGNORED_PATH_NAMES, MAX_HISTORY, WorkspaceContext, clip, now
 
@@ -68,6 +69,8 @@ class Pico:
         secret_env_names=None,
         feature_flags=None,
         allowed_tools=None,
+        verifier=None,
+        max_verification_attempts=2,
     ):
         self.model_client = model_client
         self.workspace = workspace
@@ -86,6 +89,11 @@ class Pico:
             self.feature_flags.update({str(key): bool(value) for key, value in feature_flags.items()})
         self.allowed_tools = self._normalize_allowed_tools(allowed_tools)
         self.run_store = run_store or RunStore(Path(workspace.repo_root) / ".pico" / "runs")
+        # Runtime Verifier：默认 NoOpVerifier 保持旧行为兼容（模型说完成就算完成）。
+        # 只有显式传入 CommandVerifier / CompositeVerifier 时才启用环境验证。
+        self.verifier = verifier if verifier is not None else NoOpVerifier()
+        # 验证预算：Candidate Final 验证失败后最多重试几次，超过即终止。
+        self.max_verification_attempts = int(max_verification_attempts)
         self.session = session or {
             "id": datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6],
             "created_at": now(),
@@ -566,6 +574,14 @@ class Pico:
             "durable_rejections": list(self.last_durable_rejections),
             "durable_superseded": list(self.last_durable_superseded),
             "redacted_env": self.detected_secret_env_summary(),
+            "verifier": {
+                "name": getattr(self.verifier, "name", ""),
+                "max_verification_attempts": self.max_verification_attempts,
+                "verification_attempts": task_state.verification_attempts,
+                "verification_status": task_state.verification_status,
+                "last_verification_reason": task_state.last_verification_reason,
+                "verification_recoveries": task_state.verification_recoveries,
+            },
         }
 
     def tool_example(self, name):

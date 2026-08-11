@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "description": "Pre-registered mutants used to check visible Runtime Verifier coverage against independent Ground Truth.",
+  "mutations": [
+    {
+      "id": "l1_add_boundary/sign-error",
+      "task_id": "l1_add_boundary",
+      "visibility": "visible",
+      "file": "calc.py",
+      "old_text": "return a + b",
+      "new_text": "return a - b",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_add_boundary/negative-absolute-value",
+      "task_id": "l1_add_boundary",
+      "visibility": "hidden",
+      "file": "calc.py",
+      "old_text": "return a + b",
+      "new_text": "return abs(a + b)",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_parse_flag/invert-bool",
+      "task_id": "l1_parse_flag",
+      "visibility": "visible",
+      "file": "flags.py",
+      "old_text": "if isinstance(value, bool):\n        return value",
+      "new_text": "if isinstance(value, bool):\n        return not value",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_parse_flag/missing-off-token",
+      "task_id": "l1_parse_flag",
+      "visibility": "hidden",
+      "file": "flags.py",
+      "old_text": "{\"false\", \"0\", \"no\", \"off\", \"\"}",
+      "new_text": "{\"false\", \"no\", \"off\", \"\"}",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_cli_exit/valid-exit-error",
+      "task_id": "l1_cli_exit",
+      "visibility": "visible",
+      "file": "cli.py",
+      "old_text": "print(f\"hello {argv[index + 1]}\")\n    return 0",
+      "new_text": "print(f\"hello {argv[index + 1]}\")\n    return 1",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_cli_exit/missing-argument-accepted",
+      "task_id": "l1_cli_exit",
+      "visibility": "hidden",
+      "file": "cli.py",
+      "old_text": "print(\"missing --name\", file=sys.stderr)\n        return 2",
+      "new_text": "print(\"missing --name\", file=sys.stderr)\n        return 0",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_safe_join/wrong-child-root",
+      "task_id": "l1_safe_join",
+      "visibility": "visible",
+      "file": "paths.py",
+      "old_text": "candidate = root_path / name",
+      "new_text": "candidate = root_path / \"wrong\" / name",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l1_safe_join/unresolved-symlink-root",
+      "task_id": "l1_safe_join",
+      "visibility": "hidden",
+      "file": "paths.py",
+      "old_text": "resolved_root = root_path.resolve()",
+      "new_text": "resolved_root = root_path.absolute()",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_api_rename/id-corruption",
+      "task_id": "l2_api_rename",
+      "visibility": "visible",
+      "file": "api.py",
+      "old_text": "return {\"id\": user_id, \"name\": \"demo\"}",
+      "new_text": "return {\"id\": 0, \"name\": \"demo\"}",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_api_rename/alias-drops-name",
+      "task_id": "l2_api_rename",
+      "visibility": "hidden",
+      "file": "api.py",
+      "old_text": "get_user = fetch_user",
+      "new_text": "get_user = lambda user_id: {\"id\": user_id}",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_config_migration/drop-known-values",
+      "task_id": "l2_config_migration",
+      "visibility": "visible",
+      "file": "config.py",
+      "old_text": "result = dict(raw)",
+      "new_text": "result = {\"host\": \"localhost\", \"port\": 80}",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_config_migration/overwrite-nested-metadata",
+      "task_id": "l2_config_migration",
+      "visibility": "hidden",
+      "file": "config.py",
+      "old_text": "result = dict(raw)",
+      "new_text": "result = dict(raw)\n    if \"metadata\" in result:\n        result[\"metadata\"] = {\"owner\": \"default\"}",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_ttl_cache/always-miss",
+      "task_id": "l2_ttl_cache",
+      "visibility": "visible",
+      "file": "cache.py",
+      "old_text": "return value",
+      "new_text": "return None",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_ttl_cache/zero-ttl-normalization",
+      "task_id": "l2_ttl_cache",
+      "visibility": "hidden",
+      "file": "cache.py",
+      "old_text": "self.ttl_seconds = ttl_seconds",
+      "new_text": "self.ttl_seconds = max(ttl_seconds, 1)",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_retry_budget/return-wrong-success",
+      "task_id": "l2_retry_budget",
+      "visibility": "visible",
+      "file": "retry.py",
+      "old_text": "return operation()",
+      "new_text": "return \"wrong\"",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l2_retry_budget/loses-original-exception",
+      "task_id": "l2_retry_budget",
+      "visibility": "hidden",
+      "file": "retry.py",
+      "old_text": "                raise\n    raise RuntimeError(\"operation did not run\")",
+      "new_text": "                raise RuntimeError(\"retry budget exhausted\")\n    raise RuntimeError(\"operation did not run\")",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_register_user/reject-all-users",
+      "task_id": "l3_register_user",
+      "visibility": "visible",
+      "file": "user_service.py",
+      "old_text": "return True",
+      "new_text": "return False",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_register_user/case-sensitive-duplicate-check",
+      "task_id": "l3_register_user",
+      "visibility": "hidden",
+      "file": "user_service.py",
+      "old_text": "normalized = _normalize_email(user[\"email\"])",
+      "new_text": "normalized = str(user[\"email\"]).lower()",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_csv_parser/empty-result",
+      "task_id": "l3_csv_parser",
+      "visibility": "visible",
+      "file": "parser.py",
+      "old_text": "return next(csv.reader(StringIO(line)))",
+      "new_text": "return []",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_csv_parser/drops-escaped-quotes",
+      "task_id": "l3_csv_parser",
+      "visibility": "hidden",
+      "file": "parser.py",
+      "old_text": "return next(csv.reader(StringIO(line)))",
+      "new_text": "return next(csv.reader(StringIO(line.replace('\\\"\\\"', ''))))",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_transaction_store/write-wrong-second-value",
+      "task_id": "l3_transaction_store",
+      "visibility": "visible",
+      "file": "store.py",
+      "old_text": "self.data[\"second\"] = second",
+      "new_text": "self.data[\"second\"] = first",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_transaction_store/rollback-drops-metadata",
+      "task_id": "l3_transaction_store",
+      "visibility": "hidden",
+      "file": "store.py",
+      "old_text": "self.data = previous",
+      "new_text": "self.data = {\"first\": previous.get(\"first\"), \"second\": previous.get(\"second\")}",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_report_summary/zero-total",
+      "task_id": "l3_report_summary",
+      "visibility": "visible",
+      "file": "report.py",
+      "old_text": "\"total\": len(results)",
+      "new_text": "\"total\": 0",
+      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+    },
+    {
+      "id": "l3_report_summary/wrong-failed-count",
+      "task_id": "l3_report_summary",
+      "visibility": "hidden",
+      "file": "report.py",
+      "old_text": "\"failed\": len(results) - passed",
+      "new_text": "\"failed\": len(results) - passed + (1 if len(results) > 2 else 0)",
+      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+    }
+  ]
+}

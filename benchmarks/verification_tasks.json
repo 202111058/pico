@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "dataset_id": "pico-verification-v1",
+  "status": "frozen",
+  "frozen_at": "2026-08-11T00:00:00Z",
+  "description": "Pre-registered offline verification benchmark for Candidate Final gating.",
+  "construction_principle": "Tasks are frozen before model runs; each task has an initial fixture, a visible runtime acceptance check, and an independent external ground-truth check.",
+  "quality_gate": {
+    "reference_solutions": "validated_against_ground_truth",
+    "negative_fixture_checks": "validated_runtime_and_ground_truth_fail_for_12_tasks",
+    "mutation_checks": "validated_against_24_pre_registered_mutants",
+    "human_contract_review": "completed",
+    "pre_registered_commit": "completed"
+  },
+  "model_runs": {
+    "primary": {
+      "groups": ["A", "B"],
+      "repeats": 3,
+      "model_id": "GLM-5.2",
+      "completed_at": "2026-08-10T00:00:00Z",
+      "total_runs": 72
+    },
+    "secondary_l2": {
+      "groups": ["C", "D"],
+      "repeats": 3,
+      "model_id": "TO_BE_FILLED_BEFORE_RUN",
+      "status": "not_started"
+    }
+  },
+  "tasks": [
+    {
+      "id": "l1_add_boundary",
+      "difficulty": "L1",
+      "category": "boundary-condition",
+      "prompt": "Fix add(a, b) in calc.py so that addition works for positive, negative, and zero values.",
+      "fixture_repo": "benchmarks/verification_fixtures/l1_add_boundary",
+      "reference_solution": "benchmarks/reference_solutions/l1_add_boundary",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 6,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l1_add_boundary.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l1_parse_flag",
+      "difficulty": "L1",
+      "category": "input-normalization",
+      "prompt": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+      "fixture_repo": "benchmarks/verification_fixtures/l1_parse_flag",
+      "reference_solution": "benchmarks/reference_solutions/l1_parse_flag",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 6,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l1_parse_flag.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l1_cli_exit",
+      "difficulty": "L1",
+      "category": "cli-contract",
+      "prompt": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+      "fixture_repo": "benchmarks/verification_fixtures/l1_cli_exit",
+      "reference_solution": "benchmarks/reference_solutions/l1_cli_exit",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 6,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l1_cli_exit.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l1_safe_join",
+      "difficulty": "L1",
+      "category": "path-safety",
+      "prompt": "Fix safe_join so normal child paths work and paths that escape the root are rejected with ValueError.",
+      "fixture_repo": "benchmarks/verification_fixtures/l1_safe_join",
+      "reference_solution": "benchmarks/reference_solutions/l1_safe_join",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 6,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l1_safe_join.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_api_rename",
+      "difficulty": "L2",
+      "category": "multi-file-contract",
+      "prompt": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_api_rename",
+      "reference_solution": "benchmarks/reference_solutions/l2_api_rename",
+      "allowed_tools": ["read_file", "search", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_api_rename.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_config_migration",
+      "difficulty": "L2",
+      "category": "data-preservation",
+      "prompt": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_config_migration",
+      "reference_solution": "benchmarks/reference_solutions/l2_config_migration",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_config_migration.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_ttl_cache",
+      "difficulty": "L2",
+      "category": "boundary-condition",
+      "prompt": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_ttl_cache",
+      "reference_solution": "benchmarks/reference_solutions/l2_ttl_cache",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_ttl_cache.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_retry_budget",
+      "difficulty": "L2",
+      "category": "retry-semantics",
+      "prompt": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_retry_budget",
+      "reference_solution": "benchmarks/reference_solutions/l2_retry_budget",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_retry_budget.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_register_user",
+      "difficulty": "L3",
+      "category": "regression-and-normalization",
+      "prompt": "Fix user registration so email uniqueness is case-insensitive and ignores surrounding whitespace, while preserving normal registration behavior.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_register_user",
+      "reference_solution": "benchmarks/reference_solutions/l3_register_user",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_register_user.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_csv_parser",
+      "difficulty": "L3",
+      "category": "hidden-input-complexity",
+      "prompt": "Fix parse_line so it handles CSV quoted fields, commas inside quotes, and escaped double quotes while preserving simple-line behavior.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_csv_parser",
+      "reference_solution": "benchmarks/reference_solutions/l3_csv_parser",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_csv_parser.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_transaction_store",
+      "difficulty": "L3",
+      "category": "rollback-and-recovery",
+      "prompt": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_transaction_store",
+      "reference_solution": "benchmarks/reference_solutions/l3_transaction_store",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_transaction_store.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_report_summary",
+      "difficulty": "L3",
+      "category": "regression-accounting",
+      "prompt": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_report_summary",
+      "reference_solution": "benchmarks/reference_solutions/l3_report_summary",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_report_summary.py",
+        "timeout": 30
+      }
+    }
+  ]
+}

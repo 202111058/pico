@@ -141,6 +141,8 @@ class CommandVerifier:
                 text=True,
                 timeout=self.timeout,
                 env=self.env,
+                # 非零退出码是这里要的证据本身，不是异常，所以不让 subprocess 抛。
+                check=False,
             )
         except subprocess.TimeoutExpired:
             # 超时可能是模型写出了死循环，也可能修一版就好了，允许继续行动。
