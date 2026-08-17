@@ -5,7 +5,7 @@
 
 用法：
     python scripts/posttrain/train_sft_lora.py \
-        --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+        --base Qwen/Qwen2.5-Coder-3B-Instruct \
         --data data/sft/agent_sft.jsonl \
         --out  outputs/sft-lora \
         --epochs 3 --lr 2e-4 --lora-r 16
@@ -20,7 +20,7 @@ from pathlib import Path
 
 def build_arg_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
+    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-3B-Instruct")
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--epochs", type=float, default=3.0)

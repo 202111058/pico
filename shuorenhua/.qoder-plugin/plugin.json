@@ -1,0 +1,18 @@
+{
+  "name": "shuorenhua",
+  "displayName": "说人话",
+  "version": "2.2.1",
+  "description": "Detect and clean AI-slop patterns in Chinese/English text, preserving facts, terms, register and responsibility attribution.",
+  "descriptionZh": "检查和清理中英文文本里的 AI 套路，先保信息再谈风格，保住事实、术语、语域和责任主体。",
+  "author": {
+    "name": "MrGeDiao"
+  },
+  "homepage": "https://github.com/MrGeDiao/shuorenhua",
+  "repository": "https://github.com/MrGeDiao/shuorenhua",
+  "logo": "./assets/avatar.svg",
+  "keywords": ["qoder-plugin", "skill", "chinese", "writing", "de-ai", "ai-slop", "rewrite"],
+  "category": "developer-tools",
+  "tags": ["skill"],
+  "skills": "./skills/",
+  "rules": "./rules/"
+}

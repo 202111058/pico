@@ -6,7 +6,7 @@
 
 用法：
     python scripts/posttrain/train_dpo_lora.py \
-        --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+        --base Qwen/Qwen2.5-Coder-3B-Instruct \
         --sft-adapter outputs/sft-lora \
         --data data/dpo/pairs.jsonl \
         --out  outputs/dpo-lora \
@@ -22,7 +22,7 @@ from pathlib import Path
 
 def build_arg_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
+    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-3B-Instruct")
     parser.add_argument("--sft-adapter", type=Path, default=None, help="SFT LoRA 目录；不给就直接从 base 起 DPO")
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)

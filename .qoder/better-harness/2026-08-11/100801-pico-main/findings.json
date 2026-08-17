@@ -1,0 +1,107 @@
+{
+  "summary": {
+    "projectName": "pico-main",
+    "locale": "zh-CN",
+    "modelId": "agent-work-loop-v4",
+    "reportContractVersion": 25,
+    "overview": "项目拥有设计完备的验证回路（Candidate Final + 证据回填 + SHA-256 篡改检测）和 23 个测试文件覆盖，但缺少 AGENTS.md 声明式 AI 代理指导文件，且会话证据窗口因源不可用和低信号而无法评估学习捕获能力。",
+    "aiAgentPractice": {
+      "inspectedSurfaces": [],
+      "coverageRows": [
+        {
+          "surface": "Rules",
+          "scopes": [
+            "Project"
+          ],
+          "count": 0,
+          "paths": []
+        },
+        {
+          "surface": "Skills",
+          "scopes": [
+            "Project"
+          ],
+          "count": 0,
+          "paths": []
+        },
+        {
+          "surface": "Hooks",
+          "scopes": [
+            "Global"
+          ],
+          "count": 11
+        },
+        {
+          "surface": "Memories",
+          "scopes": [
+            "Project"
+          ],
+          "count": 8
+        },
+        {
+          "surface": "Custom Agents",
+          "scopes": [
+            "Project"
+          ],
+          "count": 0
+        }
+      ]
+    },
+    "assignmentSummaries": [],
+    "dimensions": [
+      {
+        "id": "task-understanding",
+        "label": "任务理解",
+        "score": 52,
+        "summary": "模块级 docstring 提供详细上下文，但缺少 AGENTS.md 声明式仓库边界和路由；会话证据无法观察意图与验收。",
+        "findingRefs": [
+          "agents-md-missing"
+        ]
+      },
+      {
+        "id": "controlled-execution",
+        "label": "可控执行",
+        "score": 62,
+        "summary": "pyproject.toml + uv 工具链提供可复现启动；代码实现路径逃逸防护、工具白名单和审批策略，但未确认 doctor 命令。",
+        "findingRefs": []
+      },
+      {
+        "id": "change-validation",
+        "label": "改动验证",
+        "score": 70,
+        "summary": "23 个测试文件覆盖验证回路正路径、负路径、篡改检测和预算控制；trace 事件结构化且时序有序，report 可复算验证过程。",
+        "findingRefs": []
+      },
+      {
+        "id": "reliable-delivery",
+        "label": "可靠交付",
+        "score": 48,
+        "summary": "_finish_run 确保所有退出路径产物一致，但会话窗口无交付验收证据，无 CI 配置。",
+        "findingRefs": []
+      },
+      {
+        "id": "learning-capture",
+        "label": "经验沉淀",
+        "score": 35,
+        "summary": "17 个 Task Episode 中仅 1 个候选无变更无检查；13 个低信号被省略；证据边界未解决，无法评估重复工作或维护漂移。",
+        "findingRefs": []
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "agents-md-missing",
+      "title": "项目缺少 AGENTS.md 声明式 AI 代理指导文件",
+      "severity": "Low",
+      "reason": "项目拥有 28 个源文件但无 AGENTS.md 文件。core-change-watch evidence-pack 确定性确认 agentInstructions.status 为 missing、count 为 0、suggestedMinimum 为 1。模块级 docstring 虽详细（解释模块存在原因、输入输出、链路位置），但不声明仓库边界、贡献规范和核心文件范围。AI 代理缺少项目级路由、风险路线和作用域边界声明，必须通过逐模块探索发现项目结构。这影响 Task Understanding 的 Relevant Context 检查：上下文存在于代码注释中但不通过声明式路由可达。",
+      "expectedOutput": [
+        "为 AI 代理提供声明式仓库边界、核心文件清单和路由指南，使其无需逐模块探索即可定位关键所有者。"
+      ],
+      "expectedArtifact": "AGENTS.md",
+      "aiFixPrompt": "/better-harness fix this issue\n\n创建项目根目录 AGENTS.md 文件，声明仓库结构、核心边界和贡献规范。\n\n## 背景\n\n项目有 28 个 Python 源文件分布在 pico/、pico/evaluation/、pico/features/、pico/providers/、scripts/ 目录。模块级 docstring 质量高，但没有声明式的顶层 AI 代理指导文件。\n\n## 先做什么\n\n1. 在项目根目录创建 AGENTS.md\n2. 声明仓库结构概览（pico/ 核心模块、tests/ 测试、scripts/ 脚本）\n3. 声明核心文件清单（pico/agent_loop.py、pico/verification.py、pico/runtime.py、pico/task_state.py）\n4. 声明至少一个作用域边界（哪些文件属于核心、不可被 agent 修改）\n5. 包含启动命令（uv run pytest）和验证命令\n\n## 验证\n\n- 运行 core-change-watch evidence-pack 命令并确认 agentInstructions.status 从 missing 变为 present\n- 确认 AGENTS.md 包含仓库结构概览、核心文件清单和至少一个作用域边界声明",
+      "dimensionRefs": [
+        "task-understanding"
+      ]
+    }
+  ]
+}

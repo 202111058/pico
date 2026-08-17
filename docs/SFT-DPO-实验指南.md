@@ -41,6 +41,28 @@
 - 结论一律注明 n，不做统计显著性声明（沿用 A/B 实验的既有纪律）。
 - 三模型混训时要在样本里保留模型来源字段，便于后续按来源做消融。
 
+### 训练集 / 测试集划分（必须遵守）
+
+20 个任务按 12:8 划分，**测试集不参与任何训练**。否则 train=test，指标涨的是记忆
+不是能力，面试一问就穿。
+
+| 用途 | 任务 ID | 数量 |
+|---|---|---|
+| **训练集**（SFT/DPO/GRPO 用） | l1_add_boundary, l1_parse_flag, l1_cli_exit, l1_safe_join, l2_config_migration, l2_ttl_cache, l2_retry_budget, l2_string_validator, l2_json_merge, l2_date_range, l2_file_batch, l3_register_user | 12 |
+| **测试集**（只用于回测） | l3_csv_parser, l3_transaction_store, l3_report_summary, l3_password_strength, l3_rate_limiter, l3_sql_injection, l3_memory_leak, l2_api_rename | 8 |
+
+划分逻辑：
+
+- 训练集含全部 L1（让模型能学到正样本）+ 大部分 L2 + 1 个 L3
+- 测试集偏难（7 个 L3 + 1 个 L2 多文件）——真正衡量泛化
+- `l2_api_rename` 放测试集而不放训练集，因为 GRPO 会自动排除它（多文件），
+  但 A/B 回测仍可以包含它
+
+**所有命令**的基本原则：
+- 产数据 / 训练 → 只跑训练集 12 个（用 `--task-ids` 限定）
+- 回测 → 只跑测试集 8 个（用 `--task-ids` 限定）
+- baseline → 全跑 20 个（作为对照，不带 `--task-ids`）
+
 ---
 
 ## 1. 数据源结构（已从代码与真实产物核实）
@@ -179,9 +201,11 @@ pip install "torch>=2.1" transformers peft trl datasets accelerate bitsandbytes
 #   git clone https://github.com/hiyouga/LLaMA-Factory && pip install -e LLaMA-Factory
 ```
 
-模型选择：起步用 **Qwen2.5-Coder-1.5B-Instruct**。理由：instruct 版已经过官方
-SFT，可直接做 DPO；1.5B 单卡 LoRA 轻松，且训完回 pico 跑 agent 任务推理够快。
-验证管线通了、FCR 有变化，再考虑换 3B / 7B。
+模型选择：起步用 **Qwen2.5-Coder-3B-Instruct**。理由：instruct 版已过官方
+SFT，可直接做 DPO；3B 单卡 24G LoRA 轻松，能力足够在分层任务上产生假完成行为
+（这是 DPO 的前提）；训完回 pico 跑 agent 任务推理速度够快。
+如果 baseline 跑下来 FCR 分母极小（模型几乎不报 final），说明能力不够达不到“谎报”
+的前提，尝试换 7B + QLoRA。
 
 ---
 

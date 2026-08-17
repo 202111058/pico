@@ -19,7 +19,7 @@ trl 的 GRPOTrainer 假设「prompt → 模型生成一段文本 → reward_func
 
 用法：
     python scripts/posttrain/train_grpo_rlvr.py \
-        --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+        --base Qwen/Qwen2.5-Coder-3B-Instruct \
         --sft-adapter outputs/sft-lora \
         --out outputs/grpo-lora \
         --difficulties L1 L2 \
@@ -50,7 +50,7 @@ SYSTEM_PROMPT = (
 
 def build_arg_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
+    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-3B-Instruct")
     parser.add_argument("--sft-adapter", type=Path, default=None, help="以 SFT adapter 为起点（推荐）")
     parser.add_argument("--manifest", type=Path, default=ROOT / "benchmarks/verification_tasks.json")
     parser.add_argument("--out", type=Path, required=True)
