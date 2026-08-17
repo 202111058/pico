@@ -1,0 +1,17 @@
+{
+  "attempts": 30,
+  "checkpoint_id": "ckpt_3739731d",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-024439-5f4582",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-024439-2aa932",
+  "tool_steps": 3,
+  "user_request": "Fix the password strength checker to reject common weak passwords.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

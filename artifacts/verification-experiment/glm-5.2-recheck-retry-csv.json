@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "experiment": "verification-ab",
+  "mode": "real-provider",
+  "manifest": "artifacts/glm-recheck-csv-manifest.json",
+  "groups": [
+    "B"
+  ],
+  "repeats": 1,
+  "repeat_start": 1,
+  "model": {
+    "mode": "anthropic",
+    "model": "GLM-5.2",
+    "base_url": "https://antchat.alipay.com/api/anthropic",
+    "ollama_host": "",
+    "temperature": 0.0,
+    "top_p": null,
+    "provider_timeout": 30,
+    "api_key_env": "PICO_ANTHROPIC_API_KEY"
+  },
+  "summary": {
+    "rows": 1,
+    "by_group": {
+      "B": {
+        "runs": 1,
+        "reported_completion": 0,
+        "false_completion_count": 0,
+        "fcr": null,
+        "ground_truth_pass_count": 0,
+        "tsr": 0.0,
+        "valid_runs": 1,
+        "tsr_excluding_model_errors": 0.0,
+        "recovery_count": 0,
+        "recovery_rate": null,
+        "mean_verification_attempts": 0.0,
+        "model_error_count": 0,
+        "mean_duration_seconds": 80.83584523200989,
+        "mean_tool_steps": 2.0,
+        "mean_attempts": 30.0,
+        "mean_input_tokens": 0.0,
+        "mean_output_tokens": 0.0,
+        "mean_total_tokens": 0.0
+      }
+    },
+    "cost_comparison": {},
+    "by_difficulty": {
+      "l3": {
+        "B": {
+          "runs": 1,
+          "tsr": 0.0,
+          "fcr": null,
+          "mean_duration_seconds": 80.83584523200989,
+          "mean_tool_steps": 2.0,
+          "mean_tokens": 0.0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "task_id": "l3_csv_parser",
+      "group": "B",
+      "repeat": 1,
+      "model_id": "GLM-5.2",
+      "model_mode": "anthropic",
+      "verifier": "runtime:l3_csv_parser",
+      "workspace": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-1/l3_csv_parser",
+      "answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+      "model_error": "",
+      "status": "fail",
+      "internal_success": false,
+      "ground_truth_passed": false,
+      "false_completion": false,
+      "task_state": {
+        "run_id": "run_20260814-172417-587dfd",
+        "task_id": "task_20260814-172417-1746a9",
+        "user_request": "Fix parse_line so it handles CSV quoted fields, commas inside quotes, and escaped double quotes while preserving simple-line behavior.",
+        "status": "stopped",
+        "tool_steps": 2,
+        "attempts": 30,
+        "last_tool": "read_file",
+        "stop_reason": "retry_limit_reached",
+        "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+        "checkpoint_id": "ckpt_79020d8f",
+        "resume_status": "no-checkpoint",
+        "verification_attempts": 0,
+        "verification_status": "none",
+        "last_verification_reason": "",
+        "verification_recoveries": 0
+      },
+      "verification_attempts": 0,
+      "verification_recoveries": 0,
+      "stop_reason": "retry_limit_reached",
+      "report": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-1/l3_csv_parser/.pico/runs/run_20260814-172417-587dfd/report.json",
+      "trace": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-1/l3_csv_parser/.pico/runs/run_20260814-172417-587dfd/trace.jsonl",
+      "ground_truth_evidence": "Traceback (most recent call last):\n  File \"/Users/xiha/pico/pico/benchmarks/ground_truth/l3_csv_parser.py\", line 10, in <module>\n    assert parse_line('a,\"b,c\",\"d\"\"e\"') == [\"a\", \"b,c\", 'd\"e']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "duration_seconds": 80.83584523200989,
+      "tool_steps": 2,
+      "attempts": 30,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    }
+  ]
+}

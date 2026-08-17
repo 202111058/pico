@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_cd9cd7a0",
+  "final_answer": "Fixed cli.py: valid `--name Alice` still prints `hello Alice` and exits 0; missing `--name` or missing value now exits with status 2.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-030507-f4aa66",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-030507-f894d4",
+  "tool_steps": 3,
+  "user_request": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

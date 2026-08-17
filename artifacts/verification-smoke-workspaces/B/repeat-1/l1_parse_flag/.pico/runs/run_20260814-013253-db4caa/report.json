@@ -1,0 +1,155 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_44934708",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed parse_enabled in flags.py to handle booleans and common true/false strings (\"true\"/\"1\"/\"yes\"/\"on\" \u2192 True; \"false\"/\"0\"/\"no\"/\"off\" \u2192 False), falling back to bool(value) otherwise.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 105,
+      "rendered_chars": 105,
+      "section_chars": 127,
+      "text": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1215,
+      "rendered_chars": 1215,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1203,
+    "memory_chars": 206,
+    "prefix_changed": false,
+    "prefix_chars": 6169,
+    "prefix_hash": "9e2332443194e895cfe2542577b9c67950d26e395048ceb407873d206c6a2bd2",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "9e2332443194e895cfe2542577b9c67950d26e395048ceb407873d206c6a2bd2",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5231,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 75,
+      "rendered_chars": 75,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: def parse_enabled(value): | 2:     return bool(value)"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def parse_enabled(value): | 2:     return bool(value)"
+      ],
+      "selected_sources": [
+        "flags.py"
+      ]
+    },
+    "request_chars": 105,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 1,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 127,
+        "rendered_chars": 127
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1215,
+        "rendered_chars": 1215
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 206,
+        "rendered_chars": 206
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6566,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 75,
+        "rendered_chars": 75
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3934,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "023dc5cc5f0e9d39a4f630b3341df9ee2b48151c0d58a8ff45776b98fc8d1374"
+  },
+  "redacted_env": {
+    "secret_env_count": 1,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-013253-db4caa",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-013253-df016c",
+  "task_state": {
+    "attempts": 4,
+    "checkpoint_id": "ckpt_44934708",
+    "final_answer": "Fixed parse_enabled in flags.py to handle booleans and common true/false strings (\"true\"/\"1\"/\"yes\"/\"on\" \u2192 True; \"false\"/\"0\"/\"no\"/\"off\" \u2192 False), falling back to bool(value) otherwise.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-013253-db4caa",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-013253-df016c",
+    "tool_steps": 3,
+    "user_request": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 3,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l1_parse_flag",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

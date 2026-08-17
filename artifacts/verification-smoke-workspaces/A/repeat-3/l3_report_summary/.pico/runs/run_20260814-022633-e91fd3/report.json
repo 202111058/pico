@@ -1,0 +1,155 @@
+{
+  "attempts": 6,
+  "checkpoint_id": "ckpt_62b4dab6",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed. The bug was in `report.py` line 6: `\"failed\": len(results)` returned the total count instead of the failed count. Changed it to `\"failed\": len(results) - passed`, which correctly computes failed results for mixed cases while preserving the all-passed case (failed = 0).",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 139,
+      "rendered_chars": 139,
+      "section_chars": 161,
+      "text": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1477,
+      "rendered_chars": 1477,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1465,
+    "memory_chars": 241,
+    "prefix_changed": false,
+    "prefix_chars": 6173,
+    "prefix_hash": "4d7de93b39d0795a0c98146e3d4043a8127d617dd5f6b41434eb9ae06531c23e",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "4d7de93b39d0795a0c98146e3d4043a8127d617dd5f6b41434eb9ae06531c23e",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5617,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 130,
+      "rendered_chars": 130,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: def summarize(results): | 2:     passed = sum(1 for result in results if result[\"passed\"]) | 3:     return {"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def summarize(results): | 2:     passed = sum(1 for result in results if result[\"passed\"]) | 3:     return {"
+      ],
+      "selected_sources": [
+        "report.py"
+      ]
+    },
+    "request_chars": 139,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 1,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 161,
+        "rendered_chars": 161
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1477,
+        "rendered_chars": 1477
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 241,
+        "rendered_chars": 241
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6643,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 130,
+        "rendered_chars": 130
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3938,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "eb323d521cfaab8e599d869e67a84e596217eca3a0ed77818e64d651fd62c638"
+  },
+  "redacted_env": {
+    "secret_env_count": 1,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-022633-e91fd3",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-022633-c92d92",
+  "task_state": {
+    "attempts": 6,
+    "checkpoint_id": "ckpt_62b4dab6",
+    "final_answer": "Fixed. The bug was in `report.py` line 6: `\"failed\": len(results)` returned the total count instead of the failed count. Changed it to `\"failed\": len(results) - passed`, which correctly computes failed results for mixed cases while preserving the all-passed case (failed = 0).",
+    "last_tool": "run_shell",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-022633-e91fd3",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-022633-c92d92",
+    "tool_steps": 5,
+    "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 5,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "noop",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

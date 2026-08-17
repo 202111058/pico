@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_4dec3c28",
+  "final_answer": "Done. `migrate` now copies the input dict and applies defaults via `setdefault` for `host` and `port`, preserving unknown fields and nested metadata.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-015246-013334",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-015246-162cea",
+  "tool_steps": 4,
+  "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

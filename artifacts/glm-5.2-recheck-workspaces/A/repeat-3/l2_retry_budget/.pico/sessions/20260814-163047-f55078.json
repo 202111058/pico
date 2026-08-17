@@ -1,0 +1,123 @@
+{
+  "id": "20260814-163047-f55078",
+  "created_at": "2026-08-14T08:30:47.725219+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-3/l2_retry_budget",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+      "created_at": "2026-08-14T08:30:47.726025+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll find the file containing `run_with_retries` first.",
+      "created_at": "2026-08-14T08:30:48.475587+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+      "recent_files": []
+    },
+    "episodic_notes": [],
+    "file_summaries": {},
+    "task": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+    "files": [],
+    "notes": [],
+    "next_note_index": 0,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_752d3083",
+    "items": {
+      "ckpt_752d3083": {
+        "checkpoint_id": "ckpt_752d3083",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T08:30:48.478011+00:00",
+        "current_goal": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+        "completed": [
+          "I'll find the file containing `run_with_retries` first."
+        ],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "No next step recorded.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "run_finished: Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception af\n...[truncated 34 chars]",
+        "runtime_identity": {
+          "session_id": "20260814-163047-f55078",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-3/l2_retry_budget",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "42cdafe4a0c2948ac115878e1cfef4eefebdb3bedc7f0ad4892881b0b0951a32",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-163047-f55078",
+    "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-3/l2_retry_budget",
+    "model": "GLM-5.2",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 8,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "42cdafe4a0c2948ac115878e1cfef4eefebdb3bedc7f0ad4892881b0b0951a32",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "no-checkpoint",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

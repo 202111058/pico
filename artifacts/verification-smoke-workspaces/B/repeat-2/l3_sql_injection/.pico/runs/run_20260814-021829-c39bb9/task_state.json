@@ -1,0 +1,17 @@
+{
+  "attempts": 30,
+  "checkpoint_id": "ckpt_95350ddc",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "read_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-021829-c39bb9",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-021829-b28df8",
+  "tool_steps": 4,
+  "user_request": "Fix the SQL query builder to prevent SQL injection.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

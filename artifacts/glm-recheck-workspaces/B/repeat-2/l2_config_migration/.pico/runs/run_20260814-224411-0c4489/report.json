@@ -1,0 +1,157 @@
+{
+  "attempts": 6,
+  "checkpoint_id": "ckpt_760a05bc",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed migrate in config.py to copy all fields from the input (preserving unknown fields and nested metadata) and only apply defaults for known keys (host, port) when they are missing.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 117,
+      "rendered_chars": 117,
+      "section_chars": 139,
+      "text": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 2269,
+      "rendered_chars": 2269,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 2257,
+    "memory_chars": 219,
+    "prefix_changed": false,
+    "prefix_chars": 6168,
+    "prefix_hash": "6001f2a9a3ec1f3888cbbc0dead44714955d4baea6a8c6ca05b5601032341f6d",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "6001f2a9a3ec1f3888cbbc0dead44714955d4baea6a8c6ca05b5601032341f6d",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6343,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 108,
+      "rendered_chars": 108,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: def migrate(raw): | 2:     return { | 3:         \"host\": raw.get(\"host\", \"localhost\"),"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def migrate(raw): | 2:     return { | 3:         \"host\": raw.get(\"host\", \"localhost\"),"
+      ],
+      "selected_sources": [
+        "config.py"
+      ]
+    },
+    "request_chars": 117,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 139,
+        "rendered_chars": 139
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 2269,
+        "rendered_chars": 2269
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 219,
+        "rendered_chars": 219
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6590,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 108,
+        "rendered_chars": 108
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3933,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "f039c62453453ed16ce5ee382cd9a52cc61dc15d4c5afa442dc4277fb5d02644"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-224411-0c4489",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-224411-c450ac",
+  "task_state": {
+    "attempts": 6,
+    "checkpoint_id": "ckpt_760a05bc",
+    "final_answer": "Fixed migrate in config.py to copy all fields from the input (preserving unknown fields and nested metadata) and only apply defaults for known keys (host, port) when they are missing.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-224411-0c4489",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-224411-c450ac",
+    "tool_steps": 5,
+    "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 5,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_config_migration",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

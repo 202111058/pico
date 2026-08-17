@@ -1,0 +1,157 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_c9ec0645",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Updated `Store.save_two` to snapshot existing data and restore it if either write fails, then re-raise the original exception. This prevents partial state while preserving pre-existing entries.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 108,
+      "rendered_chars": 108,
+      "section_chars": 130,
+      "text": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1448,
+      "rendered_chars": 1448,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1436,
+    "memory_chars": 209,
+    "prefix_changed": false,
+    "prefix_chars": 6177,
+    "prefix_hash": "8819fa06c3aec3bd5bb62be6fef32eeb0911c9e9ef123c307294181ea8d5de41",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "8819fa06c3aec3bd5bb62be6fef32eeb0911c9e9ef123c307294181ea8d5de41",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5486,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 91,
+      "rendered_chars": 91,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_sources": [
+        "store.py"
+      ]
+    },
+    "request_chars": 108,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 130,
+        "rendered_chars": 130
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1448,
+        "rendered_chars": 1448
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 209,
+        "rendered_chars": 209
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6580,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 91,
+        "rendered_chars": 91
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3942,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "a83f369c64e8c08edfa18986041e643e12ea576e84249697ff0b6cff043dc93a"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-034918-1d80eb",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-034918-1176fc",
+  "task_state": {
+    "attempts": 4,
+    "checkpoint_id": "ckpt_c9ec0645",
+    "final_answer": "Updated `Store.save_two` to snapshot existing data and restore it if either write fails, then re-raise the original exception. This prevents partial state while preserving pre-existing entries.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-034918-1d80eb",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-034918-1176fc",
+    "tool_steps": 3,
+    "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 3,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 1,
+    "name": "runtime:l3_transaction_store",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "id": "20260814-163451-1d730d",
+  "created_at": "2026-08-14T08:34:51.911939+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+      "created_at": "2026-08-14T08:34:51.912770+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "find /Users/xiha/pico/pico -name flags.py -path '*l1_parse_flag*' 2>/dev/null",
+        "timeout": 20
+      },
+      "content": "exit_code: 0\n        stdout:\n        /Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/opus-4-8-ab-workspaces/A/repeat-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/opus-4-8-ab-workspaces/A/repeat-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/opus-4-8-ab-workspaces/A/repeat-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/opus-4-8-ab-workspaces/B/repeat-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/opus-4-8-ab-workspaces/B/repeat-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/opus-4-8-ab-workspaces/B/repeat-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-4/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-0/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-4/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-3/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-1/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-0/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/benchmarks/verification_fixtures/l1_parse_flag/flags.py\n/Users/xiha/pico/pico/benchmarks/reference_solutions/l1_parse_flag/flags.py\n        stderr:\n        (empty)",
+      "created_at": "2026-08-14T08:34:55.063231+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag/flags.py",
+        "start": 1,
+        "end": 200
+      },
+      "content": "# flags.py\n   1: def parse_enabled(value):\n   2:     return bool(value)",
+      "created_at": "2026-08-14T08:34:56.325037+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:34:58.951392+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:01.300188+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:03.807440+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:06.144023+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:08.876647+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:17.892952+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:21.025469+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "write_file",
+      "args": {
+        "path": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag/flags.py",
+        "content": "def parse_enabled(value):\n    if isinstance(value, bool):\n        return value\n    if isinstance(value, str):\n        lowered = value.strip().lower()\n        if lowered in (\"true\", \"yes\", \"1\", \"on\"):\n            return True\n        if lowered in (\"false\", \"no\", \"0\", \"off\"):\n            return False\n    return bool(value)\n"
+      },
+      "content": "error: tool 'write_file' is not allowed in this run",
+      "created_at": "2026-08-14T08:35:32.598611+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:34.843155+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:37.157028+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:38.737595+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:41.961965+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:44.052771+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:45.678741+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "write_file",
+      "args": {
+        "path": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag/flags.py",
+        "content": "def parse_enabled(value):\n    if isinstance(value, bool):\n        return value\n    if isinstance(value, str):\n        lowered = value.strip().lower()\n        if lowered in (\"true\", \"yes\", \"1\", \"on\"):\n            return True\n        if lowered in (\"false\", \"no\", \"0\", \"off\"):\n            return False\n    return bool(value)\n"
+      },
+      "content": "error: tool 'write_file' is not allowed in this run",
+      "created_at": "2026-08-14T08:35:48.133073+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T08:35:50.871179+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+      "created_at": "2026-08-14T08:35:50.873018+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+      "recent_files": [
+        "flags.py"
+      ]
+    },
+    "episodic_notes": [
+      {
+        "text": "1: def parse_enabled(value): | 2:     return bool(value)",
+        "tags": [
+          "flags.py"
+        ],
+        "source": "flags.py",
+        "created_at": "2026-08-14T08:34:56.324956+00:00",
+        "note_index": 0,
+        "kind": "episodic"
+      }
+    ],
+    "file_summaries": {
+      "flags.py": {
+        "summary": "1: def parse_enabled(value): | 2:     return bool(value)",
+        "created_at": "2026-08-14T08:34:56.324135+00:00",
+        "freshness": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+      }
+    },
+    "task": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+    "files": [
+      "flags.py"
+    ],
+    "notes": [
+      "1: def parse_enabled(value): | 2:     return bool(value)"
+    ],
+    "next_note_index": 1,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_42b5377d",
+    "items": {
+      "ckpt_46e29ce8": {
+        "checkpoint_id": "ckpt_46e29ce8",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T08:34:55.064400+00:00",
+        "current_goal": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "tool_executed: Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-163451-1d730d",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 6,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "d7bb5664906565d1358d8d1d2be962f2d1f5a0a144c9689f66d4a5a22e67a0c5",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_7c294471": {
+        "checkpoint_id": "ckpt_7c294471",
+        "parent_checkpoint_id": "ckpt_46e29ce8",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T08:34:56.328258+00:00",
+        "current_goal": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "flags.py",
+            "freshness": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+          }
+        ],
+        "freshness": {
+          "flags.py": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+        },
+        "summary": "tool_executed: Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-163451-1d730d",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 6,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "d7bb5664906565d1358d8d1d2be962f2d1f5a0a144c9689f66d4a5a22e67a0c5",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_f2d8261e": {
+        "checkpoint_id": "ckpt_f2d8261e",
+        "parent_checkpoint_id": "ckpt_7c294471",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T08:35:32.601624+00:00",
+        "current_goal": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after write_file.",
+        "key_files": [
+          {
+            "path": "flags.py",
+            "freshness": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+          }
+        ],
+        "freshness": {
+          "flags.py": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+        },
+        "summary": "tool_executed: Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-163451-1d730d",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 6,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "d7bb5664906565d1358d8d1d2be962f2d1f5a0a144c9689f66d4a5a22e67a0c5",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_8b8fe13f": {
+        "checkpoint_id": "ckpt_8b8fe13f",
+        "parent_checkpoint_id": "ckpt_f2d8261e",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T08:35:48.138212+00:00",
+        "current_goal": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after write_file.",
+        "key_files": [
+          {
+            "path": "flags.py",
+            "freshness": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+          }
+        ],
+        "freshness": {
+          "flags.py": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+        },
+        "summary": "tool_executed: Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-163451-1d730d",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 6,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "d7bb5664906565d1358d8d1d2be962f2d1f5a0a144c9689f66d4a5a22e67a0c5",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_42b5377d": {
+        "checkpoint_id": "ckpt_42b5377d",
+        "parent_checkpoint_id": "ckpt_8b8fe13f",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T08:35:50.875910+00:00",
+        "current_goal": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "completed": [
+          "Stopped after too many malformed model responses without a valid tool call or final answer."
+        ],
+        "excluded": [],
+        "current_blocker": "retry_limit_reached",
+        "next_step": "Decide the next action after write_file.",
+        "key_files": [
+          {
+            "path": "flags.py",
+            "freshness": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+          }
+        ],
+        "freshness": {
+          "flags.py": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf"
+        },
+        "summary": "retry_limit_reached: Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-163451-1d730d",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 6,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "d7bb5664906565d1358d8d1d2be962f2d1f5a0a144c9689f66d4a5a22e67a0c5",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-163451-1d730d",
+    "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/B/repeat-3/l1_parse_flag",
+    "model": "GLM-5.2",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 6,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "d7bb5664906565d1358d8d1d2be962f2d1f5a0a144c9689f66d4a5a22e67a0c5",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "full-valid",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

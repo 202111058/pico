@@ -1,0 +1,17 @@
+{
+  "attempts": 30,
+  "checkpoint_id": "ckpt_abb6ff6e",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "write_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-162433-1b96cc",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-162433-559c4a",
+  "tool_steps": 7,
+  "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

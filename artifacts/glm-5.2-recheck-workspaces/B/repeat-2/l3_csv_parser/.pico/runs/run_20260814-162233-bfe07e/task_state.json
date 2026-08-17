@@ -1,0 +1,17 @@
+{
+  "attempts": 30,
+  "checkpoint_id": "ckpt_be2bbae6",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "read_file",
+  "last_verification_reason": "command_failed",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-162233-bfe07e",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-162233-d379d2",
+  "tool_steps": 2,
+  "user_request": "Fix parse_line so it handles CSV quoted fields, commas inside quotes, and escaped double quotes while preserving simple-line behavior.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "failed"
+}

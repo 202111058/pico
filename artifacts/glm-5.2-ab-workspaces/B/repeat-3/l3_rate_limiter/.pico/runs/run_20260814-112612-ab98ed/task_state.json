@@ -1,0 +1,17 @@
+{
+  "attempts": 30,
+  "checkpoint_id": "ckpt_f647c8ab",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "read_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-112612-ab98ed",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-112612-f46644",
+  "tool_steps": 7,
+  "user_request": "Fix the rate limiter to work correctly under concurrent access.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

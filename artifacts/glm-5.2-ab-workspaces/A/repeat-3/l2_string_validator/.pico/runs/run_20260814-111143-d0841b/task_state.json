@@ -1,0 +1,17 @@
+{
+  "attempts": 24,
+  "checkpoint_id": "ckpt_1767c737",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "read_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-111143-d0841b",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-111143-55ece9",
+  "tool_steps": 5,
+  "user_request": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

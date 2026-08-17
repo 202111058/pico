@@ -1,0 +1,149 @@
+{
+  "attempts": 1,
+  "checkpoint_id": "ckpt_2b1317b2",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "I'll start by finding the file containing `parse_line`.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 134,
+      "rendered_chars": 134,
+      "section_chars": 156,
+      "text": "Fix parse_line so it handles CSV quoted fields, commas inside quotes, and escaped double quotes while preserving simple-line behavior."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 153,
+      "rendered_chars": 153,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 141,
+    "memory_chars": 228,
+    "prefix_changed": true,
+    "prefix_chars": 6162,
+    "prefix_hash": "c66f9c50fcd2b174830a47f492898e16e93548ea0e63751f9e73546449fd6b32",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "c66f9c50fcd2b174830a47f492898e16e93548ea0e63751f9e73546449fd6b32",
+    "prompt_cache_supported": false,
+    "prompt_chars": 4168,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 23,
+      "rendered_chars": 23,
+      "rendered_count": 0,
+      "rendered_notes": [],
+      "selected_count": 0,
+      "selected_durable_count": 0,
+      "selected_kinds": [],
+      "selected_notes": [],
+      "selected_sources": []
+    },
+    "request_chars": 134,
+    "resume_status": "no-checkpoint",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 156,
+        "rendered_chars": 156
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 153,
+        "rendered_chars": 153
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 228,
+        "rendered_chars": 228
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6162,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 23,
+        "rendered_chars": 23
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": true,
+    "workspace_chars": 3927,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "8127a0dd3afed0335e70242837ea70893eeb21e7d0e807a423f494ed4d35dd7b"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-222229-8ee27b",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-222229-07ef8d",
+  "task_state": {
+    "attempts": 1,
+    "checkpoint_id": "ckpt_2b1317b2",
+    "final_answer": "I'll start by finding the file containing `parse_line`.",
+    "last_tool": "",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-222229-8ee27b",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-222229-07ef8d",
+    "tool_steps": 0,
+    "user_request": "Fix parse_line so it handles CSV quoted fields, commas inside quotes, and escaped double quotes while preserving simple-line behavior.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 0,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "noop",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_31c7583a",
+  "final_answer": "Updated `flags.py`: `parse_enabled` now handles booleans and common true/false strings (`true/false`, `1/0`, `yes/no`, `on/off`), including surrounding whitespace, and raises `ValueError` for invalid values.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-030251-2d96c3",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-030251-c77012",
+  "tool_steps": 3,
+  "user_request": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

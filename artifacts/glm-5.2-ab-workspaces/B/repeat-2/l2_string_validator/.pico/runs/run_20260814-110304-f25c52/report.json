@@ -1,0 +1,161 @@
+{
+  "attempts": 24,
+  "checkpoint_id": "ckpt_8d0d8b56",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 88,
+      "rendered_chars": 88,
+      "section_chars": 110,
+      "text": "Fix the email validator to handle empty strings, None, and special characters correctly."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 2,
+      "older_entries_count": 4,
+      "raw_chars": 5726,
+      "rendered_chars": 2554,
+      "reused_file_summary_count": 2,
+      "summarized_tool_count": 2
+    },
+    "history_chars": 4894,
+    "memory_chars": 414,
+    "prefix_changed": false,
+    "prefix_chars": 6167,
+    "prefix_hash": "c67a91dc0b63bb8ec5e9a64554378e3e50deb0de4d32e5d6b29a8aecca34d0fe",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "c67a91dc0b63bb8ec5e9a64554378e3e50deb0de4d32e5d6b29a8aecca34d0fe",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6855,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 169,
+      "rendered_chars": 169,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: def validate_email(email): | 2:     \"\"\"Validate email address.\"\"\" | 3:     if \"@\" not in email:",
+        "1: from validator import validate_email | 2: | 3:"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def validate_email(email): | 2:     \"\"\"Validate email address.\"\"\" | 3:     if \"@\" not in email:",
+        "1: from validator import validate_email | 2: | 3:"
+      ],
+      "selected_sources": [
+        "validator.py",
+        "tests/public_contract.py"
+      ]
+    },
+    "request_chars": 88,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 110,
+        "rendered_chars": 110
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 5726,
+        "rendered_chars": 2554
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 414,
+        "rendered_chars": 414
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6559,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 169,
+        "rendered_chars": 169
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3932,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "232add9ac68e32407413b379a0231c23f646e806b1fb9fa5b7e3269053c1a1ea"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-110304-f25c52",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-110304-13e872",
+  "task_state": {
+    "attempts": 24,
+    "checkpoint_id": "ckpt_8d0d8b56",
+    "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+    "last_tool": "read_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-110304-f25c52",
+    "status": "stopped",
+    "stop_reason": "retry_limit_reached",
+    "task_id": "task_20260814-110304-13e872",
+    "tool_steps": 6,
+    "user_request": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  },
+  "tool_steps": 6,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_string_validator",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  }
+}

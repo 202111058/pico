@@ -1,0 +1,17 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_2a456ad6",
+  "final_answer": "Unable to complete the requested fix because the available repository tools are not accessible in this session.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "command_failed",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-043400-720dc1",
+  "status": "stopped",
+  "stop_reason": "verification_retry_limit_reached",
+  "task_id": "task_20260814-043400-919f1b",
+  "tool_steps": 5,
+  "user_request": "Fix the SQL query builder to prevent SQL injection.",
+  "verification_attempts": 2,
+  "verification_recoveries": 0,
+  "verification_status": "failed"
+}

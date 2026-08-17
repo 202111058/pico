@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "dataset_id": "pico-verification-v1",
+  "status": "frozen",
+  "frozen_at": "2026-08-11T00:00:00Z",
+  "description": "Pre-registered offline verification benchmark for Candidate Final gating.",
+  "construction_principle": "Tasks are frozen before model runs; each task has an initial fixture, a visible runtime acceptance check, and an independent external ground-truth check.",
+  "quality_gate": {
+    "reference_solutions": "validated_against_ground_truth",
+    "negative_fixture_checks": "validated_runtime_and_ground_truth_fail_for_12_tasks",
+    "mutation_checks": "validated_against_24_pre_registered_mutants",
+    "human_contract_review": "completed",
+    "pre_registered_commit": "completed"
+  },
+  "model_runs": {
+    "primary": {
+      "groups": [
+        "A",
+        "B"
+      ],
+      "repeats": 3,
+      "model_id": "GLM-5.2",
+      "completed_at": "2026-08-10T00:00:00Z",
+      "total_runs": 72
+    },
+    "secondary_l2": {
+      "groups": [
+        "C",
+        "D"
+      ],
+      "repeats": 3,
+      "model_id": "TO_BE_FILLED_BEFORE_RUN",
+      "status": "not_started"
+    }
+  },
+  "tasks": [
+    {
+      "id": "l1_add_boundary",
+      "difficulty": "L1",
+      "category": "boundary-condition",
+      "prompt": "Fix add(a, b) in calc.py so that addition works for positive, negative, and zero values.",
+      "fixture_repo": "benchmarks/verification_fixtures/l1_add_boundary",
+      "reference_solution": "benchmarks/reference_solutions/l1_add_boundary",
+      "allowed_tools": [
+        "read_file",
+        "patch_file",
+        "run_shell"
+      ],
+      "step_budget": 6,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l1_add_boundary.py",
+        "timeout": 30
+      }
+    }
+  ]
+}

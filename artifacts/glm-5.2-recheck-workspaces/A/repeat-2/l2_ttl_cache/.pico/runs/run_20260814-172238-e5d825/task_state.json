@@ -1,0 +1,17 @@
+{
+  "attempts": 1,
+  "checkpoint_id": "ckpt_c5ab8a0f",
+  "final_answer": "I'll start by finding the TTLCache file in the workspace.",
+  "last_tool": "",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-172238-e5d825",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-172238-43fbc9",
+  "tool_steps": 0,
+  "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

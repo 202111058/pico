@@ -1,0 +1,149 @@
+{
+  "attempts": 30,
+  "checkpoint_id": "ckpt_93365591",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 63,
+      "rendered_chars": 63,
+      "section_chars": 85,
+      "text": "Fix the rate limiter to work correctly under concurrent access."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 3,
+      "older_entries_count": 3,
+      "raw_chars": 8802,
+      "rendered_chars": 2934,
+      "reused_file_summary_count": 2,
+      "summarized_tool_count": 1
+    },
+    "history_chars": 6157,
+    "memory_chars": 333,
+    "prefix_changed": false,
+    "prefix_chars": 6163,
+    "prefix_hash": "57e73569838a1e21f8b528d98578cbb555860070aa308453f66c9fe71e158043",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "57e73569838a1e21f8b528d98578cbb555860070aa308453f66c9fe71e158043",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6983,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 23,
+      "rendered_chars": 23,
+      "rendered_count": 0,
+      "rendered_notes": [],
+      "selected_count": 0,
+      "selected_durable_count": 0,
+      "selected_kinds": [],
+      "selected_notes": [],
+      "selected_sources": []
+    },
+    "request_chars": 63,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 85,
+        "rendered_chars": 85
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 8802,
+        "rendered_chars": 2934
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 333,
+        "rendered_chars": 333
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6508,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 23,
+        "rendered_chars": 23
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3928,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "12bb9a7d7c59a06fa40903fd88db35965a73bc16bce6e34ce61c9a8794deb609"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-104019-a04662",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-104019-32b405",
+  "task_state": {
+    "attempts": 30,
+    "checkpoint_id": "ckpt_93365591",
+    "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+    "last_tool": "read_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-104019-a04662",
+    "status": "stopped",
+    "stop_reason": "retry_limit_reached",
+    "task_id": "task_20260814-104019-32b405",
+    "tool_steps": 7,
+    "user_request": "Fix the rate limiter to work correctly under concurrent access.",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  },
+  "tool_steps": 7,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "noop",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  }
+}

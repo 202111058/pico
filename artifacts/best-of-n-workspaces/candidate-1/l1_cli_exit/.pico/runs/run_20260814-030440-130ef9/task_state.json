@@ -1,0 +1,17 @@
+{
+  "attempts": 3,
+  "checkpoint_id": "ckpt_5287cbc7",
+  "final_answer": "Fixed cli.py: invalid or incomplete usage now returns exit code 2 (non-zero), while valid --name usage still prints \"hello <name>\" and returns 0.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-030440-130ef9",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-030440-80b8a4",
+  "tool_steps": 2,
+  "user_request": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

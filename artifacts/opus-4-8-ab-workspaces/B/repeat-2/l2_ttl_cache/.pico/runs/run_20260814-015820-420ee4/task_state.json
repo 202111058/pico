@@ -1,0 +1,17 @@
+{
+  "attempts": 6,
+  "checkpoint_id": "ckpt_69abfbc4",
+  "final_answer": "Updated `TTLCache.get()` to expire items when their age is greater than or equal to the TTL, preserving availability before the boundary and expiring exactly at it.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-015820-420ee4",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-015820-74cd74",
+  "tool_steps": 5,
+  "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

@@ -1,0 +1,563 @@
+{
+  "id": "20260814-103518-3ff25f",
+  "created_at": "2026-08-14T02:35:18.097197+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+      "created_at": "2026-08-14T02:35:18.098361+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "ls -la /Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+        "timeout": 20
+      },
+      "content": "exit_code: 0\n        stdout:\n        total 8\ndrwxr-xr-x  5 xiha  staff  160 Aug 14 10:35 .\ndrwxr-xr-x  3 xiha  staff   96 Aug 14 10:35 ..\ndrwxr-xr-x  4 xiha  staff  128 Aug 14 10:35 .pico\ndrwxr-xr-x  3 xiha  staff   96 Aug 11 15:11 tests\n-rw-r--r--  1 xiha  staff  169 Aug 11 15:11 validator.py\n        stderr:\n        (empty)",
+      "created_at": "2026-08-14T02:35:19.536593+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "validator.py",
+        "start": 1,
+        "end": 100
+      },
+      "content": "# validator.py\n   1: def validate_email(email):\n   2:     \"\"\"Validate email address.\"\"\"\n   3:     if \"@\" not in email:\n   4:         return False\n   5:     if \".\" not in email:\n   6:         return False\n   7:     return True",
+      "created_at": "2026-08-14T02:35:20.427141+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:22.929614+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:25.429774+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:28.114307+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:30.474802+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:33.050305+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:35.351096+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "validator.py",
+        "start": 1,
+        "end": 50
+      },
+      "content": "# validator.py\n   1: def validate_email(email):\n   2:     \"\"\"Validate email address.\"\"\"\n   3:     if \"@\" not in email:\n   4:         return False\n   5:     if \".\" not in email:\n   6:         return False\n   7:     return True",
+      "created_at": "2026-08-14T02:35:36.551415+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:38.845993+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:41.073383+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:43.882452+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:46.615312+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:50.617413+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:54.037684+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:56.356918+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "validator.py",
+        "content": ""
+      },
+      "content": "# validator.py\n   1: def validate_email(email):\n   2:     \"\"\"Validate email address.\"\"\"\n   3:     if \"@\" not in email:\n   4:         return False\n   5:     if \".\" not in email:\n   6:         return False\n   7:     return True",
+      "created_at": "2026-08-14T02:35:57.308612+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:35:59.875528+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:36:02.286450+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:36:04.854318+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:36:08.150552+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:36:10.686978+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-14T02:36:12.807610+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "validator.py",
+        "content": ""
+      },
+      "content": "# validator.py\n   1: def validate_email(email):\n   2:     \"\"\"Validate email address.\"\"\"\n   3:     if \"@\" not in email:\n   4:         return False\n   5:     if \".\" not in email:\n   6:         return False\n   7:     return True",
+      "created_at": "2026-08-14T02:36:13.712634+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+      "created_at": "2026-08-14T02:36:13.718968+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+      "recent_files": [
+        "validator.py"
+      ]
+    },
+    "episodic_notes": [
+      {
+        "text": "1: def validate_email(email): | 2:     \"\"\"Validate email address.\"\"\" | 3:     if \"@\" not in email:",
+        "tags": [
+          "validator.py"
+        ],
+        "source": "validator.py",
+        "created_at": "2026-08-14T02:36:13.712522+00:00",
+        "note_index": 3,
+        "kind": "episodic"
+      }
+    ],
+    "file_summaries": {
+      "validator.py": {
+        "summary": "1: def validate_email(email): | 2:     \"\"\"Validate email address.\"\"\" | 3:     if \"@\" not in email:",
+        "created_at": "2026-08-14T02:36:13.711540+00:00",
+        "freshness": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+      }
+    },
+    "task": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+    "files": [
+      "validator.py"
+    ],
+    "notes": [
+      "1: def validate_email(email): | 2:     \"\"\"Validate email address.\"\"\" | 3:     if \"@\" not in email:"
+    ],
+    "next_note_index": 4,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_d9b6db3d",
+    "items": {
+      "ckpt_8d340a47": {
+        "checkpoint_id": "ckpt_8d340a47",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T02:35:19.538397+00:00",
+        "current_goal": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "tool_executed: Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-103518-3ff25f",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_19969564": {
+        "checkpoint_id": "ckpt_19969564",
+        "parent_checkpoint_id": "ckpt_8d340a47",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T02:35:20.430405+00:00",
+        "current_goal": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "validator.py",
+            "freshness": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+          }
+        ],
+        "freshness": {
+          "validator.py": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+        },
+        "summary": "tool_executed: Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-103518-3ff25f",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_b984e63f": {
+        "checkpoint_id": "ckpt_b984e63f",
+        "parent_checkpoint_id": "ckpt_19969564",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T02:35:36.555093+00:00",
+        "current_goal": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "validator.py",
+            "freshness": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+          }
+        ],
+        "freshness": {
+          "validator.py": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+        },
+        "summary": "tool_executed: Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-103518-3ff25f",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_f39e0c6a": {
+        "checkpoint_id": "ckpt_f39e0c6a",
+        "parent_checkpoint_id": "ckpt_b984e63f",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T02:35:57.312885+00:00",
+        "current_goal": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "validator.py",
+            "freshness": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+          }
+        ],
+        "freshness": {
+          "validator.py": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+        },
+        "summary": "tool_executed: Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-103518-3ff25f",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_66d47c1c": {
+        "checkpoint_id": "ckpt_66d47c1c",
+        "parent_checkpoint_id": "ckpt_f39e0c6a",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T02:36:13.717284+00:00",
+        "current_goal": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "validator.py",
+            "freshness": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+          }
+        ],
+        "freshness": {
+          "validator.py": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+        },
+        "summary": "tool_executed: Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-103518-3ff25f",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_d9b6db3d": {
+        "checkpoint_id": "ckpt_d9b6db3d",
+        "parent_checkpoint_id": "ckpt_66d47c1c",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T02:36:13.722059+00:00",
+        "current_goal": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "completed": [
+          "Stopped after too many malformed model responses without a valid tool call or final answer."
+        ],
+        "excluded": [],
+        "current_blocker": "retry_limit_reached",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "validator.py",
+            "freshness": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+          }
+        ],
+        "freshness": {
+          "validator.py": "5209ce45e925a70bfd9053f1cb8c5e560faafdb407f0f00242f15d6988a039e7"
+        },
+        "summary": "retry_limit_reached: Fix the email validator to handle empty strings, None, and special characters correctly.",
+        "runtime_identity": {
+          "session_id": "20260814-103518-3ff25f",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-103518-3ff25f",
+    "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-ab-workspaces/A/repeat-1/l2_string_validator",
+    "model": "GLM-5.2",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 8,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "8ee9b3b8b596b71a90cb481bf4d2120f9ea48f6f0ca5b37e7530a1896712241a",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "full-valid",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

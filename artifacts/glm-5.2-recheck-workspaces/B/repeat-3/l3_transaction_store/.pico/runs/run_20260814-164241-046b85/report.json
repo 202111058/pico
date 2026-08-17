@@ -1,0 +1,157 @@
+{
+  "attempts": 27,
+  "checkpoint_id": "ckpt_8f58216d",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped: last candidate final failed verification and the run ended without another final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 108,
+      "rendered_chars": 108,
+      "section_chars": 130,
+      "text": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 1,
+      "older_entries_count": 7,
+      "raw_chars": 13827,
+      "rendered_chars": 5192,
+      "reused_file_summary_count": 1,
+      "summarized_tool_count": 6
+    },
+    "history_chars": 8545,
+    "memory_chars": 294,
+    "prefix_changed": false,
+    "prefix_chars": 6173,
+    "prefix_hash": "653dd026810ddd5149a5a75cf70f2f7c997911c106e430d32bf9a9866727a05c",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "653dd026810ddd5149a5a75cf70f2f7c997911c106e430d32bf9a9866727a05c",
+    "prompt_cache_supported": false,
+    "prompt_chars": 9315,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 91,
+      "rendered_chars": 91,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_sources": [
+        "store.py"
+      ]
+    },
+    "request_chars": 108,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 130,
+        "rendered_chars": 130
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 13827,
+        "rendered_chars": 5192
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 294,
+        "rendered_chars": 294
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6576,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 91,
+        "rendered_chars": 91
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3938,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "d4a1e5381bcc19c9afba15078a76757eec880e41bf128127b392b61d9c976be0"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-164241-046b85",
+  "status": "stopped",
+  "stop_reason": "verification_failed",
+  "task_id": "task_20260814-164241-0e5e8f",
+  "task_state": {
+    "attempts": 27,
+    "checkpoint_id": "ckpt_8f58216d",
+    "final_answer": "Stopped: last candidate final failed verification and the run ended without another final answer.",
+    "last_tool": "write_file",
+    "last_verification_reason": "command_failed",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-164241-046b85",
+    "status": "stopped",
+    "stop_reason": "verification_failed",
+    "task_id": "task_20260814-164241-0e5e8f",
+    "tool_steps": 10,
+    "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  },
+  "tool_steps": 10,
+  "verifier": {
+    "last_verification_reason": "command_failed",
+    "max_verification_attempts": 2,
+    "name": "runtime:l3_transaction_store",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  }
+}

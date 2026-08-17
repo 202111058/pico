@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_af44c3d4",
+  "final_answer": "Fixed `parse_enabled` in flags.py. The function now:\n- Returns booleans as-is\n- Parses common true strings (\"true\", \"1\", \"yes\", \"on\") case-insensitively \u2192 `True`\n- Parses common false strings (\"false\", \"0\", \"no\", \"off\") case-insensitively \u2192 `False`\n- Falls back to `bool(value)` for other inputs\n\nThe patch has been applied and the previously failing test (`parse_enabled(\"false\") is False`) should now pass.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-020617-ebc2b5",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-020617-87bb77",
+  "tool_steps": 3,
+  "user_request": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+  "verification_attempts": 2,
+  "verification_recoveries": 1,
+  "verification_status": "passed"
+}

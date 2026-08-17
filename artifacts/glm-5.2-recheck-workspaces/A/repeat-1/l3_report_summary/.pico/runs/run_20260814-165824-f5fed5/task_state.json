@@ -1,0 +1,17 @@
+{
+  "attempts": 1,
+  "checkpoint_id": "ckpt_d3769f2b",
+  "final_answer": "I'll find the summarize function to fix.",
+  "last_tool": "",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-165824-f5fed5",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-165824-47ba53",
+  "tool_steps": 0,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

@@ -1,0 +1,165 @@
+{
+  "attempts": 9,
+  "checkpoint_id": "ckpt_68331dae",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Done.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 125,
+      "rendered_chars": 125,
+      "section_chars": 147,
+      "text": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 1,
+      "raw_chars": 4256,
+      "rendered_chars": 2308,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 1
+    },
+    "history_chars": 2790,
+    "memory_chars": 340,
+    "prefix_changed": false,
+    "prefix_chars": 6262,
+    "prefix_hash": "8b6b1518e89ee6fc5569646d6f545ecab10f2036e871ecb29f7c9fcd3e7fc36e",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "8b6b1518e89ee6fc5569646d6f545ecab10f2036e871ecb29f7c9fcd3e7fc36e",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6587,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 184,
+      "rendered_chars": 184,
+      "rendered_count": 3,
+      "rendered_notes": [
+        "1: from api import fetch_user, get_user | 2: | 3:",
+        "1: from api import get_user | 2: | 3:",
+        "1: def get_user(user_id): | 2:     return {\"id\": user_id, \"name\": \"demo\"}"
+      ],
+      "selected_count": 3,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: from api import fetch_user, get_user | 2: | 3:",
+        "1: from api import get_user | 2: | 3:",
+        "1: def get_user(user_id): | 2:     return {\"id\": user_id, \"name\": \"demo\"}"
+      ],
+      "selected_sources": [
+        "tests/public_contract.py",
+        "service.py",
+        "api.py"
+      ]
+    },
+    "request_chars": 125,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 147,
+        "rendered_chars": 147
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 4256,
+        "rendered_chars": 2308
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 340,
+        "rendered_chars": 340
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6752,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 184,
+        "rendered_chars": 184
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 4,
+    "tool_signature": "8979155544f0d36f3071216547aa6abe37d0b9772cb48886910dfea2fe7a3af5",
+    "workspace_changed": false,
+    "workspace_chars": 3931,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "2e260d7a3b4ad6c44f113b011fa56927b9698b9340de956ff0c0c2f33a3e2691"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-163721-b0657a",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-163721-dfeccc",
+  "task_state": {
+    "attempts": 9,
+    "checkpoint_id": "ckpt_68331dae",
+    "final_answer": "Done.",
+    "last_tool": "read_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-163721-b0657a",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-163721-dfeccc",
+    "tool_steps": 7,
+    "user_request": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias.",
+    "verification_attempts": 2,
+    "verification_recoveries": 1,
+    "verification_status": "passed"
+  },
+  "tool_steps": 7,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_api_rename",
+    "verification_attempts": 2,
+    "verification_recoveries": 1,
+    "verification_status": "passed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_79121e0b",
+  "final_answer": "Fixed. Changed the expiry check in cache.py from `now - created_at > self.ttl_seconds` to `now - created_at >= self.ttl_seconds`, so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-031707-dda7d1",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-031707-01c2c2",
+  "tool_steps": 3,
+  "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

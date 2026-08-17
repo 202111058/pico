@@ -1,0 +1,17 @@
+{
+  "attempts": 2,
+  "checkpoint_id": "ckpt_64b2c425",
+  "final_answer": "",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-005209-a730c2",
+  "status": "running",
+  "stop_reason": "",
+  "task_id": "task_20260814-005209-70c98f",
+  "tool_steps": 1,
+  "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

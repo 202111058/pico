@@ -1,0 +1,165 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_8e0355b3",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Updated `Store.save_two` to snapshot existing data, roll back all changes if the second write fails, and re-raise the original error. Successful writes still save both values.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 108,
+      "rendered_chars": 108,
+      "section_chars": 130,
+      "text": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 2677,
+      "rendered_chars": 2629,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 2665,
+    "memory_chars": 314,
+    "prefix_changed": false,
+    "prefix_chars": 6169,
+    "prefix_hash": "c1f49fdc31e1622f935424b342da379eddb2e373b5988af890d5a4abef129ffe",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "c1f49fdc31e1622f935424b342da379eddb2e373b5988af890d5a4abef129ffe",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6888,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 207,
+      "rendered_chars": 207,
+      "rendered_count": 3,
+      "rendered_notes": [
+        "run_shell error on workspace; check the failure before retry",
+        "1: from store import Store | 2: import pytest | 3:",
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_count": 3,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "process",
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "run_shell error on workspace; check the failure before retry",
+        "1: from store import Store | 2: import pytest | 3:",
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_sources": [
+        "run_shell",
+        "tests/public_contract.py",
+        "store.py"
+      ]
+    },
+    "request_chars": 108,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 130,
+        "rendered_chars": 130
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 2677,
+        "rendered_chars": 2629
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 314,
+        "rendered_chars": 314
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6597,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 207,
+        "rendered_chars": 207
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3934,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "0f3deab13ce1e6081465a5134a5155e61f5a391a574fbfadb3262f543f88b483"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-024232-9a281e",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-024232-c1ac8f",
+  "task_state": {
+    "attempts": 7,
+    "checkpoint_id": "ckpt_8e0355b3",
+    "final_answer": "Updated `Store.save_two` to snapshot existing data, roll back all changes if the second write fails, and re-raise the original error. Successful writes still save both values.",
+    "last_tool": "run_shell",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-024232-9a281e",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-024232-c1ac8f",
+    "tool_steps": 6,
+    "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 6,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l3_transaction_store",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

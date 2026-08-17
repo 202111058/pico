@@ -1,0 +1,157 @@
+{
+  "attempts": 10,
+  "checkpoint_id": "ckpt_eec08c6b",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed `merge_json` in `merger.py` to recursively merge nested dicts: when both `base[key]` and `override[key]` are dicts, it merges them recursively instead of overwriting; otherwise it applies the override value.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 82,
+      "rendered_chars": 82,
+      "section_chars": 104,
+      "text": "Fix the JSON merge function to preserve nested fields instead of overwriting them."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 3,
+      "raw_chars": 3388,
+      "rendered_chars": 2660,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 3
+    },
+    "history_chars": 3118,
+    "memory_chars": 184,
+    "prefix_changed": false,
+    "prefix_chars": 6161,
+    "prefix_hash": "4c71324bd74828e38fc8f474557b2f8de2fa9f7a5bf899f3d2b6808ddc05eccd",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "4c71324bd74828e38fc8f474557b2f8de2fa9f7a5bf899f3d2b6808ddc05eccd",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6678,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 122,
+      "rendered_chars": 122,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: def merge_json(base, override): | 2:     \"\"\"Merge two JSON objects.\"\"\" | 3:     result = base.copy()"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def merge_json(base, override): | 2:     \"\"\"Merge two JSON objects.\"\"\" | 3:     result = base.copy()"
+      ],
+      "selected_sources": [
+        "merger.py"
+      ]
+    },
+    "request_chars": 82,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 104,
+        "rendered_chars": 104
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 3388,
+        "rendered_chars": 2660
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 184,
+        "rendered_chars": 184
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6513,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 122,
+        "rendered_chars": 122
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3926,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "f41fd0b0d25fd66ef3d1ca1750bf6a61a2be78a50504d30755b096212b1c1b82"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-112233-2cb5a6",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-112233-1d5e28",
+  "task_state": {
+    "attempts": 10,
+    "checkpoint_id": "ckpt_eec08c6b",
+    "final_answer": "Fixed `merge_json` in `merger.py` to recursively merge nested dicts: when both `base[key]` and `override[key]` are dicts, it merges them recursively instead of overwriting; otherwise it applies the override value.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-112233-2cb5a6",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-112233-1d5e28",
+    "tool_steps": 5,
+    "user_request": "Fix the JSON merge function to preserve nested fields instead of overwriting them.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 5,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_json_merge",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

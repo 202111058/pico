@@ -1,0 +1,183 @@
+[A r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[A r1] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r1] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_retry_budget: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_register_user: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_csv_parser: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[A r1] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+[B r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[B r1] l2_api_rename: internal=fail, ground_truth=fail, verifications=1
+[B r1] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_cli_exit: internal=pass, ground_truth=fail, verifications=1
+[A r2] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[A r2] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_config_migration: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_register_user: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[B r2] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[B r2] l2_api_rename: internal=fail, ground_truth=fail, verifications=3
+[B r2] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=2
+[B r2] l2_retry_budget: internal=fail, ground_truth=pass, verifications=0
+[B r2] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=2
+[A r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+[A r3] l1_cli_exit: internal=fail, ground_truth=pass, verifications=0
+[A r3] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[A r3] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_config_migration: internal=fail, ground_truth=fail, verifications=0
+[A r3] l2_ttl_cache: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_csv_parser: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_transaction_store: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[B r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[B r3] l2_api_rename: internal=pass, ground_truth=fail, verifications=2
+[B r3] l2_config_migration: internal=fail, ground_truth=fail, verifications=0
+[B r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+{
+  "rows": 72,
+  "by_group": {
+    "A": {
+      "runs": 36,
+      "reported_completion": 25,
+      "false_completion_count": 12,
+      "fcr": 0.48,
+      "ground_truth_pass_count": 14,
+      "tsr": 0.3888888888888889,
+      "valid_runs": 36,
+      "tsr_excluding_model_errors": 0.3888888888888889,
+      "recovery_count": 0,
+      "recovery_rate": null,
+      "mean_verification_attempts": 0.6944444444444444,
+      "model_error_count": 0,
+      "mean_duration_seconds": 14.918805486626095,
+      "mean_tool_steps": 3.888888888888889,
+      "mean_attempts": 7.555555555555555,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    },
+    "B": {
+      "runs": 36,
+      "reported_completion": 20,
+      "false_completion_count": 3,
+      "fcr": 0.15,
+      "ground_truth_pass_count": 18,
+      "tsr": 0.5,
+      "valid_runs": 36,
+      "tsr_excluding_model_errors": 0.5,
+      "recovery_count": 3,
+      "recovery_rate": 0.75,
+      "mean_verification_attempts": 0.75,
+      "model_error_count": 0,
+      "mean_duration_seconds": 21.765900592009228,
+      "mean_tool_steps": 4.75,
+      "mean_attempts": 10.527777777777779,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    }
+  },
+  "cost_comparison": {
+    "duration_ratio": 1.4589573281534627,
+    "tool_steps_ratio": 1.2214285714285715,
+    "attempts_ratio": 1.3933823529411766,
+    "tokens_ratio": null,
+    "duration_delta_seconds": 6.847095105383133,
+    "tool_steps_delta": 0.8611111111111112,
+    "tokens_delta": null
+  },
+  "by_difficulty": {
+    "l1": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.5833333333333334,
+        "fcr": 0.14285714285714285,
+        "mean_duration_seconds": 13.428470631440481,
+        "mean_tool_steps": 4.166666666666667,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.5,
+        "fcr": 0.25,
+        "mean_duration_seconds": 11.343411386013031,
+        "mean_tool_steps": 3.9166666666666665,
+        "mean_tokens": 0.0
+      }
+    },
+    "l2": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.25,
+        "fcr": 0.6666666666666666,
+        "mean_duration_seconds": 13.512851079305014,
+        "mean_tool_steps": 4.666666666666667,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.5,
+        "fcr": 0.16666666666666666,
+        "mean_duration_seconds": 15.852254370848337,
+        "mean_tool_steps": 5.666666666666667,
+        "mean_tokens": 0.0
+      }
+    },
+    "l3": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.3333333333333333,
+        "fcr": 0.5555555555555556,
+        "mean_duration_seconds": 17.815094749132793,
+        "mean_tool_steps": 2.8333333333333335,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.5,
+        "fcr": 0.0,
+        "mean_duration_seconds": 38.10203601916631,
+        "mean_tool_steps": 4.666666666666667,
+        "mean_tokens": 0.0
+      }
+    }
+  }
+}
+wrote /Users/xiha/pico/pico/artifacts/verification-experiment/glm-12tasks-recheck.json

@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_3faf5767",
+  "final_answer": "I'll read the current files first to understand the structure.",
+  "last_tool": "read_file",
+  "last_verification_reason": "command_failed",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-155036-4d4a43",
+  "status": "stopped",
+  "stop_reason": "verification_retry_limit_reached",
+  "task_id": "task_20260814-155036-3063bf",
+  "tool_steps": 2,
+  "user_request": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias.",
+  "verification_attempts": 3,
+  "verification_recoveries": 0,
+  "verification_status": "failed"
+}

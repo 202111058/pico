@@ -1,0 +1,17 @@
+{
+  "attempts": 3,
+  "checkpoint_id": "ckpt_7df00367",
+  "final_answer": "Fixed. `parse_enabled` now handles booleans directly, common truthy/falsy strings (`\"true\"`, `\"1\"`, `\"yes\"`, `\"y\"`, `\"on\"`, `\"enabled\"` vs others), and numeric values (nonzero = true).",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-170140-8cf283",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-170140-e44646",
+  "tool_steps": 2,
+  "user_request": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

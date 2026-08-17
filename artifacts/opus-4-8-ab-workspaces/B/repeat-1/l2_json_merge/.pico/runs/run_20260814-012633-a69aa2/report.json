@@ -1,0 +1,157 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_e831be0f",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Updated `merge_json` to recursively merge nested dictionaries, preserving existing nested fields while allowing override values to take precedence.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 82,
+      "rendered_chars": 82,
+      "section_chars": 104,
+      "text": "Fix the JSON merge function to preserve nested fields instead of overwriting them."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1578,
+      "rendered_chars": 1578,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1566,
+    "memory_chars": 281,
+    "prefix_changed": false,
+    "prefix_chars": 6162,
+    "prefix_hash": "60a607dc2c534310a65dc4af98f7b112fa4cdc50fba2cd7a7092f897372949df",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "60a607dc2c534310a65dc4af98f7b112fa4cdc50fba2cd7a7092f897372949df",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5693,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 122,
+      "rendered_chars": 122,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: def merge_json(base, override): | 2:     \"\"\"Merge two JSON objects.\"\"\" | 3:     result = base.copy()"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def merge_json(base, override): | 2:     \"\"\"Merge two JSON objects.\"\"\" | 3:     result = base.copy()"
+      ],
+      "selected_sources": [
+        "merger.py"
+      ]
+    },
+    "request_chars": 82,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 104,
+        "rendered_chars": 104
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1578,
+        "rendered_chars": 1578
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 281,
+        "rendered_chars": 281
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6540,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 122,
+        "rendered_chars": 122
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3927,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "a26b12942a2ce7880eb61023eacf18bfb0bbd18383dd095d49aa1e91781f549f"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-012633-a69aa2",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-012633-3ba452",
+  "task_state": {
+    "attempts": 5,
+    "checkpoint_id": "ckpt_e831be0f",
+    "final_answer": "Updated `merge_json` to recursively merge nested dictionaries, preserving existing nested fields while allowing override values to take precedence.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-012633-a69aa2",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-012633-3ba452",
+    "tool_steps": 4,
+    "user_request": "Fix the JSON merge function to preserve nested fields instead of overwriting them.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 4,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_json_merge",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

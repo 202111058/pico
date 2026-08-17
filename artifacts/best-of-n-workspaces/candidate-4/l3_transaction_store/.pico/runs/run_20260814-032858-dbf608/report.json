@@ -1,0 +1,161 @@
+{
+  "attempts": 9,
+  "checkpoint_id": "ckpt_890cb5c9",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed `Store.save_two` in store.py: it now raises the simulated failure before mutating `self.data`, so a failed second write leaves prior state untouched (rollback). The public contract tests\u2014successful save writes both values and failed save preserves old values\u2014now hold.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 108,
+      "rendered_chars": 108,
+      "section_chars": 130,
+      "text": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 2,
+      "raw_chars": 2681,
+      "rendered_chars": 2242,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 2
+    },
+    "history_chars": 2547,
+    "memory_chars": 314,
+    "prefix_changed": false,
+    "prefix_chars": 6168,
+    "prefix_hash": "79edc0c6103bb57f46e27b27ffefb341036d6c339fd8f71ef7f2be31b8f21d13",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "79edc0c6103bb57f46e27b27ffefb341036d6c339fd8f71ef7f2be31b8f21d13",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6438,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 144,
+      "rendered_chars": 144,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: from store import Store | 2: import pytest | 3:",
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: from store import Store | 2: import pytest | 3:",
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_sources": [
+        "tests/public_contract.py",
+        "store.py"
+      ]
+    },
+    "request_chars": 108,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 130,
+        "rendered_chars": 130
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 2681,
+        "rendered_chars": 2242
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 314,
+        "rendered_chars": 314
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6597,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 144,
+        "rendered_chars": 144
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3933,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "83b307b695ebd09386ac1a91d5e302c2a569d4ef43231dee3aa8d9559528f88f"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-032858-dbf608",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-032858-afc652",
+  "task_state": {
+    "attempts": 9,
+    "checkpoint_id": "ckpt_890cb5c9",
+    "final_answer": "Fixed `Store.save_two` in store.py: it now raises the simulated failure before mutating `self.data`, so a failed second write leaves prior state untouched (rollback). The public contract tests\u2014successful save writes both values and failed save preserves old values\u2014now hold.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-032858-dbf608",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-032858-afc652",
+    "tool_steps": 7,
+    "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 7,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 1,
+    "name": "runtime:l3_transaction_store",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

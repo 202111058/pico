@@ -1,0 +1,149 @@
+{
+  "attempts": 6,
+  "checkpoint_id": "ckpt_50bb1a1a",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Unable to update the file because the patch did not match the current contents.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 63,
+      "rendered_chars": 63,
+      "section_chars": 85,
+      "text": "Fix the rate limiter to work correctly under concurrent access."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 3710,
+      "rendered_chars": 3710,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 3698,
+    "memory_chars": 333,
+    "prefix_changed": false,
+    "prefix_chars": 6172,
+    "prefix_hash": "1afc8a6d4a686602a6c5e960c4b6cf152cb2b61b6ed230ea8ce282b0ab678e82",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "1afc8a6d4a686602a6c5e960c4b6cf152cb2b61b6ed230ea8ce282b0ab678e82",
+    "prompt_cache_supported": false,
+    "prompt_chars": 7759,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 23,
+      "rendered_chars": 23,
+      "rendered_count": 0,
+      "rendered_notes": [],
+      "selected_count": 0,
+      "selected_durable_count": 0,
+      "selected_kinds": [],
+      "selected_notes": [],
+      "selected_sources": []
+    },
+    "request_chars": 63,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 85,
+        "rendered_chars": 85
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 3710,
+        "rendered_chars": 3710
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 333,
+        "rendered_chars": 333
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6517,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 23,
+        "rendered_chars": 23
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3937,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "73deb53a0f9cdd71e2468516ff36c871ef2f0519941ce62d6dd1783988c18dde"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-042914-6ffbdb",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-042914-9ca5fb",
+  "task_state": {
+    "attempts": 6,
+    "checkpoint_id": "ckpt_50bb1a1a",
+    "final_answer": "Unable to update the file because the patch did not match the current contents.",
+    "last_tool": "read_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-042914-6ffbdb",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-042914-9ca5fb",
+    "tool_steps": 5,
+    "user_request": "Fix the rate limiter to work correctly under concurrent access.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 5,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 1,
+    "name": "runtime:l3_rate_limiter",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

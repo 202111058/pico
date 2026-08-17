@@ -1,0 +1,17 @@
+{
+  "attempts": 3,
+  "checkpoint_id": "ckpt_748def09",
+  "final_answer": "Done. cli.py now returns exit code 2 for both invalid usage cases (missing `--name` flag and missing name value), while valid `--name <value>` usage still prints `hello <value>` and returns 0. Since `__main__` raises `SystemExit(main())`, these return codes become the process exit status.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-030538-05d715",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-030538-1b7703",
+  "tool_steps": 2,
+  "user_request": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

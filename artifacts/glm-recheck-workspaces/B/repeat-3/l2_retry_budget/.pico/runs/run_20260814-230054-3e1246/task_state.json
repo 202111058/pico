@@ -1,0 +1,17 @@
+{
+  "attempts": 8,
+  "checkpoint_id": "ckpt_2546b759",
+  "final_answer": "Stopped after reaching the step limit without a final answer.",
+  "last_tool": "write_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-230054-3e1246",
+  "status": "stopped",
+  "stop_reason": "step_limit_reached",
+  "task_id": "task_20260814-230054-fd728c",
+  "tool_steps": 8,
+  "user_request": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

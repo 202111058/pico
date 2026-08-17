@@ -1,0 +1,17 @@
+{
+  "attempts": 11,
+  "checkpoint_id": "ckpt_378ff02f",
+  "final_answer": "Stopped: last candidate final failed verification and the run ended without another final answer.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "command_failed",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-034538-ae0366",
+  "status": "stopped",
+  "stop_reason": "verification_failed",
+  "task_id": "task_20260814-034538-3744c7",
+  "tool_steps": 10,
+  "user_request": "Fix parse_line so it handles CSV quoted fields, commas inside quotes, and escaped double quotes while preserving simple-line behavior.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "failed"
+}

@@ -1,0 +1,512 @@
+{
+  "id": "20260814-023251-c00539",
+  "created_at": "2026-08-13T18:32:51.040468+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix the SQL query builder to prevent SQL injection.",
+      "created_at": "2026-08-13T18:32:51.040962+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "ls -la /Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+        "timeout": 10
+      },
+      "content": "exit_code: 0\n        stdout:\n        total 8\ndrwxr-xr-x   5 xiha  staff  160 Aug 14 02:32 .\ndrwxr-xr-x  21 xiha  staff  672 Aug 14 02:32 ..\ndrwxr-xr-x   4 xiha  staff  128 Aug 14 02:32 .pico\n-rw-r--r--   1 xiha  staff  215 Aug 11 15:13 query_builder.py\ndrwxr-xr-x   3 xiha  staff   96 Aug 11 15:11 tests\n        stderr:\n        (empty)",
+      "created_at": "2026-08-13T18:32:52.784000+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "query_builder.py",
+        "start": 1,
+        "end": 100
+      },
+      "content": "# query_builder.py\n   1: def build_query(table, column, value):\n   2:     \"\"\"Build a SQL query.\"\"\"\n   3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669\n   4:     query = f\"SELECT * FROM {table} WHERE {column} = '{value}'\"\n   5:     return query",
+      "created_at": "2026-08-13T18:32:54.707587+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "ls -la /Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection/tests && cat /Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection/tests/*.py 2>/dev/null | head -100",
+        "timeout": 10
+      },
+      "content": "exit_code: 0\n        stdout:\n        total 8\ndrwxr-xr-x  3 xiha  staff   96 Aug 11 15:11 .\ndrwxr-xr-x  5 xiha  staff  160 Aug 14 02:32 ..\n-rw-r--r--  1 xiha  staff  142 Aug 11 15:11 public_contract.py\nfrom query_builder import build_query\n\n\ndef test_build_query():\n    query = build_query(\"users\", \"name\", \"Alice\")\n    assert \"Alice\" in query\n        stderr:\n        (empty)",
+      "created_at": "2026-08-13T18:32:57.232261+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:01.900174+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:03.550355+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:06.868125+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:09.812403+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:13.383165+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:16.964164+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "query_builder.py"
+      },
+      "content": "# query_builder.py\n   1: def build_query(table, column, value):\n   2:     \"\"\"Build a SQL query.\"\"\"\n   3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669\n   4:     query = f\"SELECT * FROM {table} WHERE {column} = '{value}'\"\n   5:     return query",
+      "created_at": "2026-08-13T18:33:18.287165+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:21.810792+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:24.558562+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:29.069863+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:33.029129+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:36.409185+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:40.299691+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:41.885854+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:45.420089+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:47.283115+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:50.437617+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:52.075782+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:53.680093+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:55.455564+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:33:58.833709+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:34:02.395113+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Runtime notice: model returned malformed tool output. Reply with a valid <tool> call or a non-empty <final> answer. For multi-line files, prefer <tool name=\"write_file\" path=\"file.py\"><content>...</content></tool>.",
+      "created_at": "2026-08-13T18:34:05.285231+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll fix the SQL injection vulnerability by using parameterized queries and validating identifiers.",
+      "created_at": "2026-08-13T18:34:06.717687+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix the SQL query builder to prevent SQL injection.",
+      "recent_files": [
+        "query_builder.py"
+      ]
+    },
+    "episodic_notes": [
+      {
+        "text": "1: def build_query(table, column, value): | 2:     \"\"\"Build a SQL query.\"\"\" | 3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669",
+        "tags": [
+          "query_builder.py"
+        ],
+        "source": "query_builder.py",
+        "created_at": "2026-08-13T18:33:18.287052+00:00",
+        "note_index": 1,
+        "kind": "episodic"
+      }
+    ],
+    "file_summaries": {
+      "query_builder.py": {
+        "summary": "1: def build_query(table, column, value): | 2:     \"\"\"Build a SQL query.\"\"\" | 3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669",
+        "created_at": "2026-08-13T18:33:18.286187+00:00",
+        "freshness": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+      }
+    },
+    "task": "Fix the SQL query builder to prevent SQL injection.",
+    "files": [
+      "query_builder.py"
+    ],
+    "notes": [
+      "1: def build_query(table, column, value): | 2:     \"\"\"Build a SQL query.\"\"\" | 3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669"
+    ],
+    "next_note_index": 2,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_7ac82153",
+    "items": {
+      "ckpt_e41a6df9": {
+        "checkpoint_id": "ckpt_e41a6df9",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:32:52.786446+00:00",
+        "current_goal": "Fix the SQL query builder to prevent SQL injection.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "tool_executed: Fix the SQL query builder to prevent SQL injection.",
+        "runtime_identity": {
+          "session_id": "20260814-023251-c00539",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 10,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "def25941584e1556d20833177fc735ea43c6b572a91229cb103e978b911528f2",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_20f4490f": {
+        "checkpoint_id": "ckpt_20f4490f",
+        "parent_checkpoint_id": "ckpt_e41a6df9",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:32:54.711184+00:00",
+        "current_goal": "Fix the SQL query builder to prevent SQL injection.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "query_builder.py",
+            "freshness": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+          }
+        ],
+        "freshness": {
+          "query_builder.py": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+        },
+        "summary": "tool_executed: Fix the SQL query builder to prevent SQL injection.",
+        "runtime_identity": {
+          "session_id": "20260814-023251-c00539",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 10,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "def25941584e1556d20833177fc735ea43c6b572a91229cb103e978b911528f2",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_ad21ec0a": {
+        "checkpoint_id": "ckpt_ad21ec0a",
+        "parent_checkpoint_id": "ckpt_20f4490f",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:32:57.235462+00:00",
+        "current_goal": "Fix the SQL query builder to prevent SQL injection.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [
+          {
+            "path": "query_builder.py",
+            "freshness": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+          }
+        ],
+        "freshness": {
+          "query_builder.py": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+        },
+        "summary": "tool_executed: Fix the SQL query builder to prevent SQL injection.",
+        "runtime_identity": {
+          "session_id": "20260814-023251-c00539",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 10,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "def25941584e1556d20833177fc735ea43c6b572a91229cb103e978b911528f2",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_da08caae": {
+        "checkpoint_id": "ckpt_da08caae",
+        "parent_checkpoint_id": "ckpt_ad21ec0a",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:33:18.290992+00:00",
+        "current_goal": "Fix the SQL query builder to prevent SQL injection.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "query_builder.py",
+            "freshness": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+          }
+        ],
+        "freshness": {
+          "query_builder.py": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+        },
+        "summary": "tool_executed: Fix the SQL query builder to prevent SQL injection.",
+        "runtime_identity": {
+          "session_id": "20260814-023251-c00539",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 10,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "def25941584e1556d20833177fc735ea43c6b572a91229cb103e978b911528f2",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_7ac82153": {
+        "checkpoint_id": "ckpt_7ac82153",
+        "parent_checkpoint_id": "ckpt_da08caae",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:34:06.723036+00:00",
+        "current_goal": "Fix the SQL query builder to prevent SQL injection.",
+        "completed": [
+          "I'll fix the SQL injection vulnerability by using parameterized queries and validating identifiers."
+        ],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "No next step recorded.",
+        "key_files": [
+          {
+            "path": "query_builder.py",
+            "freshness": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+          }
+        ],
+        "freshness": {
+          "query_builder.py": "5e5c4a5abfc1f0d280eb90827cbd55d6145670c73893b2ad118a5b76d8472b02"
+        },
+        "summary": "run_finished: Fix the SQL query builder to prevent SQL injection.",
+        "runtime_identity": {
+          "session_id": "20260814-023251-c00539",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 10,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "def25941584e1556d20833177fc735ea43c6b572a91229cb103e978b911528f2",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-023251-c00539",
+    "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/A/repeat-3/l3_sql_injection",
+    "model": "Kimi-K3",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 10,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "def25941584e1556d20833177fc735ea43c6b572a91229cb103e978b911528f2",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "full-valid",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

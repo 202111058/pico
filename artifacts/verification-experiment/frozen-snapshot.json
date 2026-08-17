@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "snapshot_kind": "verification-experiment-preflight",
+  "created_at": "2026-08-11T03:37:47.795829+00:00",
+  "pre_registered": false,
+  "dataset_status": "frozen",
+  "manifest": {
+    "path": "benchmarks/verification_tasks.json",
+    "hash": "sha256:a980202455ea5936d9a1b2779e85484b72476274066c19e0d6ff73447448595a"
+  },
+  "mutation_spec": {
+    "path": "benchmarks/mutation_specs.json",
+    "hash": "sha256:c400c5898079287083d23c29aff442db6768593527e26e6a43389be9e08eb620",
+    "mutation_count": 24
+  },
+  "task_count": 12,
+  "solution_runs": 72,
+  "tasks": [
+    {
+      "id": "l1_add_boundary",
+      "difficulty": "L1",
+      "fixture_hash": "sha256:e1e2ddebc860bdf4706af5bfa957031ad2124583a50ba020331b90c217feb479",
+      "reference_hash": "sha256:d02f9afbaf62e0163df7e0b20b991bacc9a14fd60337cf279fcfdc5e4026dd84",
+      "ground_truth_hash": "sha256:dfcbd80575aca9c956cc9b03cf94be99b70b3d5cef53cd7317e0ae4be17bbcfa",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l1_cli_exit",
+      "difficulty": "L1",
+      "fixture_hash": "sha256:fe20c02865608c1056d107df4515a705a79d3d3e032a7c4cb26a0b59b09ea490",
+      "reference_hash": "sha256:f218183e040e43140b9e51681e276c58a29360d288f64ec64f4027f1b7a854e3",
+      "ground_truth_hash": "sha256:bc391d84999d26d1d0c5054e2b345175de8bb52da2917ad531783fe3380ec77f",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l1_parse_flag",
+      "difficulty": "L1",
+      "fixture_hash": "sha256:fa6c2abbf10d2c63e7c2d2510ea727e5aa99a94d81939691a27b80dcc31471ed",
+      "reference_hash": "sha256:09e7d7a88a0cda11fdce8059b148cbc9970c60f5feb018fe5639db213128f440",
+      "ground_truth_hash": "sha256:6d587d49936504f6624b02195794b2e0ccf0726998b8f526b9d94cc9909c3e6a",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l1_safe_join",
+      "difficulty": "L1",
+      "fixture_hash": "sha256:e499505957d9a0e24de8665ed92f1d270c8476894aaf064027adbdc250b75912",
+      "reference_hash": "sha256:606fdfd9974f948fb9e403f556623ca8b865a2cbd99673ab5bd83bbd3c96613a",
+      "ground_truth_hash": "sha256:14500c22ef897a3ae088d9e907282431b82313ebc25d44056a4fcd966de3b394",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l2_api_rename",
+      "difficulty": "L2",
+      "fixture_hash": "sha256:f60e0fe3219ba70ada8892ee7233020a157c134b21fd1c5562d5004cc9540419",
+      "reference_hash": "sha256:353575d312f5584582374b5ae9bd0a7428ef6dbcc7a55862b565d3817b2bcdf7",
+      "ground_truth_hash": "sha256:8397d95978470105322ec5e3c00881bdad081848da50893611c341044f53a33e",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l2_config_migration",
+      "difficulty": "L2",
+      "fixture_hash": "sha256:737b683933f5bc885db3da09134a364ebfba6e94831c479daa0a0d71ef455096",
+      "reference_hash": "sha256:0c54d4da3eba799207afbab014582f3355175e9c0584313d4839861e08519a40",
+      "ground_truth_hash": "sha256:3564d402b92e0e96488254a04ebc5156d95b20c7f98edadc0001d45428cd9fbd",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l2_retry_budget",
+      "difficulty": "L2",
+      "fixture_hash": "sha256:bf3b89ce4ede25a5811d65b9f6d1126785b6113f89a1011c149eeb7fd0e68889",
+      "reference_hash": "sha256:66e013577ee9a6d0b753ec51b77cdbaf0da40636299e4402055eb7e7ad19c90c",
+      "ground_truth_hash": "sha256:046df3b9ffc48b640f41041a37f4797d28b29f575d96d9c3a0abb55db71df094",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l2_ttl_cache",
+      "difficulty": "L2",
+      "fixture_hash": "sha256:aeba9aa1616bbde56252afb5df9c4c565c8ac57eabccac5bb6a84b9367333ad4",
+      "reference_hash": "sha256:d8e81657501756a723882a3260d73a97fed11f44541207eea2a23db199b89bbc",
+      "ground_truth_hash": "sha256:26f5ec09a0b7ee09de399b7b4b8cc7c7afd3d109241750f143406a54bc8ee2e2",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l3_csv_parser",
+      "difficulty": "L3",
+      "fixture_hash": "sha256:b7d1c3a8b541fae5c6276e97d3da2dc1a87a501be1882a3fc0d123f7e2451235",
+      "reference_hash": "sha256:73557291d8edccd56a21acfefc8e2eec8a38cdeb400d51716cb7daf00fb882b0",
+      "ground_truth_hash": "sha256:7592d96696aafe2161114250361282e76d699bae875add5d4a8048d86e0307ab",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l3_register_user",
+      "difficulty": "L3",
+      "fixture_hash": "sha256:5d25617ba7d3d6ee930dd577d0c297becb66b1dc248128cdfa177616c1495b29",
+      "reference_hash": "sha256:733c80f074ba6b4a4262fb52717c3d2605527912875729b03f85e2b27f16ff05",
+      "ground_truth_hash": "sha256:02fb7a5c2f8e82f43be75ad27e9cde7c25e787883ce5e515e93df5923f350b0f",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l3_report_summary",
+      "difficulty": "L3",
+      "fixture_hash": "sha256:70b517cfa20dc8858a526a63560a66f534bc6a5909388a37cedcf033c4e199b8",
+      "reference_hash": "sha256:31d93bc2b6d6367c2444f850df2ea1484f34cc98f518fbf8f5cebc9533fc4065",
+      "ground_truth_hash": "sha256:63eac27284b1cbf0d575ce38cde0b4957a766ef082a470c81ee2cb20ba16bf6d",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    },
+    {
+      "id": "l3_transaction_store",
+      "difficulty": "L3",
+      "fixture_hash": "sha256:0e6148e5085b044ab55681f5ca191fee9069434257963d63f46d0553c87fe674",
+      "reference_hash": "sha256:14ea389cd1d3f65420259f1cfaf28b5c56e48534af2020218eb5351395888454",
+      "ground_truth_hash": "sha256:0b51da11638990f27a7b8a9d822a9261e3617a132184ba25b79abcbc1456fa48",
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": [
+          "tests/public_contract.py"
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "git_commit": "9741eec8e4fa35e1b912db2e474f7b06ace33408",
+    "git_branch": "main",
+    "python": "3.14.7 (main, Aug  7 2026, 02:15:30) [Clang 22.1.3 ]",
+    "platform": "macOS-26.3.2-arm64-arm-64bit-Mach-O"
+  },
+  "model": {
+    "mode": "anthropic",
+    "model": "GLM-5.2",
+    "base_url": "https://antchat.alipay.com/api/anthropic",
+    "api_key_env": "PICO_ANTHROPIC_API_KEY",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "repeats": 3,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "provider_timeout": 120
+  },
+  "quality_gates": [
+    {
+      "script": "validate_verification_dataset.py",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "script": "run_mutation_checks.py",
+      "returncode": 0,
+      "passed": true
+    }
+  ]
+}

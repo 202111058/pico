@@ -1,0 +1,17 @@
+{
+  "attempts": 1,
+  "checkpoint_id": "ckpt_5ae621ef",
+  "final_answer": "I'll start by finding the file containing `run_with_retries`.",
+  "last_tool": "",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-153004-6f87cc",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-153004-a2b6b0",
+  "tool_steps": 0,
+  "user_request": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

@@ -1,0 +1,17 @@
+{
+  "attempts": 6,
+  "checkpoint_id": "ckpt_cb51f962",
+  "final_answer": "Fixed. `parse_enabled` in flags.py now handles booleans directly and parses common true/false strings (\"true\"/\"1\"/\"yes\"/\"on\" and \"false\"/\"0\"/\"no\"/\"off\", case-insensitive with whitespace stripped). Verified: both tests in tests/public_contract.py pass.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-030130-2300f9",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-030130-58b496",
+  "tool_steps": 4,
+  "user_request": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+  "verification_attempts": 2,
+  "verification_recoveries": 1,
+  "verification_status": "passed"
+}

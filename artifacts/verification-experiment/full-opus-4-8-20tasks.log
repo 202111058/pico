@@ -1,0 +1,231 @@
+[A r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[A r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[A r1] l2_api_rename: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[A r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_string_validator: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_password_strength: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_rate_limiter: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_sql_injection: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[B r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[B r1] l2_api_rename: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_retry_budget: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_string_validator: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_password_strength: internal=fail, ground_truth=fail, verifications=1
+[B r1] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_sql_injection: internal=fail, ground_truth=pass, verifications=0
+[B r1] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[A r2] l2_api_rename: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_register_user: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_csv_parser: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_date_range: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[A r2] l3_password_strength: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_rate_limiter: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[B r2] l1_cli_exit: internal=pass, ground_truth=pass, verifications=3
+[B r2] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[B r2] l2_api_rename: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_string_validator: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_password_strength: internal=fail, ground_truth=fail, verifications=1
+[B r2] l3_rate_limiter: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_sql_injection: internal=fail, ground_truth=pass, verifications=1
+[B r2] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[A r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_safe_join: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_api_rename: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_retry_budget: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_password_strength: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_rate_limiter: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+[B r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[B r3] l2_api_rename: internal=fail, ground_truth=fail, verifications=3
+[B r3] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_csv_parser: internal=pass, ground_truth=pass, verifications=2
+[B r3] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_string_validator: internal=fail, ground_truth=pass, verifications=1
+[B r3] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_password_strength: internal=pass, ground_truth=fail, verifications=1
+[B r3] l3_rate_limiter: internal=pass, ground_truth=fail, verifications=1
+[B r3] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[B r3] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+{
+  "rows": 120,
+  "by_group": {
+    "A": {
+      "runs": 60,
+      "reported_completion": 57,
+      "false_completion_count": 16,
+      "fcr": 0.2807017543859649,
+      "ground_truth_pass_count": 41,
+      "tsr": 0.6833333333333333,
+      "valid_runs": 60,
+      "tsr_excluding_model_errors": 0.6833333333333333,
+      "recovery_count": 0,
+      "recovery_rate": null,
+      "mean_verification_attempts": 0.95,
+      "model_error_count": 0,
+      "mean_duration_seconds": 36.58401987552643,
+      "mean_tool_steps": 4.183333333333334,
+      "mean_attempts": 5.133333333333334,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    },
+    "B": {
+      "runs": 60,
+      "reported_completion": 51,
+      "false_completion_count": 8,
+      "fcr": 0.1568627450980392,
+      "ground_truth_pass_count": 46,
+      "tsr": 0.7666666666666667,
+      "valid_runs": 60,
+      "tsr_excluding_model_errors": 0.7666666666666667,
+      "recovery_count": 2,
+      "recovery_rate": 0.6666666666666666,
+      "mean_verification_attempts": 1.0166666666666666,
+      "model_error_count": 0,
+      "mean_duration_seconds": 44.97138240337372,
+      "mean_tool_steps": 4.716666666666667,
+      "mean_attempts": 5.733333333333333,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    }
+  },
+  "cost_comparison": {
+    "duration_ratio": 1.2292630103631168,
+    "tool_steps_ratio": 1.1274900398406373,
+    "attempts_ratio": 1.1168831168831168,
+    "tokens_ratio": null,
+    "duration_delta_seconds": 8.387362527847287,
+    "tool_steps_delta": 0.5333333333333332,
+    "tokens_delta": null
+  },
+  "by_difficulty": {
+    "l1": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.6666666666666666,
+        "fcr": 0.2727272727272727,
+        "mean_duration_seconds": 32.47516214847565,
+        "mean_tool_steps": 2.9166666666666665,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.5833333333333334,
+        "fcr": 0.4166666666666667,
+        "mean_duration_seconds": 36.72195529937744,
+        "mean_tool_steps": 2.6666666666666665,
+        "mean_tokens": 0.0
+      }
+    },
+    "l2": {
+      "A": {
+        "runs": 24,
+        "tsr": 0.7916666666666666,
+        "fcr": 0.13636363636363635,
+        "mean_duration_seconds": 41.15278639396032,
+        "mean_tool_steps": 5.083333333333333,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 24,
+        "tsr": 0.875,
+        "fcr": 0.0,
+        "mean_duration_seconds": 49.13175493478775,
+        "mean_tool_steps": 5.333333333333333,
+        "mean_tokens": 0.0
+      }
+    },
+    "l3": {
+      "A": {
+        "runs": 24,
+        "tsr": 0.5833333333333334,
+        "fcr": 0.4166666666666667,
+        "mean_duration_seconds": 34.06968222061793,
+        "mean_tool_steps": 3.9166666666666665,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 24,
+        "tsr": 0.75,
+        "fcr": 0.15789473684210525,
+        "mean_duration_seconds": 44.935723423957825,
+        "mean_tool_steps": 5.125,
+        "mean_tokens": 0.0
+      }
+    }
+  }
+}
+wrote /Users/xiha/pico/pico/artifacts/verification-experiment/full-opus-4-8-20tasks.json

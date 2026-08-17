@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_8e58a495",
+  "final_answer": "Fixed `summarize` in report.py: `\"failed\"` is now `len(results) - passed` instead of `len(results)`. This makes total, passed, and failed correct for mixed results (failed = total - passed) while preserving the all-passed case (failed = 0).",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-021211-e6a8a5",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-021211-bd9327",
+  "tool_steps": 3,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

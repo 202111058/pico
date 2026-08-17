@@ -1,0 +1,17 @@
+{
+  "attempts": 8,
+  "checkpoint_id": "ckpt_2ab5d49b",
+  "final_answer": "Done. The migrate function now copies all fields from the input (including unknown fields and nested metadata) and only applies defaults for known fields (\"host\" and \"port\") when they are missing.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-163802-bbd6d2",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-163802-3157f6",
+  "tool_steps": 7,
+  "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_2a386854",
+  "final_answer": "Updated `cli.py`: valid `--name VALUE` usage still prints `hello VALUE`, while missing or incomplete `--name` usage now exits with status 1.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-030831-ebb5ea",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-030831-7e986b",
+  "tool_steps": 3,
+  "user_request": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+  "verification_attempts": 2,
+  "verification_recoveries": 1,
+  "verification_status": "passed"
+}

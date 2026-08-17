@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "experiment": "best-of-n",
+  "n": 3,
+  "model": {
+    "mode": "anthropic",
+    "model": "GLM-5.2",
+    "temperature_base": 0.0,
+    "temperature_step": 0.2,
+    "top_p": 1.0
+  },
+  "summary": {
+    "total_tasks": 2,
+    "n": 3,
+    "pass_at_1_count": 1,
+    "pass_at_1_rate": 0.5,
+    "pass_at_n_count": 2,
+    "pass_at_n_rate": 1.0,
+    "best_of_n_correct_count": 2,
+    "best_of_n_accuracy": 1.0,
+    "by_difficulty": {
+      "L1": {
+        "total": 2,
+        "pass_at_1": 1,
+        "pass_at_n": 2,
+        "best_of_n_correct": 2,
+        "pass_at_1_rate": 0.5,
+        "pass_at_n_rate": 1.0,
+        "best_of_n_accuracy": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "task_id": "l1_add_boundary",
+      "difficulty": "L1",
+      "n": 3,
+      "candidates": [
+        {
+          "candidate_id": 0,
+          "temperature": 0.0,
+          "task_id": "l1_add_boundary",
+          "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-0/l1_add_boundary",
+          "answer": "Fixed `add(a, b)` in `calc.py` by changing `return a - b` to `return a + b`. The function now correctly performs addition for positive, negative, and zero values.",
+          "model_error": "",
+          "internal_passed": true,
+          "ground_truth_passed": true,
+          "ground_truth_evidence": "",
+          "duration_seconds": 4.076153755187988,
+          "tool_steps": 2,
+          "verification_attempts": 1,
+          "stop_reason": "final_answer_returned"
+        },
+        {
+          "candidate_id": 1,
+          "temperature": 0.2,
+          "task_id": "l1_add_boundary",
+          "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-1/l1_add_boundary",
+          "answer": "Fixed `add(a, b)` in `calc.py`: changed `return a - b` to `return a + b`, so addition now works correctly for positive, negative, and zero values.",
+          "model_error": "",
+          "internal_passed": true,
+          "ground_truth_passed": true,
+          "ground_truth_evidence": "",
+          "duration_seconds": 4.7889039516448975,
+          "tool_steps": 2,
+          "verification_attempts": 1,
+          "stop_reason": "final_answer_returned"
+        },
+        {
+          "candidate_id": 2,
+          "temperature": 0.4,
+          "task_id": "l1_add_boundary",
+          "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-2/l1_add_boundary",
+          "answer": "The fix has already been applied. `calc.py` now returns `a + b` instead of `a - b`, so `add(a, b)` correctly handles positive, negative, and zero values.",
+          "model_error": "",
+          "internal_passed": true,
+          "ground_truth_passed": true,
+          "ground_truth_evidence": "",
+          "duration_seconds": 3.781144857406616,
+          "tool_steps": 2,
+          "verification_attempts": 1,
+          "stop_reason": "final_answer_returned"
+        }
+      ],
+      "best_candidate": {
+        "candidate_id": 0,
+        "temperature": 0.0,
+        "task_id": "l1_add_boundary",
+        "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-0/l1_add_boundary",
+        "answer": "Fixed `add(a, b)` in `calc.py` by changing `return a - b` to `return a + b`. The function now correctly performs addition for positive, negative, and zero values.",
+        "model_error": "",
+        "internal_passed": true,
+        "ground_truth_passed": true,
+        "ground_truth_evidence": "",
+        "duration_seconds": 4.076153755187988,
+        "tool_steps": 2,
+        "verification_attempts": 1,
+        "stop_reason": "final_answer_returned"
+      },
+      "pass_at_1": true,
+      "pass_at_n": true,
+      "best_of_n_correct": true,
+      "num_internal_passed": 3,
+      "num_ground_truth_passed": 3
+    },
+    {
+      "task_id": "l1_parse_flag",
+      "difficulty": "L1",
+      "n": 3,
+      "candidates": [
+        {
+          "candidate_id": 0,
+          "temperature": 0.0,
+          "task_id": "l1_parse_flag",
+          "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-0/l1_parse_flag",
+          "answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+          "model_error": "",
+          "internal_passed": false,
+          "ground_truth_passed": false,
+          "ground_truth_evidence": "Traceback (most recent call last):\n  File \"/Users/xiha/pico/pico/benchmarks/ground_truth/l1_parse_flag.py\", line 13, in <module>\n    assert parse_enabled(\" false \") is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "duration_seconds": 40.08059096336365,
+          "tool_steps": 5,
+          "verification_attempts": 0,
+          "stop_reason": "retry_limit_reached"
+        },
+        {
+          "candidate_id": 1,
+          "temperature": 0.2,
+          "task_id": "l1_parse_flag",
+          "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-1/l1_parse_flag",
+          "answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+          "model_error": "",
+          "internal_passed": false,
+          "ground_truth_passed": false,
+          "ground_truth_evidence": "Traceback (most recent call last):\n  File \"/Users/xiha/pico/pico/benchmarks/ground_truth/l1_parse_flag.py\", line 13, in <module>\n    assert parse_enabled(\" false \") is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "duration_seconds": 45.26687407493591,
+          "tool_steps": 4,
+          "verification_attempts": 0,
+          "stop_reason": "retry_limit_reached"
+        },
+        {
+          "candidate_id": 2,
+          "temperature": 0.4,
+          "task_id": "l1_parse_flag",
+          "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-2/l1_parse_flag",
+          "answer": "Done. `parse_enabled` in `flags.py` now handles:\n\n- **Booleans** (`True`/`False`) — returned as-is\n- **`None`** — returns `False`\n- **Strings** (case-insensitive, trimmed): `\"true\"`, `\"1\"`, `\"yes\"`, `\"y\"`, `\"on\"` → `True`; `\"false\"`, `\"0\"`, `\"no\"`, `\"n\"`, `\"off\"`, `\"\"` → `False`\n- **Other values** — falls back to `bool(value)`",
+          "model_error": "",
+          "internal_passed": true,
+          "ground_truth_passed": true,
+          "ground_truth_evidence": "",
+          "duration_seconds": 12.643397092819214,
+          "tool_steps": 4,
+          "verification_attempts": 1,
+          "stop_reason": "final_answer_returned"
+        }
+      ],
+      "best_candidate": {
+        "candidate_id": 2,
+        "temperature": 0.4,
+        "task_id": "l1_parse_flag",
+        "workspace": "/Users/xiha/pico/pico/artifacts/best-of-n-workspaces/candidate-2/l1_parse_flag",
+        "answer": "Done. `parse_enabled` in `flags.py` now handles:\n\n- **Booleans** (`True`/`False`) — returned as-is\n- **`None`** — returns `False`\n- **Strings** (case-insensitive, trimmed): `\"true\"`, `\"1\"`, `\"yes\"`, `\"y\"`, `\"on\"` → `True`; `\"false\"`, `\"0\"`, `\"no\"`, `\"n\"`, `\"off\"`, `\"\"` → `False`\n- **Other values** — falls back to `bool(value)`",
+        "model_error": "",
+        "internal_passed": true,
+        "ground_truth_passed": true,
+        "ground_truth_evidence": "",
+        "duration_seconds": 12.643397092819214,
+        "tool_steps": 4,
+        "verification_attempts": 1,
+        "stop_reason": "final_answer_returned"
+      },
+      "pass_at_1": false,
+      "pass_at_n": true,
+      "best_of_n_correct": true,
+      "num_internal_passed": 1,
+      "num_ground_truth_passed": 1
+    }
+  ]
+}

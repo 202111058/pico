@@ -1,0 +1,123 @@
+{
+  "id": "20260814-225555-2a5659",
+  "created_at": "2026-08-14T14:55:55.409480+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/glm-recheck-workspaces/A/repeat-3/l3_transaction_store",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+      "created_at": "2026-08-14T14:55:55.409963+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll start by finding the Store class and its save_two method.",
+      "created_at": "2026-08-14T14:55:56.264595+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+      "recent_files": []
+    },
+    "episodic_notes": [],
+    "file_summaries": {},
+    "task": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+    "files": [],
+    "notes": [],
+    "next_note_index": 0,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_878f46e2",
+    "items": {
+      "ckpt_878f46e2": {
+        "checkpoint_id": "ckpt_878f46e2",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T14:55:56.266743+00:00",
+        "current_goal": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+        "completed": [
+          "I'll start by finding the Store class and its save_two method."
+        ],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "No next step recorded.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "run_finished: Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+        "runtime_identity": {
+          "session_id": "20260814-225555-2a5659",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-recheck-workspaces/A/repeat-3/l3_transaction_store",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 10,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "48b8d5acf274c532da82d41ac1ad0956be3b6c858baa1c4cf567d99f23731f78",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-225555-2a5659",
+    "cwd": "/Users/xiha/pico/pico/artifacts/glm-recheck-workspaces/A/repeat-3/l3_transaction_store",
+    "model": "GLM-5.2",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 10,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "48b8d5acf274c532da82d41ac1ad0956be3b6c858baa1c4cf567d99f23731f78",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "no-checkpoint",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}
