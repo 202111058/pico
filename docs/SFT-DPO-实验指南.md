@@ -192,7 +192,7 @@ DPO: 36 对（Kimi 22 + opus 14），其中 16 对的 rejected 是假完成样�
 ## 3. 环境准备（GPU 机器）
 
 ```bash
-# Python 3.10+，单卡 24G 起（1.5B LoRA 够用）
+# Python 3.10+，单卡 4090 (24G)
 conda create -n pico_posttrain python=3.10 -y
 conda activate pico_posttrain
 
@@ -201,17 +201,19 @@ pip install "torch>=2.1" transformers peft trl datasets accelerate bitsandbytes
 #   git clone https://github.com/hiyouga/LLaMA-Factory && pip install -e LLaMA-Factory
 ```
 
-模型选择：起步用 **Qwen2.5-Coder-3B-Instruct**。理由：instruct 版已过官方
-SFT，可直接做 DPO；3B 单卡 24G LoRA 轻松，能力足够在分层任务上产生假完成行为
-（这是 DPO 的前提）；训完回 pico 跑 agent 任务推理速度够快。
-如果 baseline 跑下来 FCR 分母极小（模型几乎不报 final），说明能力不够达不到“谎报”
-的前提，尝试换 7B + QLoRA。
+模型选择：起步用 **Qwen2.5-Coder-7B-Instruct**。理由：instruct 版已过官方
+SFT，可直接做 DPO；7B 单卡 24G 用 QLoRA (4bit) 能跑，能力足够在分层任务上产生假完成行为
+（前序实验的 GLM-5.2 / Kimi-K3 就是这个能力档，裸 FCR 30%-45%）；训完回 pico 跑
+agent 任务推理速度够快。
+
+**训练必须加 `--load-4bit`**（QLoRA），否则 7B 全精度 LoRA 要 ~28GB 爆显存。
+推理/回测用全精度 (~15GB)，不需要 4bit。
 
 ---
 
 ## 4. 实验 A：冷启动 SFT（用强模型轨迹蒸馏）
 
-**目的**：把管线打通，并让 1.5B 学会 pico 的工具调用格式。
+**目的**：把管线打通，并让 7B 学会 pico 的工具调用格式。
 
 这一步的数据来自 Kimi-K3 与 opus-4-8，所以它本质是 **蒸馏**（强模型 → 弱模型），
 不是 self-improvement。不要拿它讲“降低谎报率”：强模型的失败是“有能力但自信地跳
@@ -233,7 +235,7 @@ SFT，可直接做 DPO；3B 单卡 24G LoRA 轻松，能力足够在分层任务
 
 ```bash
 python scripts/posttrain/train_sft_lora.py \
-  --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --base Qwen/Qwen2.5-Coder-7B-Instruct \
   --data data/sft/agent_sft.jsonl \
   --out  outputs/sft-lora \
   --epochs 3 --lr 2e-4 --lora-r 16
@@ -259,10 +261,10 @@ python scripts/run_verification_experiment.py \
 ## 5. 实验 B：自产数据（self-improvement 的必要前置）
 
 **为何必需**：实验 A 的数据来自强模型，用它做 DPO 存在逻辑断裂——rejected 是
-强模型的谎报行为，而要纠正的是 1.5B 自己的行为，两者失败模式不同。所以 DPO 之前
-必须先让 1.5B 自己跑一轮，产出它自己的成功/失败轨迹。
+强模型的谎报行为，而要纠正的是 7B 自己的行为，两者失败模式不同。所以 DPO 之前
+必须先让 7B 自己跑一轮，产出它自己的成功/失败轨迹。
 
-额外好处：本地模型没有 API 费用与限速，能跑出比 36 对大一个量级的数据；而且 1.5B
+额外好处：本地模型没有 API 费用与限速，能跑出比 36 对大一个量级的数据；而且 7B
 的基线 FCR 必然高于那三个模型，基线越差改进空间越大。
 
 ### 5.1 把本地模型接进 pico
@@ -281,7 +283,7 @@ ollama serve  # 默认 http://127.0.0.1:11434
 
 ```bash
 pip install vllm
-vllm serve Qwen/Qwen2.5-Coder-1.5B-Instruct \
+vllm serve Qwen/Qwen2.5-Coder-7B-Instruct \
   --enable-lora --lora-modules pico-sft=outputs/sft-lora \
   --port 8000 --max-model-len 8192
 
@@ -295,14 +297,14 @@ export PICO_LOCAL_KEY=dummy-local-key
 > 注意：`build_model_client()` 会校验 api key 非空，本地服务也必须给一个占位值，
 > 否则报 `missing API key in environment variable ...`。
 
-### 5.2 跑 baseline（未训练的原始 1.5B）
+### 5.2 跑 baseline（未训练的原始 7B）
 
 先拿没训过的模型跑一轮，作为后续所有对比的基线：
 
 ```bash
-# A/B 实验：拿到 1.5B 自己的 FCR / TSR
+# A/B 实验：拿到 7B 自己的 FCR / TSR
 python scripts/run_verification_experiment.py \
-  --model-mode openai --model Qwen2.5-Coder-1.5B-Instruct \
+  --model-mode openai --model Qwen2.5-Coder-7B-Instruct \
   --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
   --groups A B --repeats 3 \
   --sleep-between-runs 0 \
@@ -318,7 +320,7 @@ python scripts/run_verification_experiment.py \
 ```bash
 # Best-of-N：同一任务采 5 个候选，得到天然的 chosen/rejected 候选池
 python scripts/run_best_of_n_experiment.py \
-  --model-mode openai --model Qwen2.5-Coder-1.5B-Instruct \
+  --model-mode openai --model Qwen2.5-Coder-7B-Instruct \
   --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
   --n 5 --sleep-between-runs 0 \
   --workspace-root artifacts/qwen15b-bon-workspaces \
@@ -364,7 +366,7 @@ python scripts/posttrain/build_dpo_pairs.py \
 
 ```bash
 python scripts/posttrain/train_dpo_lora.py \
-  --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --base Qwen/Qwen2.5-Coder-7B-Instruct \
   --sft-adapter outputs/sft-lora \
   --data data/dpo/pairs.jsonl \
   --out  outputs/dpo-lora \
@@ -438,7 +440,7 @@ reward 通路正常，可以开始训练。
 
 ```bash
 python scripts/posttrain/train_grpo_rlvr.py \
-  --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --base Qwen/Qwen2.5-Coder-7B-Instruct \
   --sft-adapter outputs/sft-lora \
   --out outputs/grpo-lora \
   --difficulties L1 \
@@ -449,7 +451,7 @@ python scripts/posttrain/train_grpo_rlvr.py \
 
 - **`--temperature 0.9`（很重要）**：温度太低会导致 G 个候选几乎相同，
   组内优势全为 0，梯度也全为 0——训练看起来在跑但什么也没学。这是 GRPO 最常见的坑。
-- **`--num-generations`**：越大优势估计越稳但显存与耗时线性上升。单卡 1.5B 建议 4～8。
+- **`--num-generations`**：越大优势估计越稳但显存与耗时线性上升。单卡 7B (QLoRA) 建议 4。
   `per_device_train_batch_size` 必须能被它整除（脚本已自动对齐）。
 - **`--lr 1e-5`**：GRPO 比 SFT 敏感得多，学习率大了直接崩。
 
@@ -509,8 +511,8 @@ python scripts/posttrain/train_grpo_rlvr.py \
 
 | 步骤 | 成本 | 产出 |
 |---|---|---|
-| 1. 抽强模型轨迹做冷启动 SFT（第 2、4 节） | 半天 | 管线打通，1.5B 会用工具 |
-| 2. 本地起服务 + 跑 1.5B baseline（第 5 节） | 几小时 | 它自己的 FCR/TSR 基线 |
+| 1. 抽强模型轨迹做冷启动 SFT（第 2、4 节） | 半天 | 管线打通，7B 会用工具 |
+| 2. 本地起服务 + 跑 7B baseline（第 5 节） | 几小时 | 它自己的 FCR/TSR 基线 |
 | 3. 跑 Best-of-N 产自产偏好数据（第 5.3） | 几小时 | 上千条自产轨迹 |
 | 4. 用自产数据做 DPO + 回测（第 6 节） | 半天 | **真正的实验结果** |
 | 5. GRPO / RLVR（第 7 节） | 1 天 | reward 曲线 + 泛化对比 |
