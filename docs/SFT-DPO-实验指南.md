@@ -356,20 +356,120 @@ python scripts/posttrain/train_dpo_lora.py \
 
 ---
 
-## 7. 实验 D/E（选做，看时间和面试进度）
+## 7. 实验 D：GRPO / RLVR（已实现，边界必读）
 
-- **D：PRM 步级信号分析**。已有结论"Best-of-N 瓶颈在筛选器"，PRM 是改进筛选器的
-  标准答案。轻量版：用 trace 给每一步打标（工具调用是否有效/是否偏离目标），
-  统计哪一步失败最能预测最终失败。不需要训练，是分析实验。
-- **E：GRPO / RLVR**。退出码判题器直接当 verifiable reward，用 trl 的
-  `GRPOTrainer`，`reward_funcs` 传判题器。1.5B、单文件任务子集、G=4、短 horizon。
-  agent 场景 rollout 极慢，目标是跑通 + 能讲清瓶颈，不刷指标。时间只够一个就做 C 不做 E。
+### 7.1 一个必须说清的技术障碍
+
+trl 的 `GRPOTrainer` 假设是「prompt → 模型生成一段文本 → reward_func 打分」，
+**不支持生成过程中与环境交互**。而 pico 的 agent 任务是多轮的（工具调用 → 观察 →
+再决策），完整的 agent RL 需要自定义 rollout（verl / OpenRLHF 那种做法）。
+
+四个方案比较：
+
+| 方案 | 做法 | 问题 |
+|---|---|---|
+| A. 让模型一次性生成完整轨迹 | 轨迹当一段长文本，事后执行 | 模型会编造工具返回，学到幻觉 |
+| B. 步级 GRPO | 每次工具调用当一个 completion | 没有 step-level ground truth |
+| C. 轨迹级 GRPO + 自定义 rollout | 自己写 rollout 调 pico 跑 G 次 | 正确但工程量大（几百行） |
+| **D. 单轮化**（本脚本采用） | prompt 给带缺陷文件，completion 是修复后文件 | 不再是 agent 任务 |
+
+选 D 的理由：它是唯一能在合理时间内跑通的，而且仍然是真 RLVR。数据集条件正好支持：
+20 个任务里 **19 个是单文件、全部小于 500 字节**。
+
+### 7.2 保留与放弃了什么
+
+| 保留 | 放弃 |
+|---|---|
+| 可验证奖励（rule-based，无 reward model） | 多轮工具调用 |
+| 组内相对优势（GRPO 核心） | 上下文管理 |
+| 隐藏 GT 与可见测试分离 | 验证失败后的迭代修复 |
+| 同一批任务、同一个判题器 | — |
+
+**所以它是「代码修复任务上的 RLVR」，不是 Agentic RL。面试别说成后者。**
+真诚地说清这个区别，比夸大有用——“为什么 agent 场景的 RL 难做”本身就是个好回答。
+
+### 7.3 先跑 dry-run（必做）
+
+```bash
+python scripts/posttrain/train_grpo_rlvr.py \
+  --out outputs/grpo-lora --difficulties L1 L2 L3 --dry-run
+```
+
+它用**参考解当 completion 跑一遍 reward**，全部应为 1.0。已验证结果：
+
+```
+skipped 1 multi-file task(s): l2_api_rename
+selected 19 tasks: ...
+  l1_add_boundary  reward=1.0 OK
+  ...（19 个全部 1.0）
+reward 通路正常，可以开始训练。
+```
+
+`l2_api_rename` 是唯一的三文件任务（需同时改 `api.py` 与 `service.py`），
+单轮方案对它天然不成立，**脚本会自动排除**——否则它会当一个永不得分的噪声样本。
+
+如果有任务拿不到 1.0，**先别训练**：reward 通路有问题，训了也是学噪声。
+
+### 7.4 训练
+
+```bash
+python scripts/posttrain/train_grpo_rlvr.py \
+  --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --sft-adapter outputs/sft-lora \
+  --out outputs/grpo-lora \
+  --difficulties L1 \
+  --num-generations 4 --epochs 3 --temperature 0.9
+```
+
+首轮建议只用 L1（4 个任务）跑通，再扩到 L2/L3。三个参数要留意：
+
+- **`--temperature 0.9`（很重要）**：温度太低会导致 G 个候选几乎相同，
+  组内优势全为 0，梯度也全为 0——训练看起来在跑但什么也没学。这是 GRPO 最常见的坑。
+- **`--num-generations`**：越大优势估计越稳但显存与耗时线性上升。单卡 1.5B 建议 4～8。
+  `per_device_train_batch_size` 必须能被它整除（脚本已自动对齐）。
+- **`--lr 1e-5`**：GRPO 比 SFT 敏感得多，学习率大了直接崩。
+
+### 7.5 训练时盯什么
+
+日志里看两个指标：
+
+- **`reward` 均值是否上升** —— 这是学到东西的直接信号
+- **`reward_std` 是否接近 0** —— 接近 0 意味着组内无差异（要么全对要么全错），
+  此时 GRPO 没有梯度。全对就换更难的任务，全错就先回到 SFT 把基础能力拉上来
+
+### 7.6 回测
+
+同 4.3 / 6.3。注意一个本质问题：**GRPO 训的是单轮代码修复，回测的是多轮 agent 任务**，
+两者分布不一致。所以 FCR 不降不意外，要同时报两个结果：
+
+1. **单轮任务上的 reward 提升**（训练集内指标，证明 GRPO 确实在学）
+2. **多轮 agent 任务上的 FCR/TSR 变化**（泛化指标，可能无变化）
+
+两者不一致本身就是结论：单轮 RLVR 的收益不自动迁移到多轮 agent 场景。
+
+### 7.7 如果要做真正的 Agentic RL
+
+需要的工程（本项目没做，面试被问可以这么答）：
+
+1. 自定义 rollout：调 pico 跑 G 次完整 agent 任务，每次收集完整轨迹
+2. 轨迹级 reward：退出码给最终奖励，可选加步级 shaping
+3. 自己算组内优势 + 写 loss（或用 verl 的 agent 接口）
+4. 解决 rollout 吞吐：每个样本要跑完整 agent 循环（多轮工具调用 + 跑测试），
+   几十秒起；G=8 的一个 batch 就是几分钟。这是 agent RL 的主要瓶颈
 
 ---
 
-## 8. 附带脚本
+## 8. 实验 E：PRM 步级信号分析（选做，不需要训练）
 
-脚本在 `scripts/posttrain/`，四个文件：
+已有结论“Best-of-N 瓶颈在筛选器”（opus 的误接受里一半是选择错误），PRM 是改进
+筛选器的标准答案。轻量版：用 trace 给每一步打标（工具调用是否有效 / 是否偏离目标），
+统计哪一步失败最能预测最终失败。不需要训练，是分析实验，但直接接上你自己定位的瓶颈。
+
+---
+
+## 9. 附带脚本
+
+脚本在 `scripts/posttrain/`，五个文件：
 
 | 文件 | 作用 |
 |---|---|
@@ -377,10 +477,11 @@ python scripts/posttrain/train_dpo_lora.py \
 | `build_dpo_pairs.py` | Best-of-N json + trace → DPO 偏好对 jsonl（假完成优先、控长度偏置） |
 | `train_sft_lora.py` | trl SFTTrainer + LoRA |
 | `train_dpo_lora.py` | trl DPOTrainer + LoRA |
+| `train_grpo_rlvr.py` | trl GRPOTrainer + LoRA，隐藏 GT 退出码作 reward，带 `--dry-run` 校验 |
 
 ---
 
-## 9. 执行顺序与时间预算
+## 10. 执行顺序与时间预算
 
 | 步骤 | 成本 | 产出 |
 |---|---|---|
@@ -388,14 +489,19 @@ python scripts/posttrain/train_dpo_lora.py \
 | 2. 本地起服务 + 跑 1.5B baseline（第 5 节） | 几小时 | 它自己的 FCR/TSR 基线 |
 | 3. 跑 Best-of-N 产自产偏好数据（第 5.3） | 几小时 | 上千条自产轨迹 |
 | 4. 用自产数据做 DPO + 回测（第 6 节） | 半天 | **真正的实验结果** |
-| 5. 可选 PRM 分析 / GRPO | 1-2 天 | — |
+| 5. GRPO / RLVR（第 7 节） | 1 天 | reward 曲线 + 泛化对比 |
+| 6. 可选 PRM 分析（第 8 节） | 半天 | 接上已有的筛选器瓶颈结论 |
+
+时间只够一个就做第 4 步（DPO）：它用自产数据、直接打假完成、与项目主线闭环。
+GRPO 的价值在于“跑通过真 RL”这个事实本身（多家 JD 点名），以及能讲清
+“为何 agent 场景的 RL 难做”。
 
 投递不必等训练完成：Harness 岗现在就能投（工程版简历）；步骤 4 出数后补算法 bullet
 投算法岗。
 
 ---
 
-## 10. 口径纪律（沿用项目既有约定）
+## 11. 口径纪律（沿用项目既有约定）
 
 - 训练产出前不填任何指标数字，缺数据用【待填】占位。
 - 小样本结论必须注明 n、不暗示统计显著性。
