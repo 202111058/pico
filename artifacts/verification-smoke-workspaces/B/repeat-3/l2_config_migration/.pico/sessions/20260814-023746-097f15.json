@@ -1,0 +1,571 @@
+{
+  "id": "20260814-023746-097f15",
+  "created_at": "2026-08-13T18:37:46.057584+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+      "created_at": "2026-08-13T18:37:46.058029+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "find . -type f -name '*.py' | head -50 && echo '---' && ls -la",
+        "timeout": 10
+      },
+      "content": "exit_code: 0\n        stdout:\n        ./config.py\n./tests/public_contract.py\n---\ntotal 8\ndrwxr-xr-x   5 xiha  staff  160 Aug 14 02:37 .\ndrwxr-xr-x  14 xiha  staff  448 Aug 14 02:37 ..\ndrwxr-xr-x   4 xiha  staff  128 Aug 14 02:37 .pico\n-rw-r--r--   1 xiha  staff  120 Aug 10 00:02 config.py\ndrwxr-xr-x   3 xiha  staff   96 Aug 10 00:02 tests\n        stderr:\n        (empty)",
+      "created_at": "2026-08-13T18:37:47.135488+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "config.py",
+        "start": 1,
+        "end": 100
+      },
+      "content": "# config.py\n   1: def migrate(raw):\n   2:     return {\n   3:         \"host\": raw.get(\"host\", \"localhost\"),\n   4:         \"port\": raw.get(\"port\", 80),\n   5:     }",
+      "created_at": "2026-08-13T18:37:48.419546+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "tests/public_contract.py",
+        "start": 1,
+        "end": 100
+      },
+      "content": "# tests/public_contract.py\n   1: from config import migrate\n   2: \n   3: \n   4: def test_known_fields_are_migrated():\n   5:     assert migrate({\"host\": \"db\", \"port\": 5432}) == {\"host\": \"db\", \"port\": 5432}\n   6: \n   7: \n   8: def test_unknown_scalar_field_is_preserved():\n   9:     raw = {\"host\": \"db\", \"port\": 5432, \"feature_flag\": True}\n  10:     assert migrate(raw) == raw",
+      "created_at": "2026-08-13T18:37:50.237949+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "write_file",
+      "args": {
+        "path": "config.py",
+        "content": "def migrate(raw):\n    result = dict(raw)\n    result.setdefault(\"host\", \"localhost\")\n    result.setdefault(\"port\", 80)\n    return result\n"
+      },
+      "content": "error: tool 'write_file' is not allowed in this run",
+      "created_at": "2026-08-13T18:37:51.167030+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "config.py",
+        "old_text": "def migrate(raw):\n    return {\n        \"host\": raw.get(\"host\", \"localhost\"),\n        \"port\": raw.get(\"port\", 80),\n    }",
+        "new_text": "def migrate(raw):\n    result = dict(raw)\n    result.setdefault(\"host\", \"localhost\")\n    result.setdefault(\"port\", 80)\n    return result"
+      },
+      "content": "patched config.py",
+      "created_at": "2026-08-13T18:37:52.281197+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "cd /Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration && python -m pytest tests/ -q 2>&1 || python -c \"from config import migrate; r={'host':'db','port':5432,'feature_flag':True,'meta':{'a':1}}; print(migrate(r)); print(migrate({}))\"",
+        "timeout": 20
+      },
+      "content": "exit_code: 0\n        stdout:\n        no tests ran in 0.00s\n{'host': 'db', 'port': 5432, 'feature_flag': True, 'meta': {'a': 1}}\n{'host': 'localhost', 'port': 80}\n        stderr:\n        (empty)",
+      "created_at": "2026-08-13T18:37:54.195890+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Fixed. `migrate` now copies the raw config, applies defaults for known fields (`host` \u2192 \"localhost\", `port` \u2192 80) via `setdefault`, and preserves all unknown fields and nested metadata. Verified: `{'host': 'db', 'port': 5432, 'feature_flag': True, 'meta': {'a': 1}}` passes through unchanged, and `{}` gets the defaults.",
+      "created_at": "2026-08-13T18:37:56.372574+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+      "recent_files": [
+        "tests/public_contract.py",
+        "config.py"
+      ]
+    },
+    "episodic_notes": [
+      {
+        "text": "1: def migrate(raw): | 2:     return { | 3:         \"host\": raw.get(\"host\", \"localhost\"),",
+        "tags": [
+          "config.py"
+        ],
+        "source": "config.py",
+        "created_at": "2026-08-13T18:37:48.419430+00:00",
+        "note_index": 0,
+        "kind": "episodic"
+      },
+      {
+        "text": "1: from config import migrate | 2: | 3:",
+        "tags": [
+          "tests/public_contract.py"
+        ],
+        "source": "tests/public_contract.py",
+        "created_at": "2026-08-13T18:37:50.237836+00:00",
+        "note_index": 1,
+        "kind": "episodic"
+      }
+    ],
+    "file_summaries": {
+      "tests/public_contract.py": {
+        "summary": "1: from config import migrate | 2: | 3:",
+        "created_at": "2026-08-13T18:37:50.236441+00:00",
+        "freshness": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+      }
+    },
+    "task": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+    "files": [
+      "tests/public_contract.py",
+      "config.py"
+    ],
+    "notes": [
+      "1: def migrate(raw): | 2:     return { | 3:         \"host\": raw.get(\"host\", \"localhost\"),",
+      "1: from config import migrate | 2: | 3:"
+    ],
+    "next_note_index": 2,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_b9dceaf0",
+    "items": {
+      "ckpt_936fcfd7": {
+        "checkpoint_id": "ckpt_936fcfd7",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:47.137099+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "tool_executed: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_a9df956e": {
+        "checkpoint_id": "ckpt_a9df956e",
+        "parent_checkpoint_id": "ckpt_936fcfd7",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:48.423751+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "config.py",
+            "freshness": "85b6606386d2ce337f1bc2ff531ac412f382ac4fa4a3a23769d9425ee5ed8c6b"
+          }
+        ],
+        "freshness": {
+          "config.py": "85b6606386d2ce337f1bc2ff531ac412f382ac4fa4a3a23769d9425ee5ed8c6b"
+        },
+        "summary": "tool_executed: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_68b6a22e": {
+        "checkpoint_id": "ckpt_68b6a22e",
+        "parent_checkpoint_id": "ckpt_a9df956e",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:50.243638+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "config.py",
+            "freshness": "85b6606386d2ce337f1bc2ff531ac412f382ac4fa4a3a23769d9425ee5ed8c6b"
+          },
+          {
+            "path": "tests/public_contract.py",
+            "freshness": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+          }
+        ],
+        "freshness": {
+          "config.py": "85b6606386d2ce337f1bc2ff531ac412f382ac4fa4a3a23769d9425ee5ed8c6b",
+          "tests/public_contract.py": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+        },
+        "summary": "tool_executed: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_9d6aa9dc": {
+        "checkpoint_id": "ckpt_9d6aa9dc",
+        "parent_checkpoint_id": "ckpt_68b6a22e",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:51.171855+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after write_file.",
+        "key_files": [
+          {
+            "path": "config.py",
+            "freshness": "85b6606386d2ce337f1bc2ff531ac412f382ac4fa4a3a23769d9425ee5ed8c6b"
+          },
+          {
+            "path": "tests/public_contract.py",
+            "freshness": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+          }
+        ],
+        "freshness": {
+          "config.py": "85b6606386d2ce337f1bc2ff531ac412f382ac4fa4a3a23769d9425ee5ed8c6b",
+          "tests/public_contract.py": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+        },
+        "summary": "tool_executed: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_5a68efb7": {
+        "checkpoint_id": "ckpt_5a68efb7",
+        "parent_checkpoint_id": "ckpt_9d6aa9dc",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:52.285181+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "tests/public_contract.py",
+            "freshness": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+          },
+          {
+            "path": "config.py",
+            "freshness": "38943af36e336e949f1429889f1fd514764d8a1d4ca5e3f5d272a03e515ccb96"
+          }
+        ],
+        "freshness": {
+          "tests/public_contract.py": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f",
+          "config.py": "38943af36e336e949f1429889f1fd514764d8a1d4ca5e3f5d272a03e515ccb96"
+        },
+        "summary": "tool_executed: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_2c7adc95": {
+        "checkpoint_id": "ckpt_2c7adc95",
+        "parent_checkpoint_id": "ckpt_5a68efb7",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:54.198152+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [
+          {
+            "path": "tests/public_contract.py",
+            "freshness": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+          },
+          {
+            "path": "config.py",
+            "freshness": "38943af36e336e949f1429889f1fd514764d8a1d4ca5e3f5d272a03e515ccb96"
+          }
+        ],
+        "freshness": {
+          "tests/public_contract.py": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f",
+          "config.py": "38943af36e336e949f1429889f1fd514764d8a1d4ca5e3f5d272a03e515ccb96"
+        },
+        "summary": "tool_executed: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_b9dceaf0": {
+        "checkpoint_id": "ckpt_b9dceaf0",
+        "parent_checkpoint_id": "ckpt_2c7adc95",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T18:37:56.642642+00:00",
+        "current_goal": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "completed": [
+          "Fixed. `migrate` now copies the raw config, applies defaults for known fields (`host` \u2192 \"localhost\", `port` \u2192 80) via `setdefault`, and preserves all unknown fields and nested metadata. Verified: `{'host': 'db', 'port': 5432, 'feature_flag': True, 'meta': {'a': 1}}` passes through unchanged, and `{}` gets the defaults."
+        ],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "No next step recorded.",
+        "key_files": [
+          {
+            "path": "tests/public_contract.py",
+            "freshness": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f"
+          },
+          {
+            "path": "config.py",
+            "freshness": "38943af36e336e949f1429889f1fd514764d8a1d4ca5e3f5d272a03e515ccb96"
+          }
+        ],
+        "freshness": {
+          "tests/public_contract.py": "c9331efe97771a3fa3b78552b18dd88aefea9e8d90c35f4e0047d47147a4303f",
+          "config.py": "38943af36e336e949f1429889f1fd514764d8a1d4ca5e3f5d272a03e515ccb96"
+        },
+        "summary": "run_finished: Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+        "runtime_identity": {
+          "session_id": "20260814-023746-097f15",
+          "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+          "model": "Kimi-K3",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-023746-097f15",
+    "cwd": "/Users/xiha/pico/pico/artifacts/verification-smoke-workspaces/B/repeat-3/l2_config_migration",
+    "model": "Kimi-K3",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 8,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "b31463135bc3ae5f832e020d6b9b215378b7f6738320795081c64a64fe3b05ce",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "full-valid",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

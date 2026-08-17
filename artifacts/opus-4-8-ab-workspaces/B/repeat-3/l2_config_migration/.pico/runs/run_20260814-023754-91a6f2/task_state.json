@@ -1,0 +1,17 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_f17f188a",
+  "final_answer": "Updated `migrate` to copy the input configuration, apply `host` and `port` defaults with `setdefault`, and preserve unknown fields and nested metadata.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-023754-91a6f2",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-023754-5917e4",
+  "tool_steps": 6,
+  "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

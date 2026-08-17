@@ -1,0 +1,161 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_2a456ad6",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Unable to complete the requested fix because the available repository tools are not accessible in this session.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 51,
+      "rendered_chars": 51,
+      "section_chars": 73,
+      "text": "Fix the SQL query builder to prevent SQL injection."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 1,
+      "raw_chars": 3097,
+      "rendered_chars": 2955,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 1
+    },
+    "history_chars": 3100,
+    "memory_chars": 265,
+    "prefix_changed": false,
+    "prefix_chars": 6173,
+    "prefix_hash": "8d0f97a32ac0a6e38b9a4f49003488a61b19e8443a7f11e79dd23a57b7c689fb",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "8d0f97a32ac0a6e38b9a4f49003488a61b19e8443a7f11e79dd23a57b7c689fb",
+    "prompt_cache_supported": false,
+    "prompt_chars": 7093,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 192,
+      "rendered_chars": 192,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: def build_query(table, column, value): | 2:     \"\"\"Build a SQL query.\"\"\" | 3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669",
+        "run_shell error on workspace; check the failure before retry"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "process"
+      ],
+      "selected_notes": [
+        "1: def build_query(table, column, value): | 2:     \"\"\"Build a SQL query.\"\"\" | 3:     # \u9519\u8bef\uff1a\u76f4\u63a5\u62fc\u63a5\u7528\u6237\u8f93\u5165\uff0c\u5b58\u5728 SQL \u6ce8\u5165\u98ce\u9669",
+        "run_shell error on workspace; check the failure before retry"
+      ],
+      "selected_sources": [
+        "query_builder.py",
+        "run_shell"
+      ]
+    },
+    "request_chars": 51,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 73,
+        "rendered_chars": 73
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 3097,
+        "rendered_chars": 2955
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 265,
+        "rendered_chars": 265
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6495,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 192,
+        "rendered_chars": 192
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3938,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "fae42a7d4e155247c011dd5c9e2246964e9275623bb6607758c57be45d7f2952"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-043400-720dc1",
+  "status": "stopped",
+  "stop_reason": "verification_retry_limit_reached",
+  "task_id": "task_20260814-043400-919f1b",
+  "task_state": {
+    "attempts": 7,
+    "checkpoint_id": "ckpt_2a456ad6",
+    "final_answer": "Unable to complete the requested fix because the available repository tools are not accessible in this session.",
+    "last_tool": "run_shell",
+    "last_verification_reason": "command_failed",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-043400-720dc1",
+    "status": "stopped",
+    "stop_reason": "verification_retry_limit_reached",
+    "task_id": "task_20260814-043400-919f1b",
+    "tool_steps": 5,
+    "user_request": "Fix the SQL query builder to prevent SQL injection.",
+    "verification_attempts": 2,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  },
+  "tool_steps": 5,
+  "verifier": {
+    "last_verification_reason": "command_failed",
+    "max_verification_attempts": 1,
+    "name": "runtime:l3_sql_injection",
+    "verification_attempts": 2,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "attempts": 18,
+  "checkpoint_id": "ckpt_eb5a93c7",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "write_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-222448-5c4cd6",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-222448-753707",
+  "tool_steps": 4,
+  "user_request": "Fix parse_enabled in flags.py so boolean values and common true/false string values are parsed correctly.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

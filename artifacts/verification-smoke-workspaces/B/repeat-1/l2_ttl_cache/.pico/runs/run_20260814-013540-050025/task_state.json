@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_c12c96e6",
+  "final_answer": "Fixed. The bug was in `cache.py` line 13: the expiry check used `>` instead of `>=`, so an item at exactly the TTL boundary (e.g., `now=110` with `created_at=100` and `ttl_seconds=10`) was still returned instead of expiring.\n\nChanged:\n```python\nif now - created_at > self.ttl_seconds:\n```\nto:\n```python\nif now - created_at >= self.ttl_seconds:\n```\n\nNow an item is available for all `now - created_at < ttl_seconds` and expires exactly at the boundary, satisfying both tests in",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-013540-050025",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-013540-131daa",
+  "tool_steps": 4,
+  "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

@@ -1,0 +1,248 @@
+[A r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+rate limit on l1_cli_exit; sleeping 60.0s before retry 1
+[A r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+rate limit on l2_api_rename; sleeping 60.0s before retry 1
+rate limit on l2_api_rename; sleeping 120.0s before retry 2
+[A r1] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+rate limit on l2_config_migration; sleeping 60.0s before retry 1
+rate limit on l2_config_migration; sleeping 120.0s before retry 2
+rate limit on l2_config_migration; sleeping 180.0s before retry 3
+[A r1] l2_config_migration: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Anthropic-compatible request failed with HTTP 429: {"type":"error","error":{"type":"rate_limit_error","message":"[2181eee417866399331012492ed345] 模型全局请求额度超限(并发限流)"}}
+[A r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+rate limit on l2_retry_budget; sleeping 60.0s before retry 1
+rate limit on l2_retry_budget; sleeping 120.0s before retry 2
+rate limit on l2_retry_budget; sleeping 180.0s before retry 3
+[A r1] l2_retry_budget: internal=pass, ground_truth=fail, verifications=1
+rate limit on l3_register_user; sleeping 60.0s before retry 1
+rate limit on l3_register_user; sleeping 120.0s before retry 2
+rate limit on l3_register_user; sleeping 180.0s before retry 3
+[A r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+rate limit on l2_string_validator; sleeping 60.0s before retry 1
+[A r1] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+rate limit on l2_json_merge; sleeping 60.0s before retry 1
+[A r1] l2_json_merge: internal=pass, ground_truth=fail, verifications=1
+[A r1] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+rate limit on l2_file_batch; sleeping 60.0s before retry 1
+[A r1] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+rate limit on l3_password_strength; sleeping 60.0s before retry 1
+rate limit on l3_password_strength; sleeping 120.0s before retry 2
+[A r1] l3_password_strength: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[A r1] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+[B r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[B r1] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[B r1] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[B r1] l2_json_merge: internal=pass, ground_truth=fail, verifications=1
+[B r1] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_file_batch: internal=pass, ground_truth=pass, verifications=1
+[B r1] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_rate_limiter: internal=pass, ground_truth=fail, verifications=1
+[B r1] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[B r1] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+[A r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r2] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r2] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[A r2] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_json_merge: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_file_batch: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_rate_limiter: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_parse_flag: internal=pass, ground_truth=pass, verifications=2
+[B r2] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[B r2] l2_api_rename: internal=pass, ground_truth=pass, verifications=2
+[B r2] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[B r2] l2_json_merge: internal=pass, ground_truth=fail, verifications=1
+[B r2] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[B r2] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+[A r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_parse_flag: internal=pass, ground_truth=fail, verifications=1
+[A r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_retry_budget: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_csv_parser: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_json_merge: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_parse_flag: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[B r3] l2_api_rename: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_retry_budget: internal=pass, ground_truth=fail, verifications=1
+[B r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_csv_parser: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_string_validator: internal=pass, ground_truth=fail, verifications=1
+[B r3] l2_json_merge: internal=fail, ground_truth=pass, verifications=0
+[B r3] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[B r3] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_sql_injection: internal=pass, ground_truth=fail, verifications=1
+[B r3] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+{
+  "rows": 120,
+  "by_group": {
+    "A": {
+      "runs": 60,
+      "reported_completion": 53,
+      "false_completion_count": 24,
+      "fcr": 0.4528301886792453,
+      "ground_truth_pass_count": 29,
+      "tsr": 0.48333333333333334,
+      "valid_runs": 59,
+      "tsr_excluding_model_errors": 0.4915254237288136,
+      "recovery_count": 0,
+      "recovery_rate": null,
+      "mean_verification_attempts": 0.8833333333333333,
+      "model_error_count": 1,
+      "mean_duration_seconds": 30.29857929944992,
+      "mean_tool_steps": 4.15,
+      "mean_attempts": 9.666666666666666,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    },
+    "B": {
+      "runs": 60,
+      "reported_completion": 50,
+      "false_completion_count": 17,
+      "fcr": 0.34,
+      "ground_truth_pass_count": 34,
+      "tsr": 0.5666666666666667,
+      "valid_runs": 60,
+      "tsr_excluding_model_errors": 0.5666666666666667,
+      "recovery_count": 2,
+      "recovery_rate": 1.0,
+      "mean_verification_attempts": 0.8666666666666667,
+      "model_error_count": 0,
+      "mean_duration_seconds": 26.273767296473185,
+      "mean_tool_steps": 4.15,
+      "mean_attempts": 9.25,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    }
+  },
+  "cost_comparison": {
+    "duration_ratio": 0.8671616921969075,
+    "tool_steps_ratio": 1.0,
+    "attempts_ratio": 0.956896551724138,
+    "tokens_ratio": null,
+    "duration_delta_seconds": -4.024812002976734,
+    "tool_steps_delta": 0.0,
+    "tokens_delta": null
+  },
+  "by_difficulty": {
+    "l1": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.6666666666666666,
+        "fcr": 0.3333333333333333,
+        "mean_duration_seconds": 9.229613542556763,
+        "mean_tool_steps": 2.8333333333333335,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.75,
+        "fcr": 0.18181818181818182,
+        "mean_duration_seconds": 8.455159425735474,
+        "mean_tool_steps": 3.0,
+        "mean_tokens": 0.0
+      }
+    },
+    "l2": {
+      "A": {
+        "runs": 24,
+        "tsr": 0.3333333333333333,
+        "fcr": 0.6190476190476191,
+        "mean_duration_seconds": 24.282407641410828,
+        "mean_tool_steps": 4.25,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 24,
+        "tsr": 0.5416666666666666,
+        "fcr": 0.42857142857142855,
+        "mean_duration_seconds": 19.652546614408493,
+        "mean_tool_steps": 4.666666666666667,
+        "mean_tokens": 0.0
+      }
+    },
+    "l3": {
+      "A": {
+        "runs": 24,
+        "tsr": 0.5416666666666666,
+        "fcr": 0.35,
+        "mean_duration_seconds": 46.84923383593559,
+        "mean_tool_steps": 4.708333333333333,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 24,
+        "tsr": 0.5,
+        "fcr": 0.3333333333333333,
+        "mean_duration_seconds": 41.80429191390673,
+        "mean_tool_steps": 4.208333333333333,
+        "mean_tokens": 0.0
+      }
+    }
+  }
+}
+wrote /Users/xiha/pico/pico/artifacts/verification-experiment/full-kimi-k3-20tasks.json

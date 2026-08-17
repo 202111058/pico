@@ -1,0 +1,165 @@
+{
+  "attempts": 11,
+  "checkpoint_id": "ckpt_fb0a96f6",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped: last candidate final failed verification and the run ended without another final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 66,
+      "rendered_chars": 66,
+      "section_chars": 88,
+      "text": "Fix the password strength checker to reject common weak passwords."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 5,
+      "raw_chars": 6905,
+      "rendered_chars": 5166,
+      "reused_file_summary_count": 2,
+      "summarized_tool_count": 3
+    },
+    "history_chars": 5888,
+    "memory_chars": 366,
+    "prefix_changed": false,
+    "prefix_chars": 6169,
+    "prefix_hash": "5178a7e7d6a733016b506fff5cb59cfb901155fd759b68489b668dc5515caba6",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "5178a7e7d6a733016b506fff5cb59cfb901155fd759b68489b668dc5515caba6",
+    "prompt_cache_supported": false,
+    "prompt_chars": 9436,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 208,
+      "rendered_chars": 208,
+      "rendered_count": 3,
+      "rendered_notes": [
+        "1: from password import is_strong_password | 2: | 3:",
+        "1: COMMON_WEAK_PASSWORDS = { | 2:     \"12345678\", | 3:     \"123456789\",",
+        "run_shell error on workspace; check the failure before retry"
+      ],
+      "selected_count": 3,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic",
+        "process"
+      ],
+      "selected_notes": [
+        "1: from password import is_strong_password | 2: | 3:",
+        "1: COMMON_WEAK_PASSWORDS = { | 2:     \"12345678\", | 3:     \"123456789\",",
+        "run_shell error on workspace; check the failure before retry"
+      ],
+      "selected_sources": [
+        "tests/public_contract.py",
+        "password.py",
+        "run_shell"
+      ]
+    },
+    "request_chars": 66,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 88,
+        "rendered_chars": 88
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 6905,
+        "rendered_chars": 5166
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 366,
+        "rendered_chars": 366
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6516,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 208,
+        "rendered_chars": 208
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3934,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "59d8db7c6a10e7d6b7054ccf563e618b9fbd38fc70b9a5d6ec722d22076ae467"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-020757-6e2150",
+  "status": "stopped",
+  "stop_reason": "verification_failed",
+  "task_id": "task_20260814-020757-7d9064",
+  "task_state": {
+    "attempts": 11,
+    "checkpoint_id": "ckpt_fb0a96f6",
+    "final_answer": "Stopped: last candidate final failed verification and the run ended without another final answer.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "command_failed",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-020757-6e2150",
+    "status": "stopped",
+    "stop_reason": "verification_failed",
+    "task_id": "task_20260814-020757-7d9064",
+    "tool_steps": 10,
+    "user_request": "Fix the password strength checker to reject common weak passwords.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  },
+  "tool_steps": 10,
+  "verifier": {
+    "last_verification_reason": "command_failed",
+    "max_verification_attempts": 2,
+    "name": "runtime:l3_password_strength",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  }
+}

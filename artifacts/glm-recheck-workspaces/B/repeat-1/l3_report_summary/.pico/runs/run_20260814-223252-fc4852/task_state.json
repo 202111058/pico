@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_fe75f381",
+  "final_answer": "Fixed. Changed `\"failed\": len(results)` to `\"failed\": len(results) - passed` so the failed count is computed as total minus passed, which is correct for mixed results and still yields 0 in the all-passed case.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-223252-fc4852",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-223252-5584cc",
+  "tool_steps": 3,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

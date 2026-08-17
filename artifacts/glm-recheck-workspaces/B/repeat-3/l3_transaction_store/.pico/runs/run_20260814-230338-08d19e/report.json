@@ -1,0 +1,157 @@
+{
+  "attempts": 27,
+  "checkpoint_id": "ckpt_f709ebf7",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped after reaching the step limit without a final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 108,
+      "rendered_chars": 108,
+      "section_chars": 130,
+      "text": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 2,
+      "older_entries_count": 6,
+      "raw_chars": 8796,
+      "rendered_chars": 4842,
+      "reused_file_summary_count": 1,
+      "summarized_tool_count": 5
+    },
+    "history_chars": 7787,
+    "memory_chars": 294,
+    "prefix_changed": false,
+    "prefix_chars": 6169,
+    "prefix_hash": "3d9e92f472395463ce0350b5e99d765e71d95695419f0ea8c75c3de9cb6b64f9",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "3d9e92f472395463ce0350b5e99d765e71d95695419f0ea8c75c3de9cb6b64f9",
+    "prompt_cache_supported": false,
+    "prompt_chars": 8965,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 91,
+      "rendered_chars": 91,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: class Store: | 2:     def __init__(self): | 3:         self.data = {}"
+      ],
+      "selected_sources": [
+        "store.py"
+      ]
+    },
+    "request_chars": 108,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 130,
+        "rendered_chars": 130
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 8796,
+        "rendered_chars": 4842
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 294,
+        "rendered_chars": 294
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6572,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 91,
+        "rendered_chars": 91
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3934,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "450692ef733693cf3bf2eaf310f19afab4fc0812f96dddff84d9324f3e155fd6"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-230338-08d19e",
+  "status": "stopped",
+  "stop_reason": "step_limit_reached",
+  "task_id": "task_20260814-230338-9d8fcc",
+  "task_state": {
+    "attempts": 27,
+    "checkpoint_id": "ckpt_f709ebf7",
+    "final_answer": "Stopped after reaching the step limit without a final answer.",
+    "last_tool": "read_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-230338-08d19e",
+    "status": "stopped",
+    "stop_reason": "step_limit_reached",
+    "task_id": "task_20260814-230338-9d8fcc",
+    "tool_steps": 10,
+    "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  },
+  "tool_steps": 10,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l3_transaction_store",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  }
+}

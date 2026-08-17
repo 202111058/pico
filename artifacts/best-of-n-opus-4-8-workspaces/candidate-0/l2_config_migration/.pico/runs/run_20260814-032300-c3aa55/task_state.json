@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_c294c4ab",
+  "final_answer": "Updated `migrate` to apply `host` and `port` defaults while preserving all provided fields, including unknown fields and nested metadata.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-032300-c3aa55",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-032300-9e75fd",
+  "tool_steps": 4,
+  "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

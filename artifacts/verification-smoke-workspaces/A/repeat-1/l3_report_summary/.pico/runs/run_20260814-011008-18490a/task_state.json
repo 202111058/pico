@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_3cef8ba9",
+  "final_answer": "Fixed `summarize` in report.py: changed `\"failed\": len(results)` to `\"failed\": len(results) - passed`. Now total, passed, and failed counts are correct for mixed results, and the all-passed case yields failed=0. (Note: `pytest tests/` reported \"no tests ran\" \u2014 the tests directory contains no collectible tests, so I verified the fix by inspection.)",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-011008-18490a",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-011008-9e1c82",
+  "tool_steps": 4,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

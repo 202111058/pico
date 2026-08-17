@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_e3318df6",
+  "final_answer": "Updated `Store.save_two` to snapshot existing data and restore it if the second write fails, preventing partial state while re-raising the original error.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-022318-b495db",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-022318-cd56cc",
+  "tool_steps": 3,
+  "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

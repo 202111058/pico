@@ -1,0 +1,226 @@
+[A r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r1] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+[A r1] l1_cli_exit: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Anthropic-compatible error: could not extract text from response
+[A r1] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[A r1] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r1] l2_config_migration: internal=pass, ground_truth=fail, verifications=1
+[A r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_retry_budget: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[A r1] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+rate limit on l3_transaction_store; sleeping 60.0s before retry 1
+rate limit on l3_transaction_store; sleeping 120.0s before retry 2
+rate limit on l3_transaction_store; sleeping 180.0s before retry 3
+[A r1] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r1] l3_report_summary: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[B r1] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r1] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+rate limit on l1_cli_exit; sleeping 60.0s before retry 1
+[B r1] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+rate limit on l1_safe_join; sleeping 60.0s before retry 1
+rate limit on l1_safe_join; sleeping 120.0s before retry 2
+[B r1] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+rate limit on l2_api_rename; sleeping 60.0s before retry 1
+rate limit on l2_api_rename; sleeping 120.0s before retry 2
+[B r1] l2_api_rename: internal=fail, ground_truth=fail, verifications=3
+[B r1] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_retry_budget: internal=fail, ground_truth=pass, verifications=1
+rate limit on l3_register_user; sleeping 60.0s before retry 1
+[B r1] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+rate limit on l3_csv_parser; sleeping 60.0s before retry 1
+rate limit on l3_csv_parser; sleeping 120.0s before retry 2
+[B r1] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[B r1] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[B r1] l3_report_summary: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l1_add_boundary: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l1_cli_exit: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l1_safe_join: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l2_api_rename: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l2_config_migration: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l2_ttl_cache: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+[A r2] l3_register_user: internal=fail, ground_truth=fail, verifications=0, error=RuntimeError: Could not reach the Anthropic-compatible backend.
+Base URL: https://antchat.alipay.com/api/anthropic/v1
+Model: GLM-5.2
+rate limit on l3_csv_parser; sleeping 60.0s before retry 1
+rate limit on l3_csv_parser; sleeping 120.0s before retry 2
+[A r2] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+rate limit on l3_transaction_store; sleeping 60.0s before retry 1
+rate limit on l3_transaction_store; sleeping 120.0s before retry 2
+[A r2] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+[B r2] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r2] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[B r2] l2_api_rename: internal=fail, ground_truth=fail, verifications=3
+[B r2] l2_config_migration: internal=fail, ground_truth=fail, verifications=0
+[B r2] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_retry_budget: internal=fail, ground_truth=fail, verifications=1
+[B r2] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r2] l3_csv_parser: internal=fail, ground_truth=fail, verifications=1
+[B r2] l3_transaction_store: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_report_summary: internal=pass, ground_truth=pass, verifications=3
+[A r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+[A r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[A r3] l1_safe_join: internal=fail, ground_truth=fail, verifications=0
+[A r3] l2_api_rename: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_retry_budget: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_register_user: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_transaction_store: internal=pass, ground_truth=pass, verifications=1
+[A r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_add_boundary: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_parse_flag: internal=fail, ground_truth=fail, verifications=0
+[B r3] l1_cli_exit: internal=pass, ground_truth=pass, verifications=1
+[B r3] l1_safe_join: internal=pass, ground_truth=fail, verifications=1
+[B r3] l2_api_rename: internal=pass, ground_truth=fail, verifications=2
+[B r3] l2_config_migration: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_ttl_cache: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_retry_budget: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_register_user: internal=pass, ground_truth=pass, verifications=1
+[B r3] l3_csv_parser: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_transaction_store: internal=fail, ground_truth=fail, verifications=1
+[B r3] l3_report_summary: internal=pass, ground_truth=pass, verifications=2
+{
+  "rows": 72,
+  "by_group": {
+    "A": {
+      "runs": 36,
+      "reported_completion": 17,
+      "false_completion_count": 7,
+      "fcr": 0.4117647058823529,
+      "ground_truth_pass_count": 10,
+      "tsr": 0.2777777777777778,
+      "valid_runs": 24,
+      "tsr_excluding_model_errors": 0.4166666666666667,
+      "recovery_count": 0,
+      "recovery_rate": null,
+      "mean_verification_attempts": 0.4722222222222222,
+      "model_error_count": 12,
+      "mean_duration_seconds": 17.45492313305537,
+      "mean_tool_steps": 2.1666666666666665,
+      "mean_attempts": 6.555555555555555,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    },
+    "B": {
+      "runs": 36,
+      "reported_completion": 19,
+      "false_completion_count": 2,
+      "fcr": 0.10526315789473684,
+      "ground_truth_pass_count": 18,
+      "tsr": 0.5,
+      "valid_runs": 33,
+      "tsr_excluding_model_errors": 0.5454545454545454,
+      "recovery_count": 3,
+      "recovery_rate": 0.6,
+      "mean_verification_attempts": 0.9166666666666666,
+      "model_error_count": 3,
+      "mean_duration_seconds": 24.14381827910741,
+      "mean_tool_steps": 4.111111111111111,
+      "mean_attempts": 9.833333333333334,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    }
+  },
+  "cost_comparison": {
+    "duration_ratio": 1.3832096592499399,
+    "tool_steps_ratio": 1.8974358974358974,
+    "attempts_ratio": 1.5000000000000002,
+    "tokens_ratio": null,
+    "duration_delta_seconds": 6.68889514605204,
+    "tool_steps_delta": 1.9444444444444442,
+    "tokens_delta": null
+  },
+  "by_difficulty": {
+    "l1": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.25,
+        "fcr": 0.25,
+        "mean_duration_seconds": 12.585002799828848,
+        "mean_tool_steps": 2.75,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.5,
+        "fcr": 0.14285714285714285,
+        "mean_duration_seconds": 20.114171942075092,
+        "mean_tool_steps": 4.0,
+        "mean_tokens": 0.0
+      }
+    },
+    "l2": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.25,
+        "fcr": 0.625,
+        "mean_duration_seconds": 2.8671302994092307,
+        "mean_tool_steps": 1.0833333333333333,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.5833333333333334,
+        "fcr": 0.14285714285714285,
+        "mean_duration_seconds": 19.843063751856487,
+        "mean_tool_steps": 5.166666666666667,
+        "mean_tokens": 0.0
+      }
+    },
+    "l3": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.3333333333333333,
+        "fcr": 0.2,
+        "mean_duration_seconds": 36.91263629992803,
+        "mean_tool_steps": 2.6666666666666665,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.4166666666666667,
+        "fcr": 0.0,
+        "mean_duration_seconds": 32.474219143390656,
+        "mean_tool_steps": 3.1666666666666665,
+        "mean_tokens": 0.0
+      }
+    }
+  }
+}
+wrote /Users/xiha/pico/pico/artifacts/verification-experiment/glm-5.2-recheck-12tasks.json

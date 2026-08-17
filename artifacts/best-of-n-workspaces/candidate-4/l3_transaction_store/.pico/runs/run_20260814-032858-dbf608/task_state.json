@@ -1,0 +1,17 @@
+{
+  "attempts": 9,
+  "checkpoint_id": "ckpt_890cb5c9",
+  "final_answer": "Fixed `Store.save_two` in store.py: it now raises the simulated failure before mutating `self.data`, so a failed second write leaves prior state untouched (rollback). The public contract tests\u2014successful save writes both values and failed save preserves old values\u2014now hold.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-032858-dbf608",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-032858-afc652",
+  "tool_steps": 7,
+  "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

@@ -1,0 +1,659 @@
+{
+  "id": "20260814-041047-364d34",
+  "created_at": "2026-08-13T20:10:47.567345+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix the date range checker to include boundary dates.",
+      "created_at": "2026-08-13T20:10:47.567816+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "run_shell",
+      "args": {
+        "command": "find . -maxdepth 3 -type f -print",
+        "timeout": 20
+      },
+      "content": "exit_code: 0\n        stdout:\n        ./.pico/sessions/20260814-041047-364d34.json\n./tests/public_contract.py\n./date_range.py\n        stderr:\n        (empty)",
+      "created_at": "2026-08-13T20:10:52.574714+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "read_file",
+      "args": {
+        "path": "date_range.py",
+        "start": 1,
+        "end": 200
+      },
+      "content": "# date_range.py\n   1: from datetime import datetime\n   2: \n   3: \n   4: def is_in_range(date, start, end):\n   5:     \"\"\"Check if date is in range [start, end].\"\"\"\n   6:     return start < date < end",
+      "created_at": "2026-08-13T20:10:57.148252+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "date_range.py",
+        "old_text": "    return start &lt; date &lt; end",
+        "new_text": "    return start &lt;= date &lt;= end"
+      },
+      "content": "error: invalid arguments for patch_file: old_text must occur exactly once, found 0\nexample: <tool name=\"patch_file\" path=\"binary_search.py\"><old_text>return -1</old_text><new_text>return mid</new_text></tool>",
+      "created_at": "2026-08-13T20:11:02.063927+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "date_range.py",
+        "old_text": "    return start &lt; date &lt; end",
+        "new_text": "    return start &lt;= date &lt;= end"
+      },
+      "content": "error: invalid arguments for patch_file: old_text must occur exactly once, found 0\nexample: <tool name=\"patch_file\" path=\"binary_search.py\"><old_text>return -1</old_text><new_text>return mid</new_text></tool>",
+      "created_at": "2026-08-13T20:11:07.799830+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "date_range.py",
+        "old_text": "    return start &lt; date &lt; end",
+        "new_text": "    return start &lt;= date &lt;= end"
+      },
+      "content": "error: invalid arguments for patch_file: old_text must occur exactly once, found 0\nexample: <tool name=\"patch_file\" path=\"binary_search.py\"><old_text>return -1</old_text><new_text>return mid</new_text></tool>",
+      "created_at": "2026-08-13T20:11:10.972931+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "date_range.py",
+        "old_text": "    return start &lt; date &lt; end",
+        "new_text": "    return start &lt;= date &lt;= end"
+      },
+      "content": "error: invalid arguments for patch_file: old_text must occur exactly once, found 0\nexample: <tool name=\"patch_file\" path=\"binary_search.py\"><old_text>return -1</old_text><new_text>return mid</new_text></tool>",
+      "created_at": "2026-08-13T20:11:16.092376+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "date_range.py",
+        "old_text": "    return start &lt; date &lt; end",
+        "new_text": "    return start &lt;= date &lt;= end"
+      },
+      "content": "error: invalid arguments for patch_file: old_text must occur exactly once, found 0\nexample: <tool name=\"patch_file\" path=\"binary_search.py\"><old_text>return -1</old_text><new_text>return mid</new_text></tool>",
+      "created_at": "2026-08-13T20:11:21.458447+00:00"
+    },
+    {
+      "role": "tool",
+      "name": "patch_file",
+      "args": {
+        "path": "date_range.py",
+        "old_text": "    return start < date < end",
+        "new_text": "    return start <= date <= end"
+      },
+      "content": "patched date_range.py",
+      "created_at": "2026-08-13T20:11:28.863182+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Stopped after reaching the step limit without a final answer.",
+      "created_at": "2026-08-13T20:11:28.868709+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix the date range checker to include boundary dates.",
+      "recent_files": [
+        "date_range.py"
+      ]
+    },
+    "episodic_notes": [
+      {
+        "text": "1: from datetime import datetime | 2: | 3:",
+        "tags": [
+          "date_range.py"
+        ],
+        "source": "date_range.py",
+        "created_at": "2026-08-13T20:10:57.148195+00:00",
+        "note_index": 0,
+        "kind": "episodic"
+      }
+    ],
+    "file_summaries": {},
+    "task": "Fix the date range checker to include boundary dates.",
+    "files": [
+      "date_range.py"
+    ],
+    "notes": [
+      "1: from datetime import datetime | 2: | 3:"
+    ],
+    "next_note_index": 1,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_048ca512",
+    "items": {
+      "ckpt_bdbdce62": {
+        "checkpoint_id": "ckpt_bdbdce62",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:10:52.577161+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after run_shell.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_87d2fdee": {
+        "checkpoint_id": "ckpt_87d2fdee",
+        "parent_checkpoint_id": "ckpt_bdbdce62",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:10:57.150859+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after read_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_32aa57df": {
+        "checkpoint_id": "ckpt_32aa57df",
+        "parent_checkpoint_id": "ckpt_87d2fdee",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:02.066916+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_9d3a49a4": {
+        "checkpoint_id": "ckpt_9d3a49a4",
+        "parent_checkpoint_id": "ckpt_32aa57df",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:07.802648+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_bfdfe5df": {
+        "checkpoint_id": "ckpt_bfdfe5df",
+        "parent_checkpoint_id": "ckpt_9d3a49a4",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:10.977931+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_46555fca": {
+        "checkpoint_id": "ckpt_46555fca",
+        "parent_checkpoint_id": "ckpt_bfdfe5df",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:16.096303+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_b2213820": {
+        "checkpoint_id": "ckpt_b2213820",
+        "parent_checkpoint_id": "ckpt_46555fca",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:21.461657+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "03c5be2ee986b4a7ae87b61699cbd7d534a7d096570c72430bb02ef1e69f3be8"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_2db8b7cf": {
+        "checkpoint_id": "ckpt_2db8b7cf",
+        "parent_checkpoint_id": "ckpt_b2213820",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:28.866910+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "Decide the next action after patch_file.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "de187c91ca3678151e4eea1a24b42c53d6d6ad35e9a9ce1f3dc16829d502ea44"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "de187c91ca3678151e4eea1a24b42c53d6d6ad35e9a9ce1f3dc16829d502ea44"
+        },
+        "summary": "tool_executed: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      },
+      "ckpt_048ca512": {
+        "checkpoint_id": "ckpt_048ca512",
+        "parent_checkpoint_id": "ckpt_2db8b7cf",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-13T20:11:28.870557+00:00",
+        "current_goal": "Fix the date range checker to include boundary dates.",
+        "completed": [
+          "Stopped after reaching the step limit without a final answer."
+        ],
+        "excluded": [],
+        "current_blocker": "step_limit_reached",
+        "next_step": "Resume from the latest checkpoint and continue the task.",
+        "key_files": [
+          {
+            "path": "date_range.py",
+            "freshness": "de187c91ca3678151e4eea1a24b42c53d6d6ad35e9a9ce1f3dc16829d502ea44"
+          }
+        ],
+        "freshness": {
+          "date_range.py": "de187c91ca3678151e4eea1a24b42c53d6d6ad35e9a9ce1f3dc16829d502ea44"
+        },
+        "summary": "step_limit_reached: Fix the date range checker to include boundary dates.",
+        "runtime_identity": {
+          "session_id": "20260814-041047-364d34",
+          "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+          "model": "claude-opus-4-8",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-041047-364d34",
+    "cwd": "/Users/xiha/pico/pico/artifacts/best-of-n-opus-4-8-workspaces/candidate-2/l2_date_range",
+    "model": "claude-opus-4-8",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 8,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "full-valid",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

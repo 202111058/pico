@@ -1,0 +1,157 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_ac72efa3",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed. The bug was in `cache.py` line 13: the expiry check used `>` instead of `>=`, so an item would still be returned at exactly `created_at + ttl_seconds`. Changed to:\n\n```python\nif now - created_at >= self.ttl_seconds:\n```\n\nNow an item is available for all `now < created_at + ttl_seconds` and expires (returns `None` and is deleted) exactly at the TTL boundary.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 92,
+      "rendered_chars": 92,
+      "section_chars": 114,
+      "text": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1377,
+      "rendered_chars": 1377,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1365,
+    "memory_chars": 193,
+    "prefix_changed": false,
+    "prefix_chars": 6160,
+    "prefix_hash": "cb111c4a514b23ac03c86240d913274552e959ae34e5d0087bd37c33d1662246",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "cb111c4a514b23ac03c86240d913274552e959ae34e5d0087bd37c33d1662246",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5415,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 123,
+      "rendered_chars": 123,
+      "rendered_count": 1,
+      "rendered_notes": [
+        "1: class TTLCache: | 2:     def __init__(self, ttl_seconds): | 3:         self.ttl_seconds = ttl_seconds"
+      ],
+      "selected_count": 1,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: class TTLCache: | 2:     def __init__(self, ttl_seconds): | 3:         self.ttl_seconds = ttl_seconds"
+      ],
+      "selected_sources": [
+        "cache.py"
+      ]
+    },
+    "request_chars": 92,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 114,
+        "rendered_chars": 114
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1377,
+        "rendered_chars": 1377
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 193,
+        "rendered_chars": 193
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6531,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 123,
+        "rendered_chars": 123
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3925,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "9433348e7bf7408dc91726f414cb8b9a631f0420989ca4af325746b9be5f64f5"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-031505-9a9231",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-031505-e9143e",
+  "task_state": {
+    "attempts": 4,
+    "checkpoint_id": "ckpt_ac72efa3",
+    "final_answer": "Fixed. The bug was in `cache.py` line 13: the expiry check used `>` instead of `>=`, so an item would still be returned at exactly `created_at + ttl_seconds`. Changed to:\n\n```python\nif now - created_at >= self.ttl_seconds:\n```\n\nNow an item is available for all `now < created_at + ttl_seconds` and expires (returns `None` and is deleted) exactly at the TTL boundary.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-031505-9a9231",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-031505-e9143e",
+    "tool_steps": 3,
+    "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 3,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 1,
+    "name": "runtime:l2_ttl_cache",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

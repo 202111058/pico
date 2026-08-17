@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_6da08fb0",
+  "final_answer": "Fixed. The bug was in `cache.py` line 13: the expiry check used `>` instead of `>=`, so an item at exactly the TTL boundary (`now - created_at == ttl_seconds`) was still returned. Changed to:\n\n```python\nif now - created_at >= self.ttl_seconds:\n```\n\nNow an item is available for all `now - created_at < ttl_seconds` and expires (returns `None` and is removed) exactly at the boundary, satisfying both tests in `tests/public_contract.py`.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-020903-88b707",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-020903-9371fc",
+  "tool_steps": 4,
+  "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

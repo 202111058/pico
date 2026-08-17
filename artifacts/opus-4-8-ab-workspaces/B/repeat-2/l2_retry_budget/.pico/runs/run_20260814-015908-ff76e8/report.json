@@ -1,0 +1,161 @@
+{
+  "attempts": 8,
+  "checkpoint_id": "ckpt_e2fdd10f",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped after reaching the step limit without a final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 154,
+      "rendered_chars": 154,
+      "section_chars": 176,
+      "text": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 1,
+      "raw_chars": 4855,
+      "rendered_chars": 4635,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 1
+    },
+    "history_chars": 4843,
+    "memory_chars": 481,
+    "prefix_changed": false,
+    "prefix_chars": 6164,
+    "prefix_hash": "5483053f0d2c6c9c1d85bca5f7c80b1781205522c9bb7fee24cd858d208698fc",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "5483053f0d2c6c9c1d85bca5f7c80b1781205522c9bb7fee24cd858d208698fc",
+    "prompt_cache_supported": false,
+    "prompt_chars": 9078,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 178,
+      "rendered_chars": 178,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: def run_with_retries(operation, max_retries): | 2:     attempts = 0 | 3:     while attempts < max_retries:",
+        "1: from retry import run_with_retries | 2: | 3:"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: def run_with_retries(operation, max_retries): | 2:     attempts = 0 | 3:     while attempts < max_retries:",
+        "1: from retry import run_with_retries | 2: | 3:"
+      ],
+      "selected_sources": [
+        "retry.py",
+        "tests/public_contract.py"
+      ]
+    },
+    "request_chars": 154,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 176,
+        "rendered_chars": 176
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 4855,
+        "rendered_chars": 4635
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 481,
+        "rendered_chars": 481
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6675,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 178,
+        "rendered_chars": 178
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3929,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "db56021bf034624f9b94fb35e77c51b0d8936ce5b79cebdb3d7b055039fb1a62"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-015908-ff76e8",
+  "status": "stopped",
+  "stop_reason": "step_limit_reached",
+  "task_id": "task_20260814-015908-30b333",
+  "task_state": {
+    "attempts": 8,
+    "checkpoint_id": "ckpt_e2fdd10f",
+    "final_answer": "Stopped after reaching the step limit without a final answer.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-015908-ff76e8",
+    "status": "stopped",
+    "stop_reason": "step_limit_reached",
+    "task_id": "task_20260814-015908-30b333",
+    "tool_steps": 8,
+    "user_request": "Fix run_with_retries so max_retries counts retries after the initial attempt, while preserving the original exception after the retry budget is exhausted.",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  },
+  "tool_steps": 8,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_retry_budget",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  }
+}

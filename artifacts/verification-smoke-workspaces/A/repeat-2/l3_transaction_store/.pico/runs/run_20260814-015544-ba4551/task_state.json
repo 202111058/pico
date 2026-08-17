@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_26f6a98b",
+  "final_answer": "Fixed `Store.save_two` in store.py: the failure check now happens before any writes, so when `fail=True` it raises `RuntimeError` immediately and leaves `self.data` untouched (no partial state). On success it writes both keys as before. This satisfies both contract tests: successful save writes both values, and a failed save rolls back to the previous state.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-015544-ba4551",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-015544-e567d8",
+  "tool_steps": 4,
+  "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

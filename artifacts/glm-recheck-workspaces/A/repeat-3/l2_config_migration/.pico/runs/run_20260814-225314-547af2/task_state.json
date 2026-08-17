@@ -1,0 +1,17 @@
+{
+  "attempts": 13,
+  "checkpoint_id": "ckpt_a22b1318",
+  "final_answer": "Stopped after reaching the step limit without a final answer.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-225314-547af2",
+  "status": "stopped",
+  "stop_reason": "step_limit_reached",
+  "task_id": "task_20260814-225314-160984",
+  "tool_steps": 8,
+  "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

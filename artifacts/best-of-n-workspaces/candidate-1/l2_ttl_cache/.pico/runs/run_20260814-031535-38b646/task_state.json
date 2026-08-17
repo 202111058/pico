@@ -1,0 +1,17 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_21906f48",
+  "final_answer": "Fixed. Changed the expiry check in `cache.py` from `>` to `>=`, so an item is available before the TTL and expires exactly at the boundary (`now - created_at >= ttl_seconds`). Both contract tests should now pass.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-031535-38b646",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-031535-3c0220",
+  "tool_steps": 6,
+  "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

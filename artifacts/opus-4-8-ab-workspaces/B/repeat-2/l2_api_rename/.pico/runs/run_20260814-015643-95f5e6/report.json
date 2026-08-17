@@ -1,0 +1,161 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_c2d4d296",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Updated the API:\n\n- Added `fetch_user` as the primary public function.\n- Kept `get_user` as a backward-compatible alias.\n- Updated `service.py` to use `fetch_user`.\n- Exported both names from `__init__.py`.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 125,
+      "rendered_chars": 125,
+      "section_chars": 147,
+      "text": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1710,
+      "rendered_chars": 1645,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1698,
+    "memory_chars": 249,
+    "prefix_changed": false,
+    "prefix_chars": 6258,
+    "prefix_hash": "4f040ce5fbe4e8eed37bf4bb93de47a2121d827789f0362e47e4522d91b967fd",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "4f040ce5fbe4e8eed37bf4bb93de47a2121d827789f0362e47e4522d91b967fd",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5781,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 132,
+      "rendered_chars": 132,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: from api import get_user | 2: | 3:",
+        "1: def get_user(user_id): | 2:     return {\"id\": user_id, \"name\": \"demo\"}"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: from api import get_user | 2: | 3:",
+        "1: def get_user(user_id): | 2:     return {\"id\": user_id, \"name\": \"demo\"}"
+      ],
+      "selected_sources": [
+        "service.py",
+        "api.py"
+      ]
+    },
+    "request_chars": 125,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 147,
+        "rendered_chars": 147
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1710,
+        "rendered_chars": 1645
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 249,
+        "rendered_chars": 249
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6736,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 132,
+        "rendered_chars": 132
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 4,
+    "tool_signature": "8979155544f0d36f3071216547aa6abe37d0b9772cb48886910dfea2fe7a3af5",
+    "workspace_changed": false,
+    "workspace_chars": 3927,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "079408274e9ad42019ac768ca5d68ea57f0b5c8a18f4b220a14998b048072555"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-015643-95f5e6",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-015643-64481d",
+  "task_state": {
+    "attempts": 7,
+    "checkpoint_id": "ckpt_c2d4d296",
+    "final_answer": "Updated the API:\n\n- Added `fetch_user` as the primary public function.\n- Kept `get_user` as a backward-compatible alias.\n- Updated `service.py` to use `fetch_user`.\n- Exported both names from `__init__.py`.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-015643-95f5e6",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-015643-64481d",
+    "tool_steps": 6,
+    "user_request": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 6,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_api_rename",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

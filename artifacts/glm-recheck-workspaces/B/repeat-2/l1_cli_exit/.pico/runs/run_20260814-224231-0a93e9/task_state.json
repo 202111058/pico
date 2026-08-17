@@ -1,0 +1,17 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_91bc39e6",
+  "final_answer": "Fixed cli.py so the two invalid/incomplete cases (missing --name flag and missing name value) now return 1 instead of 0, while valid --name usage still prints \"hello {name}\" and returns 0.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-224231-0a93e9",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-224231-6ce52d",
+  "tool_steps": 4,
+  "user_request": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

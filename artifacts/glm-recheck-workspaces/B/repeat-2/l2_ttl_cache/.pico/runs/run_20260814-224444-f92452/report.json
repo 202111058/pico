@@ -1,0 +1,149 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_3894af36",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "The fix has already been applied. The comparison in `cache.py` was changed from `>` to `>=`, so an item is available before the TTL (`now - created_at < ttl_seconds`) and expires exactly at the TTL boundary (`now - created_at >= ttl_seconds`).",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 92,
+      "rendered_chars": 92,
+      "section_chars": 114,
+      "text": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 2127,
+      "rendered_chars": 1995,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 2008,
+    "memory_chars": 193,
+    "prefix_changed": false,
+    "prefix_chars": 6161,
+    "prefix_hash": "f49e82cbc29e65f0df980d68a7869d02c6c2be984c90170f747a82c5cd4e81b9",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "f49e82cbc29e65f0df980d68a7869d02c6c2be984c90170f747a82c5cd4e81b9",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5933,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 23,
+      "rendered_chars": 23,
+      "rendered_count": 0,
+      "rendered_notes": [],
+      "selected_count": 0,
+      "selected_durable_count": 0,
+      "selected_kinds": [],
+      "selected_notes": [],
+      "selected_sources": []
+    },
+    "request_chars": 92,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 114,
+        "rendered_chars": 114
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 2127,
+        "rendered_chars": 1995
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 193,
+        "rendered_chars": 193
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6532,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 23,
+        "rendered_chars": 23
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3926,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "735883114f6de55c2b672d6658411615b2af9128ac2828687e0397494819ff97"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-224444-f92452",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-224444-db0909",
+  "task_state": {
+    "attempts": 4,
+    "checkpoint_id": "ckpt_3894af36",
+    "final_answer": "The fix has already been applied. The comparison in `cache.py` was changed from `>` to `>=`, so an item is available before the TTL (`now - created_at < ttl_seconds`) and expires exactly at the TTL boundary (`now - created_at >= ttl_seconds`).",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-224444-f92452",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-224444-db0909",
+    "tool_steps": 2,
+    "user_request": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+    "verification_attempts": 2,
+    "verification_recoveries": 1,
+    "verification_status": "passed"
+  },
+  "tool_steps": 2,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_ttl_cache",
+    "verification_attempts": 2,
+    "verification_recoveries": 1,
+    "verification_status": "passed"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "attempts": 8,
+  "checkpoint_id": "ckpt_048ca512",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Stopped after reaching the step limit without a final answer.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 53,
+      "rendered_chars": 53,
+      "section_chars": 75,
+      "text": "Fix the date range checker to include boundary dates."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 1,
+      "raw_chars": 2361,
+      "rendered_chars": 2230,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 1
+    },
+    "history_chars": 2349,
+    "memory_chars": 219,
+    "prefix_changed": false,
+    "prefix_chars": 6170,
+    "prefix_hash": "bd90a5da73007be589098683368e2a777ab6d35388e9bbf752beea68e7c592f4",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "bd90a5da73007be589098683368e2a777ab6d35388e9bbf752beea68e7c592f4",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6155,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 23,
+      "rendered_chars": 23,
+      "rendered_count": 0,
+      "rendered_notes": [],
+      "selected_count": 0,
+      "selected_durable_count": 0,
+      "selected_kinds": [],
+      "selected_notes": [],
+      "selected_sources": []
+    },
+    "request_chars": 53,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 75,
+        "rendered_chars": 75
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 2361,
+        "rendered_chars": 2230
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 219,
+        "rendered_chars": 219
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6468,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 23,
+        "rendered_chars": 23
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3935,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "6e1752477d6a4d7e9dff749f7c0e9157c12b0ed3f010c44a4e35d5238fbf9a6a"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-041047-c3eaa8",
+  "status": "stopped",
+  "stop_reason": "step_limit_reached",
+  "task_id": "task_20260814-041047-6981c0",
+  "task_state": {
+    "attempts": 8,
+    "checkpoint_id": "ckpt_048ca512",
+    "final_answer": "Stopped after reaching the step limit without a final answer.",
+    "last_tool": "patch_file",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-041047-c3eaa8",
+    "status": "stopped",
+    "stop_reason": "step_limit_reached",
+    "task_id": "task_20260814-041047-6981c0",
+    "tool_steps": 8,
+    "user_request": "Fix the date range checker to include boundary dates.",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  },
+  "tool_steps": 8,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 1,
+    "name": "runtime:l2_date_range",
+    "verification_attempts": 0,
+    "verification_recoveries": 0,
+    "verification_status": "none"
+  }
+}

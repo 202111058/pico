@@ -1,0 +1,123 @@
+{
+  "id": "20260814-172238-9fac1a",
+  "created_at": "2026-08-14T09:22:38.543834+00:00",
+  "workspace_root": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-2/l2_ttl_cache",
+  "history": [
+    {
+      "role": "user",
+      "content": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+      "created_at": "2026-08-14T09:22:38.544307+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll start by finding the TTLCache file in the workspace.",
+      "created_at": "2026-08-14T09:22:39.916662+00:00"
+    }
+  ],
+  "memory": {
+    "working": {
+      "task_summary": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+      "recent_files": []
+    },
+    "episodic_notes": [],
+    "file_summaries": {},
+    "task": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+    "files": [],
+    "notes": [],
+    "next_note_index": 0,
+    "durable_topics": []
+  },
+  "checkpoints": {
+    "current_id": "ckpt_c5ab8a0f",
+    "items": {
+      "ckpt_c5ab8a0f": {
+        "checkpoint_id": "ckpt_c5ab8a0f",
+        "parent_checkpoint_id": "",
+        "schema_version": "phase1-v1",
+        "created_at": "2026-08-14T09:22:39.918143+00:00",
+        "current_goal": "Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+        "completed": [
+          "I'll start by finding the TTLCache file in the workspace."
+        ],
+        "excluded": [],
+        "current_blocker": "",
+        "next_step": "No next step recorded.",
+        "key_files": [],
+        "freshness": {},
+        "summary": "run_finished: Fix TTLCache so an item is available before the TTL and expires exactly at the TTL boundary.",
+        "runtime_identity": {
+          "session_id": "20260814-172238-9fac1a",
+          "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-2/l2_ttl_cache",
+          "model": "GLM-5.2",
+          "model_client": "AnthropicCompatibleModelClient",
+          "approval_policy": "auto",
+          "read_only": false,
+          "max_steps": 8,
+          "max_new_tokens": 128,
+          "feature_flags": {
+            "memory": true,
+            "relevant_memory": true,
+            "context_reduction": true,
+            "prompt_cache": true
+          },
+          "shell_env_allowlist": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "LC_CTYPE",
+            "LOGNAME",
+            "PATH",
+            "PWD",
+            "SHELL",
+            "TERM",
+            "TMPDIR",
+            "TMP",
+            "TEMP",
+            "USER"
+          ],
+          "workspace_fingerprint": "e9337862885e0a3449ce3e782a2cf508cca94bfe30672c113233b295191f123a",
+          "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+        }
+      }
+    }
+  },
+  "runtime_identity": {
+    "session_id": "20260814-172238-9fac1a",
+    "cwd": "/Users/xiha/pico/pico/artifacts/glm-5.2-recheck-workspaces/A/repeat-2/l2_ttl_cache",
+    "model": "GLM-5.2",
+    "model_client": "AnthropicCompatibleModelClient",
+    "approval_policy": "auto",
+    "read_only": false,
+    "max_steps": 8,
+    "max_new_tokens": 128,
+    "feature_flags": {
+      "memory": true,
+      "relevant_memory": true,
+      "context_reduction": true,
+      "prompt_cache": true
+    },
+    "shell_env_allowlist": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "PATH",
+      "PWD",
+      "SHELL",
+      "TERM",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "USER"
+    ],
+    "workspace_fingerprint": "e9337862885e0a3449ce3e782a2cf508cca94bfe30672c113233b295191f123a",
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004"
+  },
+  "resume_state": {
+    "status": "no-checkpoint",
+    "stale_paths": [],
+    "runtime_identity_mismatch_fields": [],
+    "stale_summary_invalidations": 0
+  }
+}

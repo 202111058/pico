@@ -1,0 +1,17 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_ebf70bef",
+  "final_answer": "Fixed. Changed `\"failed\": len(results)` to `\"failed\": len(results) - passed` in report.py, so failed is the complement of passed. This handles mixed results and preserves the all-passed case (failed = 0).",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-222356-b3b1c2",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-222356-94ebf4",
+  "tool_steps": 3,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

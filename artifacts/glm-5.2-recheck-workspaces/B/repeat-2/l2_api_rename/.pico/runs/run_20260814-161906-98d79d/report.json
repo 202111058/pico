@@ -1,0 +1,149 @@
+{
+  "attempts": 4,
+  "checkpoint_id": "ckpt_46c637ea",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "I'll read the current files to understand the implementation.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 125,
+      "rendered_chars": 125,
+      "section_chars": 147,
+      "text": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 3493,
+      "rendered_chars": 2683,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 2721,
+    "memory_chars": 219,
+    "prefix_changed": false,
+    "prefix_chars": 6262,
+    "prefix_hash": "8c06c6b6b4f677dee753b7324f69a3be29b747263f620cd8742a45c04b678e0e",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "8c06c6b6b4f677dee753b7324f69a3be29b747263f620cd8742a45c04b678e0e",
+    "prompt_cache_supported": false,
+    "prompt_chars": 6680,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 23,
+      "rendered_chars": 23,
+      "rendered_count": 0,
+      "rendered_notes": [],
+      "selected_count": 0,
+      "selected_durable_count": 0,
+      "selected_kinds": [],
+      "selected_notes": [],
+      "selected_sources": []
+    },
+    "request_chars": 125,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 147,
+        "rendered_chars": 147
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 3493,
+        "rendered_chars": 2683
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 219,
+        "rendered_chars": 219
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6709,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 23,
+        "rendered_chars": 23
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 4,
+    "tool_signature": "8979155544f0d36f3071216547aa6abe37d0b9772cb48886910dfea2fe7a3af5",
+    "workspace_changed": false,
+    "workspace_chars": 3931,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "e514c7ec85a182edbb0922c38418b0d1d5b8cf945bfc9642db1ab7d0ad9c01ba"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-161906-98d79d",
+  "status": "stopped",
+  "stop_reason": "verification_retry_limit_reached",
+  "task_id": "task_20260814-161906-6b8a70",
+  "task_state": {
+    "attempts": 4,
+    "checkpoint_id": "ckpt_46c637ea",
+    "final_answer": "I'll read the current files to understand the implementation.",
+    "last_tool": "run_shell",
+    "last_verification_reason": "command_failed",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-161906-98d79d",
+    "status": "stopped",
+    "stop_reason": "verification_retry_limit_reached",
+    "task_id": "task_20260814-161906-6b8a70",
+    "tool_steps": 1,
+    "user_request": "Rename the public API from get_user to fetch_user, update internal callers, and keep get_user as a backward-compatible alias.",
+    "verification_attempts": 3,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  },
+  "tool_steps": 1,
+  "verifier": {
+    "last_verification_reason": "command_failed",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_api_rename",
+    "verification_attempts": 3,
+    "verification_recoveries": 0,
+    "verification_status": "failed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_6c45dfc1",
+  "final_answer": "The bug was in report.py: the \"failed\" count was incorrectly returning len(results) (the total count) instead of the actual number of failures. I patched it to compute len(results) - passed, which fixes mixed results while preserving the all-passed case (where failed = 0). The pytest run found no tests in the workspace to validate against, but the fix is a one-line logic correction.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-033130-8bcd53",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-033130-33943a",
+  "tool_steps": 4,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

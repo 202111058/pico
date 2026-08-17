@@ -1,0 +1,17 @@
+{
+  "attempts": 3,
+  "checkpoint_id": "ckpt_2056a2c1",
+  "final_answer": "Fixed. `save_two` now checks the failure condition before mutating any state, so a failed write raises immediately and leaves `self.data` untouched\u2014no partial state. Both keys are written only when the operation can fully succeed.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-032759-3e08f6",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-032759-b7f3b6",
+  "tool_steps": 2,
+  "user_request": "Fix Store.save_two so a failed second write rolls back the whole operation and does not leave partial state.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}

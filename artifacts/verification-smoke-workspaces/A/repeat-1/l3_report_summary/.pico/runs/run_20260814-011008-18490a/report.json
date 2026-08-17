@@ -1,0 +1,159 @@
+{
+  "attempts": 5,
+  "checkpoint_id": "ckpt_3cef8ba9",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Fixed `summarize` in report.py: changed `\"failed\": len(results)` to `\"failed\": len(results) - passed`. Now total, passed, and failed counts are correct for mixed results, and the all-passed case yields failed=0. (Note: `pytest tests/` reported \"no tests ran\" \u2014 the tests directory contains no collectible tests, so I verified the fix by inspection.)",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 139,
+      "rendered_chars": 139,
+      "section_chars": 161,
+      "text": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1338,
+      "rendered_chars": 1338,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1326,
+    "memory_chars": 241,
+    "prefix_changed": false,
+    "prefix_chars": 6173,
+    "prefix_hash": "27c66df91752963a69c078b43a6ec4531eb289a4224df923b26657fb8f0b0b67",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "27c66df91752963a69c078b43a6ec4531eb289a4224df923b26657fb8f0b0b67",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5541,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 193,
+      "rendered_chars": 193,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: def summarize(results): | 2:     passed = sum(1 for result in results if result[\"passed\"]) | 3:     return {",
+        "run_shell error on workspace; check the failure before retry"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "process"
+      ],
+      "selected_notes": [
+        "1: def summarize(results): | 2:     passed = sum(1 for result in results if result[\"passed\"]) | 3:     return {",
+        "run_shell error on workspace; check the failure before retry"
+      ],
+      "selected_sources": [
+        "report.py",
+        "run_shell"
+      ]
+    },
+    "request_chars": 139,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 1,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 161,
+        "rendered_chars": 161
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1338,
+        "rendered_chars": 1338
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 241,
+        "rendered_chars": 241
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6643,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 193,
+        "rendered_chars": 193
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3938,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "f9308e0fdf93e6e2059f8fd52886b004f59ce37858ed137eb1dd01110622b61e"
+  },
+  "redacted_env": {
+    "secret_env_count": 1,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-011008-18490a",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-011008-9e1c82",
+  "task_state": {
+    "attempts": 5,
+    "checkpoint_id": "ckpt_3cef8ba9",
+    "final_answer": "Fixed `summarize` in report.py: changed `\"failed\": len(results)` to `\"failed\": len(results) - passed`. Now total, passed, and failed counts are correct for mixed results, and the all-passed case yields failed=0. (Note: `pytest tests/` reported \"no tests ran\" \u2014 the tests directory contains no collectible tests, so I verified the fix by inspection.)",
+    "last_tool": "run_shell",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-011008-18490a",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-011008-9e1c82",
+    "tool_steps": 4,
+    "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 4,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "noop",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

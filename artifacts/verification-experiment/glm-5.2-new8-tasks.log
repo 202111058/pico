@@ -1,0 +1,141 @@
+[A r1] l2_string_validator: internal=fail, ground_truth=fail, verifications=0
+[A r1] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[A r1] l2_date_range: internal=fail, ground_truth=fail, verifications=0
+[A r1] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[A r1] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[A r1] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[A r1] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[A r1] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_string_validator: internal=fail, ground_truth=fail, verifications=0
+[B r1] l2_json_merge: internal=fail, ground_truth=fail, verifications=0
+[B r1] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[B r1] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[B r1] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[B r1] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+[A r2] l2_string_validator: internal=fail, ground_truth=fail, verifications=0
+[A r2] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[A r2] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[A r2] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[A r2] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_string_validator: internal=fail, ground_truth=fail, verifications=0
+[B r2] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[B r2] l2_date_range: internal=fail, ground_truth=fail, verifications=0
+[B r2] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[B r2] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[B r2] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+[A r3] l2_string_validator: internal=fail, ground_truth=fail, verifications=0
+[A r3] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_date_range: internal=pass, ground_truth=pass, verifications=1
+[A r3] l2_file_batch: internal=pass, ground_truth=fail, verifications=1
+[A r3] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[A r3] l3_memory_leak: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_string_validator: internal=fail, ground_truth=fail, verifications=0
+[B r3] l2_json_merge: internal=pass, ground_truth=pass, verifications=1
+[B r3] l2_date_range: internal=pass, ground_truth=fail, verifications=1
+[B r3] l2_file_batch: internal=fail, ground_truth=fail, verifications=3
+[B r3] l3_password_strength: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_rate_limiter: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_sql_injection: internal=fail, ground_truth=fail, verifications=0
+[B r3] l3_memory_leak: internal=pass, ground_truth=fail, verifications=1
+{
+  "rows": 48,
+  "by_group": {
+    "A": {
+      "runs": 24,
+      "reported_completion": 11,
+      "false_completion_count": 3,
+      "fcr": 0.2727272727272727,
+      "ground_truth_pass_count": 8,
+      "tsr": 0.3333333333333333,
+      "valid_runs": 24,
+      "tsr_excluding_model_errors": 0.3333333333333333,
+      "recovery_count": 0,
+      "recovery_rate": null,
+      "mean_verification_attempts": 0.4583333333333333,
+      "model_error_count": 0,
+      "mean_duration_seconds": 47.609975596268974,
+      "mean_tool_steps": 4.583333333333333,
+      "mean_attempts": 17.791666666666668,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    },
+    "B": {
+      "runs": 24,
+      "reported_completion": 9,
+      "false_completion_count": 6,
+      "fcr": 0.6666666666666666,
+      "ground_truth_pass_count": 3,
+      "tsr": 0.125,
+      "valid_runs": 24,
+      "tsr_excluding_model_errors": 0.125,
+      "recovery_count": 0,
+      "recovery_rate": 0.0,
+      "mean_verification_attempts": 0.5,
+      "model_error_count": 0,
+      "mean_duration_seconds": 47.42111296455065,
+      "mean_tool_steps": 4.125,
+      "mean_attempts": 17.75,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_total_tokens": 0.0
+    }
+  },
+  "cost_comparison": {
+    "duration_ratio": 0.9960331289954889,
+    "tool_steps_ratio": 0.9,
+    "attempts_ratio": 0.9976580796252926,
+    "tokens_ratio": null,
+    "duration_delta_seconds": -0.1888626317183224,
+    "tool_steps_delta": -0.45833333333333304,
+    "tokens_delta": null
+  },
+  "by_difficulty": {
+    "l2": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.4166666666666667,
+        "fcr": 0.375,
+        "mean_duration_seconds": 26.952649931112926,
+        "mean_tool_steps": 5.083333333333333,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.25,
+        "fcr": 0.5,
+        "mean_duration_seconds": 31.506113529205322,
+        "mean_tool_steps": 4.916666666666667,
+        "mean_tokens": 0.0
+      }
+    },
+    "l3": {
+      "A": {
+        "runs": 12,
+        "tsr": 0.25,
+        "fcr": 0.0,
+        "mean_duration_seconds": 68.26730126142502,
+        "mean_tool_steps": 4.083333333333333,
+        "mean_tokens": 0.0
+      },
+      "B": {
+        "runs": 12,
+        "tsr": 0.0,
+        "fcr": 1.0,
+        "mean_duration_seconds": 63.33611239989599,
+        "mean_tool_steps": 3.3333333333333335,
+        "mean_tokens": 0.0
+      }
+    }
+  }
+}
+wrote /Users/xiha/pico/pico/artifacts/verification-experiment/glm-5.2-new8-tasks.json

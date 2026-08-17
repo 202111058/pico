@@ -1,0 +1,17 @@
+{
+  "attempts": 24,
+  "checkpoint_id": "ckpt_16cac438",
+  "final_answer": "Stopped after too many malformed model responses without a valid tool call or final answer.",
+  "last_tool": "write_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-104549-ab1fb8",
+  "status": "stopped",
+  "stop_reason": "retry_limit_reached",
+  "task_id": "task_20260814-104549-01d619",
+  "tool_steps": 7,
+  "user_request": "Fix the JSON merge function to preserve nested fields instead of overwriting them.",
+  "verification_attempts": 0,
+  "verification_recoveries": 0,
+  "verification_status": "none"
+}

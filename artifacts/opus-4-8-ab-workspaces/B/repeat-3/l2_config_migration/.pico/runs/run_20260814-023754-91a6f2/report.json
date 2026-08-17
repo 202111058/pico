@@ -1,0 +1,161 @@
+{
+  "attempts": 7,
+  "checkpoint_id": "ckpt_f17f188a",
+  "durable_promotions": [],
+  "durable_rejections": [],
+  "durable_superseded": [],
+  "final_answer": "Updated `migrate` to copy the input configuration, apply `host` and `port` defaults with `setdefault`, and preserve unknown fields and nested metadata.",
+  "prompt_metadata": {
+    "budget_reductions": [],
+    "current_request": {
+      "raw_chars": 117,
+      "rendered_chars": 117,
+      "section_chars": 139,
+      "text": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata."
+    },
+    "history": {
+      "collapsed_duplicate_reads": 0,
+      "older_entries_count": 0,
+      "raw_chars": 1692,
+      "rendered_chars": 1635,
+      "reused_file_summary_count": 0,
+      "summarized_tool_count": 0
+    },
+    "history_chars": 1680,
+    "memory_chars": 313,
+    "prefix_changed": false,
+    "prefix_chars": 6168,
+    "prefix_hash": "d59aa397994b9580e0c5c5521485a267869481a48f7685b8a6d4ee375a75ab16",
+    "prompt_budget_chars": 12000,
+    "prompt_cache_key": "d59aa397994b9580e0c5c5521485a267869481a48f7685b8a6d4ee375a75ab16",
+    "prompt_cache_supported": false,
+    "prompt_chars": 5845,
+    "prompt_over_budget": false,
+    "recent_commits": 5,
+    "reduction_order": [
+      "relevant_memory",
+      "history",
+      "memory",
+      "prefix"
+    ],
+    "relevant_memory": {
+      "limit": 3,
+      "raw_chars": 150,
+      "rendered_chars": 150,
+      "rendered_count": 2,
+      "rendered_notes": [
+        "1: from config import migrate | 2: | 3:",
+        "1: def migrate(raw): | 2:     return { | 3:         \"host\": raw.get(\"host\", \"localhost\"),"
+      ],
+      "selected_count": 2,
+      "selected_durable_count": 0,
+      "selected_kinds": [
+        "episodic",
+        "episodic"
+      ],
+      "selected_notes": [
+        "1: from config import migrate | 2: | 3:",
+        "1: def migrate(raw): | 2:     return { | 3:         \"host\": raw.get(\"host\", \"localhost\"),"
+      ],
+      "selected_sources": [
+        "tests/public_contract.py",
+        "config.py"
+      ]
+    },
+    "request_chars": 117,
+    "resume_status": "full-valid",
+    "runtime_identity_mismatch_fields": [],
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ],
+    "section_budgets": {
+      "current_request": null,
+      "history": 5200,
+      "memory": 1600,
+      "prefix": 3600,
+      "relevant_memory": 1200
+    },
+    "section_order": [
+      "prefix",
+      "memory",
+      "relevant_memory",
+      "history",
+      "current_request"
+    ],
+    "sections": {
+      "current_request": {
+        "budget_chars": null,
+        "raw_chars": 139,
+        "rendered_chars": 139
+      },
+      "history": {
+        "budget_chars": 5200,
+        "raw_chars": 1692,
+        "rendered_chars": 1635
+      },
+      "memory": {
+        "budget_chars": 1600,
+        "raw_chars": 313,
+        "rendered_chars": 313
+      },
+      "prefix": {
+        "budget_chars": 3600,
+        "raw_chars": 6615,
+        "rendered_chars": 3600
+      },
+      "relevant_memory": {
+        "budget_chars": 1200,
+        "raw_chars": 150,
+        "rendered_chars": 150
+      }
+    },
+    "stale_paths": [],
+    "stale_summary_invalidations": 0,
+    "tool_count": 3,
+    "tool_signature": "40c617de05b513468015c10f550a398e74e5b7ba14dc613fea97a4603281a004",
+    "workspace_changed": false,
+    "workspace_chars": 3933,
+    "workspace_docs": 2,
+    "workspace_fingerprint": "9f54cfc56548e9ab3909f38d24ed250b3113912730099699c293b216eec5ccd1"
+  },
+  "redacted_env": {
+    "secret_env_count": 2,
+    "secret_env_names": [
+      "PICO_ANTHROPIC_API_KEY",
+      "PICO_OPUS_API_KEY"
+    ]
+  },
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-023754-91a6f2",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-023754-5917e4",
+  "task_state": {
+    "attempts": 7,
+    "checkpoint_id": "ckpt_f17f188a",
+    "final_answer": "Updated `migrate` to copy the input configuration, apply `host` and `port` defaults with `setdefault`, and preserve unknown fields and nested metadata.",
+    "last_tool": "run_shell",
+    "last_verification_reason": "",
+    "resume_status": "no-checkpoint",
+    "run_id": "run_20260814-023754-91a6f2",
+    "status": "completed",
+    "stop_reason": "final_answer_returned",
+    "task_id": "task_20260814-023754-5917e4",
+    "tool_steps": 6,
+    "user_request": "Fix migrate so it applies defaults for known configuration fields without dropping unknown fields or nested metadata.",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  },
+  "tool_steps": 6,
+  "verifier": {
+    "last_verification_reason": "",
+    "max_verification_attempts": 2,
+    "name": "runtime:l2_config_migration",
+    "verification_attempts": 1,
+    "verification_recoveries": 0,
+    "verification_status": "passed"
+  }
+}

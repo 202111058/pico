@@ -1,0 +1,222 @@
+Running Best-of-5 on 20 tasks...
+
+[l1_add_boundary]
+  [l1_add_boundary] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l1_add_boundary] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l1_add_boundary] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l1_add_boundary] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l1_add_boundary] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l1_parse_flag]
+  [l1_parse_flag] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l1_parse_flag] candidate 2/5 (temp=0.2)... ✗ (internal=✗, gt=✗)
+  [l1_parse_flag] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l1_parse_flag] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l1_parse_flag] candidate 5/5 (temp=0.8)... ✗ (internal=✗, gt=✗)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l1_cli_exit]
+  [l1_cli_exit] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l1_cli_exit] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l1_cli_exit] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l1_cli_exit] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l1_cli_exit] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l1_safe_join]
+  [l1_safe_join] candidate 1/5 (temp=0.0)... ✗ (internal=✗, gt=✗)
+  [l1_safe_join] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l1_safe_join] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l1_safe_join] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l1_safe_join] candidate 5/5 (temp=0.8)... ✗ (internal=✗, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l2_api_rename]
+  [l2_api_rename] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l2_api_rename] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l2_api_rename] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l2_api_rename] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l2_api_rename] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l2_config_migration]
+  [l2_config_migration] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l2_config_migration] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l2_config_migration] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l2_config_migration] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l2_config_migration] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l2_ttl_cache]
+  [l2_ttl_cache] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l2_ttl_cache] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l2_ttl_cache] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l2_ttl_cache] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l2_ttl_cache] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l2_retry_budget]
+  [l2_retry_budget] candidate 1/5 (temp=0.0)... ✗ (internal=✗, gt=✗)
+  [l2_retry_budget] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l2_retry_budget] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l2_retry_budget] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l2_retry_budget] candidate 5/5 (temp=0.8)... ✗ (internal=✗, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l3_register_user]
+  [l3_register_user] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l3_register_user] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l3_register_user] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l3_register_user] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l3_register_user] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l3_csv_parser]
+  [l3_csv_parser] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l3_csv_parser] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l3_csv_parser] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l3_csv_parser] candidate 4/5 (temp=0.6)... ✗ (internal=✗, gt=✗)
+  [l3_csv_parser] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l3_transaction_store]
+  [l3_transaction_store] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l3_transaction_store] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l3_transaction_store] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l3_transaction_store] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l3_transaction_store] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l3_report_summary]
+  [l3_report_summary] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l3_report_summary] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l3_report_summary] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l3_report_summary] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l3_report_summary] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l2_string_validator]
+  [l2_string_validator] candidate 1/5 (temp=0.0)... ✗ (internal=✓, gt=✗)
+  [l2_string_validator] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l2_string_validator] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l2_string_validator] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l2_string_validator] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l2_json_merge]
+  [l2_json_merge] candidate 1/5 (temp=0.0)... ✗ (internal=✓, gt=✗)
+  [l2_json_merge] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l2_json_merge] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l2_json_merge] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l2_json_merge] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l2_date_range]
+  [l2_date_range] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l2_date_range] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l2_date_range] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l2_date_range] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l2_date_range] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+[l2_file_batch]
+  [l2_file_batch] candidate 1/5 (temp=0.0)... ✗ (internal=✗, gt=✗)
+  [l2_file_batch] candidate 2/5 (temp=0.2)... ✗ (internal=✗, gt=✗)
+  [l2_file_batch] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l2_file_batch] candidate 4/5 (temp=0.6)... ✓ (internal=✓, gt=✓)
+  [l2_file_batch] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✓
+  Best-of-5 correct: ✗
+
+[l3_password_strength]
+  [l3_password_strength] candidate 1/5 (temp=0.0)... ✗ (internal=✗, gt=✗)
+  [l3_password_strength] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l3_password_strength] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l3_password_strength] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l3_password_strength] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l3_rate_limiter]
+  [l3_rate_limiter] candidate 1/5 (temp=0.0)... ✗ (internal=✗, gt=✗)
+  [l3_rate_limiter] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l3_rate_limiter] candidate 3/5 (temp=0.4)... ✗ (internal=✗, gt=✗)
+  [l3_rate_limiter] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l3_rate_limiter] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l3_sql_injection]
+  [l3_sql_injection] candidate 1/5 (temp=0.0)... ✗ (internal=✗, gt=✗)
+  [l3_sql_injection] candidate 2/5 (temp=0.2)... ✗ (internal=✓, gt=✗)
+  [l3_sql_injection] candidate 3/5 (temp=0.4)... ✗ (internal=✓, gt=✗)
+  [l3_sql_injection] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l3_sql_injection] candidate 5/5 (temp=0.8)... ✗ (internal=✓, gt=✗)
+  Pass@1: ✗
+  Pass@5: ✗
+  Best-of-5 correct: ✗
+
+[l3_memory_leak]
+  [l3_memory_leak] candidate 1/5 (temp=0.0)... ✓ (internal=✓, gt=✓)
+  [l3_memory_leak] candidate 2/5 (temp=0.2)... ✓ (internal=✓, gt=✓)
+  [l3_memory_leak] candidate 3/5 (temp=0.4)... ✓ (internal=✓, gt=✓)
+  [l3_memory_leak] candidate 4/5 (temp=0.6)... ✗ (internal=✓, gt=✗)
+  [l3_memory_leak] candidate 5/5 (temp=0.8)... ✓ (internal=✓, gt=✓)
+  Pass@1: ✓
+  Pass@5: ✓
+  Best-of-5 correct: ✓
+
+wrote /Users/xiha/pico/pico/artifacts/best-of-n-kimi-k3-20tasks.json
+
+=== Summary ===
+Pass@1: 12/20 (60.0%)
+Pass@5: 13/20 (65.0%)
+Best-of-5 accuracy: 12/20 (60.0%)
+
+=== By Difficulty ===
+L1:
+  Pass@1: 3/4 (75.0%)
+  Pass@5: 3/4 (75.0%)
+  Best-of-5: 3/4 (75.0%)
+L2:
+  Pass@1: 4/8 (50.0%)
+  Pass@5: 5/8 (62.5%)
+  Best-of-5: 4/8 (50.0%)
+L3:
+  Pass@1: 5/8 (62.5%)
+  Pass@5: 5/8 (62.5%)
+  Best-of-5: 5/8 (62.5%)

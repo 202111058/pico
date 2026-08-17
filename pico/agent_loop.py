@@ -3,7 +3,13 @@
 import time
 
 from .checkpoint import CHECKPOINT_NONE_STATUS, CHECKPOINT_PARTIAL_STALE_STATUS, CHECKPOINT_WORKSPACE_MISMATCH_STATUS
-from .task_state import TaskState
+from .task_state import (
+    STOP_REASON_FINAL_ANSWER_RETURNED,
+    TaskState,
+    VERIFICATION_STATUS_FAILED,
+    VERIFICATION_STATUS_PASSED,
+)
+from .verification import NoOpVerifier
 from .workspace import clip, now
 
 
@@ -182,34 +188,140 @@ class AgentLoop:
 
             final = (payload or raw).strip()
             agent.record({"role": "assistant", "content": final, "created_at": now()})
-            task_state.finish_success(final)
-            agent.promote_durable_memory(user_message, final)
-            checkpoint = agent.create_checkpoint(task_state, user_message, trigger="run_finished")
+
+            # --- Candidate Final 验证 ---
+            # 模型返回的 final 只是候选答案，不等于任务完成。
+            # Runtime Verifier 用环境证据（命令退出码、文件完整性）判定是否真正完成。
+            # 默认 NoOpVerifier 始终通过，行为与旧行为完全一致。
+            verifier = agent.verifier
+            is_noop = isinstance(verifier, NoOpVerifier)
+            task_state.record_verification_attempt()
+            agent.emit_trace(
+                task_state,
+                "verification_started",
+                {
+                    "verifier": getattr(verifier, "name", ""),
+                    "candidate_final": clip(final, 300),
+                    "attempt": task_state.verification_attempts,
+                },
+            )
+
+            verification_result = verifier.verify()
             agent.run_store.write_task_state(task_state)
+
+            if verification_result.passed:
+                # 验证通过：确认完成。
+                # 如果之前有过验证失败，这次通过算一次恢复（Recovery Rate 的分子）。
+                if task_state.verification_attempts > 1:
+                    task_state.record_verification_recovery()
+                task_state.record_verification_passed()
+                task_state.finish_success(final)
+                agent.promote_durable_memory(user_message, final)
+                checkpoint = agent.create_checkpoint(task_state, user_message, trigger="run_finished")
+                agent.run_store.write_task_state(task_state)
+                agent.emit_trace(
+                    task_state,
+                    "verification_passed",
+                    {
+                        "verifier": getattr(verifier, "name", ""),
+                    },
+                )
+                agent.emit_trace(
+                    task_state,
+                    "checkpoint_created",
+                    {
+                        "checkpoint_id": checkpoint["checkpoint_id"],
+                        "trigger": "run_finished",
+                    },
+                )
+                agent.emit_trace(
+                    task_state,
+                    "run_finished",
+                    {
+                        "status": task_state.status,
+                        "stop_reason": task_state.stop_reason,
+                        "final_answer": final,
+                        "run_duration_ms": int((time.monotonic() - run_started_at) * 1000),
+                    },
+                )
+                agent.run_store.write_report(task_state, agent.redact_artifact(agent.build_report(task_state)))
+                return final
+
+            # 验证失败：记录证据，决定是否重试。
+            task_state.record_verification_failed(verification_result.reason)
             agent.emit_trace(
                 task_state,
-                "checkpoint_created",
+                "verification_failed",
                 {
-                    "checkpoint_id": checkpoint["checkpoint_id"],
-                    "trigger": "run_finished",
+                    "verifier": getattr(verifier, "name", ""),
+                    "reason": verification_result.reason,
+                    "retryable": verification_result.retryable,
+                    "evidence": clip(verification_result.evidence, 500),
                 },
             )
+
+            # 不可重试的失败（如验证命令本身无法执行）：直接终止。
+            if not verification_result.retryable:
+                task_state.stop_verification_not_retryable(final)
+                agent.run_store.write_task_state(task_state)
+                agent.emit_trace(
+                    task_state,
+                    "run_finished",
+                    {
+                        "status": task_state.status,
+                        "stop_reason": task_state.stop_reason,
+                        "final_answer": final,
+                        "run_duration_ms": int((time.monotonic() - run_started_at) * 1000),
+                    },
+                )
+                agent.run_store.write_report(task_state, agent.redact_artifact(agent.build_report(task_state)))
+                return final
+
+            # 验证预算耗尽：终止。
+            if task_state.verification_attempts > agent.max_verification_attempts:
+                task_state.stop_verification_retry_limit(final)
+                agent.run_store.write_task_state(task_state)
+                agent.emit_trace(
+                    task_state,
+                    "run_finished",
+                    {
+                        "status": task_state.status,
+                        "stop_reason": task_state.stop_reason,
+                        "final_answer": final,
+                        "run_duration_ms": int((time.monotonic() - run_started_at) * 1000),
+                    },
+                )
+                agent.run_store.write_report(task_state, agent.redact_artifact(agent.build_report(task_state)))
+                return final
+
+            # 可重试且预算未耗尽：把结构化失败证据回填进 history，让 Agent 继续行动。
+            # 验证失败的候选不写入长期记忆、不作为 completed 进入 Checkpoint。
+            feedback = (
+                f"Your previous answer was verified and the verification failed.\n"
+                f"Reason: {verification_result.reason}\n"
+                f"Evidence:\n{verification_result.evidence}\n"
+                f"Please fix the issue and provide a new final answer."
+            )
+            agent.record({"role": "user", "content": feedback, "created_at": now()})
             agent.emit_trace(
                 task_state,
-                "run_finished",
+                "verification_feedback_added",
                 {
-                    "status": task_state.status,
-                    "stop_reason": task_state.stop_reason,
-                    "final_answer": final,
-                    "run_duration_ms": int((time.monotonic() - run_started_at) * 1000),
+                    "reason": verification_result.reason,
+                    "feedback_chars": len(feedback),
                 },
             )
-            agent.run_store.write_report(task_state, agent.redact_artifact(agent.build_report(task_state)))
-            return final
+            agent.run_store.write_task_state(task_state)
+            continue
 
         if attempts >= max_attempts and tool_steps < agent.max_steps:
             final = "Stopped after too many malformed model responses without a valid tool call or final answer."
             task_state.stop_retry_limit(final)
+        elif task_state.verification_status == VERIFICATION_STATUS_FAILED:
+            # 循环退出时验证仍处于失败状态——模型放弃了 final 或步数耗尽。
+            # 这和"步数不够"是不同的失败方向，需区分报因。
+            final = "Stopped: last candidate final failed verification and the run ended without another final answer."
+            task_state.stop_verification_failed(final)
         else:
             final = "Stopped after reaching the step limit without a final answer."
             task_state.stop_step_limit(final)

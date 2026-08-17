@@ -1,0 +1,17 @@
+{
+  "attempts": 6,
+  "checkpoint_id": "ckpt_bcda7c90",
+  "final_answer": "Fixed report.py so failed is computed as len(results) - passed, which is correct for mixed results and yields 0 when all pass.",
+  "last_tool": "patch_file",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-162617-73082b",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-162617-a790d7",
+  "tool_steps": 3,
+  "user_request": "Fix summarize so total, passed, and failed counts are correct for mixed successful and failed results while preserving the all-passed case.",
+  "verification_attempts": 3,
+  "verification_recoveries": 1,
+  "verification_status": "passed"
+}

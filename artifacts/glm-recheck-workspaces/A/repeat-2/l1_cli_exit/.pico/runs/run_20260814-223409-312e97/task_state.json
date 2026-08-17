@@ -1,0 +1,17 @@
+{
+  "attempts": 9,
+  "checkpoint_id": "ckpt_d2ed3f1e",
+  "final_answer": "The cli.py implementation already satisfies the requirements: valid `--name` usage prints `hello <name>` and returns 0, while missing `--name` or incomplete `--name` (without a value) prints an error to stderr and returns 2 (non-zero). No changes needed.",
+  "last_tool": "run_shell",
+  "last_verification_reason": "",
+  "resume_status": "no-checkpoint",
+  "run_id": "run_20260814-223409-312e97",
+  "status": "completed",
+  "stop_reason": "final_answer_returned",
+  "task_id": "task_20260814-223409-9caa24",
+  "tool_steps": 4,
+  "user_request": "Fix cli.py so valid --name usage keeps its current output and invalid or incomplete usage exits with a non-zero status.",
+  "verification_attempts": 1,
+  "verification_recoveries": 0,
+  "verification_status": "passed"
+}
