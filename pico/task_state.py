@@ -23,6 +23,20 @@ STOP_REASON_DELEGATE_FAILED = "delegate_failed"
 STOP_REASON_PERSISTENCE_ERROR = "persistence_error"
 STOP_REASON_RESUME_LOAD_ERROR = "resume_load_error"
 
+# Runtime Verifier 相关的停止原因。
+# 验证失败且不可重试（如验证命令本身无法执行）时终止。
+STOP_REASON_VERIFICATION_NOT_RETRYABLE = "verification_not_retryable"
+# 验证可重试但验证预算耗尽时终止。
+STOP_REASON_VERIFICATION_RETRY_LIMIT_REACHED = "verification_retry_limit_reached"
+# 循环退出时验证仍处于失败状态（模型放弃声称完成、步数耗尽而验证未通过）。
+STOP_REASON_VERIFICATION_FAILED = "verification_failed"
+
+# 验证状态：记录 Candidate Final 在运行过程中的验证情况。
+VERIFICATION_STATUS_NONE = "none"
+VERIFICATION_STATUS_PENDING = "pending"
+VERIFICATION_STATUS_PASSED = "passed"
+VERIFICATION_STATUS_FAILED = "failed"
+
 
 @dataclass
 class TaskState:
@@ -37,6 +51,15 @@ class TaskState:
     final_answer: str = ""
     checkpoint_id: str = ""
     resume_status: str = ""
+    # --- Runtime Verifier 字段 ---
+    # 候选答案验证尝试次数（每次 Candidate Final 被 Verifier 检查算一次）。
+    verification_attempts: int = 0
+    # 当前验证状态：none / pending / passed / failed。
+    verification_status: str = VERIFICATION_STATUS_NONE
+    # 最近一次验证失败的机器可读原因（用于指标统计和报告）。
+    last_verification_reason: str = ""
+    # 验证失败后成功恢复的次数（失败 → 修复 → 再验证通过算一次恢复）。
+    verification_recoveries: int = 0
 
     @classmethod
     def create(cls, task_id, user_request, run_id=""):
@@ -58,6 +81,10 @@ class TaskState:
             final_answer=str(data.get("final_answer", "")),
             checkpoint_id=str(data.get("checkpoint_id", "")),
             resume_status=str(data.get("resume_status", "")),
+            verification_attempts=int(data.get("verification_attempts", 0)),
+            verification_status=str(data.get("verification_status", VERIFICATION_STATUS_NONE)),
+            last_verification_reason=str(data.get("last_verification_reason", "")),
+            verification_recoveries=int(data.get("verification_recoveries", 0)),
         )
 
     def record_attempt(self):
@@ -88,6 +115,37 @@ class TaskState:
     def stop_model_error(self, final_answer=""):
         return self.stop(STOP_REASON_MODEL_ERROR, status=STATUS_FAILED, final_answer=final_answer)
 
+    def stop_verification_not_retryable(self, final_answer=""):
+        return self.stop(STOP_REASON_VERIFICATION_NOT_RETRYABLE, final_answer=final_answer)
+
+    def stop_verification_retry_limit(self, final_answer=""):
+        return self.stop(STOP_REASON_VERIFICATION_RETRY_LIMIT_REACHED, final_answer=final_answer)
+
+    def stop_verification_failed(self, final_answer=""):
+        """循环退出时验证仍未通过（模型放弃 final 或步数耗尽）。"""
+        return self.stop(STOP_REASON_VERIFICATION_FAILED, final_answer=final_answer)
+
+    def record_verification_attempt(self):
+        """记录一次 Candidate Final 验证尝试。"""
+        self.verification_attempts += 1
+        self.verification_status = VERIFICATION_STATUS_PENDING
+        return self
+
+    def record_verification_passed(self):
+        self.verification_status = VERIFICATION_STATUS_PASSED
+        self.last_verification_reason = ""
+        return self
+
+    def record_verification_failed(self, reason):
+        self.verification_status = VERIFICATION_STATUS_FAILED
+        self.last_verification_reason = str(reason or "")
+        return self
+
+    def record_verification_recovery(self):
+        """验证失败后修复并最终通过验证，记一次恢复。"""
+        self.verification_recoveries += 1
+        return self
+
     def finish_success(self, final_answer):
         self.status = STATUS_COMPLETED
         self.stop_reason = STOP_REASON_FINAL_ANSWER_RETURNED
@@ -107,4 +165,8 @@ class TaskState:
             "final_answer": self.final_answer,
             "checkpoint_id": self.checkpoint_id,
             "resume_status": self.resume_status,
+            "verification_attempts": self.verification_attempts,
+            "verification_status": self.verification_status,
+            "last_verification_reason": self.last_verification_reason,
+            "verification_recoveries": self.verification_recoveries,
         }
