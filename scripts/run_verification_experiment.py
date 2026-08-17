@@ -76,6 +76,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--rate-limit-retries", type=int, default=2)
     parser.add_argument("--rate-limit-backoff", type=float, default=30.0)
     parser.add_argument(
+        "--task-ids",
+        nargs="+",
+        default=None,
+        help="只跑指定的任务（默认跑所有任务）",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="expand and print the run matrix without creating workspaces or calling a model",
@@ -499,6 +505,8 @@ def main() -> int:
     manifest_path = resolve_from(ROOT, args.manifest)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     tasks = manifest["tasks"]
+    if args.task_ids:
+        tasks = [t for t in tasks if t["id"] in args.task_ids]
     run_count = len(tasks) * len(args.groups) * args.repeats
     if args.dry_run:
         print(json.dumps({
