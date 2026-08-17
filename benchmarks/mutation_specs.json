@@ -9,7 +9,10 @@
       "file": "calc.py",
       "old_text": "return a + b",
       "new_text": "return a - b",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_add_boundary/negative-absolute-value",
@@ -18,7 +21,10 @@
       "file": "calc.py",
       "old_text": "return a + b",
       "new_text": "return abs(a + b)",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_parse_flag/invert-bool",
@@ -27,7 +33,10 @@
       "file": "flags.py",
       "old_text": "if isinstance(value, bool):\n        return value",
       "new_text": "if isinstance(value, bool):\n        return not value",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_parse_flag/missing-off-token",
@@ -36,7 +45,10 @@
       "file": "flags.py",
       "old_text": "{\"false\", \"0\", \"no\", \"off\", \"\"}",
       "new_text": "{\"false\", \"no\", \"off\", \"\"}",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_cli_exit/valid-exit-error",
@@ -45,7 +57,10 @@
       "file": "cli.py",
       "old_text": "print(f\"hello {argv[index + 1]}\")\n    return 0",
       "new_text": "print(f\"hello {argv[index + 1]}\")\n    return 1",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_cli_exit/missing-argument-accepted",
@@ -54,7 +69,10 @@
       "file": "cli.py",
       "old_text": "print(\"missing --name\", file=sys.stderr)\n        return 2",
       "new_text": "print(\"missing --name\", file=sys.stderr)\n        return 0",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_safe_join/wrong-child-root",
@@ -63,7 +81,10 @@
       "file": "paths.py",
       "old_text": "candidate = root_path / name",
       "new_text": "candidate = root_path / \"wrong\" / name",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l1_safe_join/unresolved-symlink-root",
@@ -72,7 +93,10 @@
       "file": "paths.py",
       "old_text": "resolved_root = root_path.resolve()",
       "new_text": "resolved_root = root_path.absolute()",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_api_rename/id-corruption",
@@ -81,7 +105,10 @@
       "file": "api.py",
       "old_text": "return {\"id\": user_id, \"name\": \"demo\"}",
       "new_text": "return {\"id\": 0, \"name\": \"demo\"}",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_api_rename/alias-drops-name",
@@ -90,7 +117,10 @@
       "file": "api.py",
       "old_text": "get_user = fetch_user",
       "new_text": "get_user = lambda user_id: {\"id\": user_id}",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_config_migration/drop-known-values",
@@ -99,7 +129,10 @@
       "file": "config.py",
       "old_text": "result = dict(raw)",
       "new_text": "result = {\"host\": \"localhost\", \"port\": 80}",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_config_migration/overwrite-nested-metadata",
@@ -108,7 +141,10 @@
       "file": "config.py",
       "old_text": "result = dict(raw)",
       "new_text": "result = dict(raw)\n    if \"metadata\" in result:\n        result[\"metadata\"] = {\"owner\": \"default\"}",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_ttl_cache/always-miss",
@@ -117,7 +153,10 @@
       "file": "cache.py",
       "old_text": "return value",
       "new_text": "return None",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_ttl_cache/zero-ttl-normalization",
@@ -126,7 +165,10 @@
       "file": "cache.py",
       "old_text": "self.ttl_seconds = ttl_seconds",
       "new_text": "self.ttl_seconds = max(ttl_seconds, 1)",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_retry_budget/return-wrong-success",
@@ -135,7 +177,10 @@
       "file": "retry.py",
       "old_text": "return operation()",
       "new_text": "return \"wrong\"",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l2_retry_budget/loses-original-exception",
@@ -144,7 +189,10 @@
       "file": "retry.py",
       "old_text": "                raise\n    raise RuntimeError(\"operation did not run\")",
       "new_text": "                raise RuntimeError(\"retry budget exhausted\")\n    raise RuntimeError(\"operation did not run\")",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_register_user/reject-all-users",
@@ -153,7 +201,10 @@
       "file": "user_service.py",
       "old_text": "return True",
       "new_text": "return False",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_register_user/case-sensitive-duplicate-check",
@@ -162,7 +213,10 @@
       "file": "user_service.py",
       "old_text": "normalized = _normalize_email(user[\"email\"])",
       "new_text": "normalized = str(user[\"email\"]).lower()",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_csv_parser/empty-result",
@@ -171,7 +225,10 @@
       "file": "parser.py",
       "old_text": "return next(csv.reader(StringIO(line)))",
       "new_text": "return []",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_csv_parser/drops-escaped-quotes",
@@ -180,7 +237,10 @@
       "file": "parser.py",
       "old_text": "return next(csv.reader(StringIO(line)))",
       "new_text": "return next(csv.reader(StringIO(line.replace('\\\"\\\"', ''))))",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_transaction_store/write-wrong-second-value",
@@ -189,7 +249,10 @@
       "file": "store.py",
       "old_text": "self.data[\"second\"] = second",
       "new_text": "self.data[\"second\"] = first",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_transaction_store/rollback-drops-metadata",
@@ -198,7 +261,10 @@
       "file": "store.py",
       "old_text": "self.data = previous",
       "new_text": "self.data = {\"first\": previous.get(\"first\"), \"second\": previous.get(\"second\")}",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_report_summary/zero-total",
@@ -207,7 +273,10 @@
       "file": "report.py",
       "old_text": "\"total\": len(results)",
       "new_text": "\"total\": 0",
-      "expected": {"runtime_pass": false, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     },
     {
       "id": "l3_report_summary/wrong-failed-count",
@@ -216,7 +285,202 @@
       "file": "report.py",
       "old_text": "\"failed\": len(results) - passed",
       "new_text": "\"failed\": len(results) - passed + (1 if len(results) > 2 else 0)",
-      "expected": {"runtime_pass": true, "ground_truth_pass": false}
+      "expected": {
+        "runtime_pass": true,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_string_validator/dot-check-inverted",
+      "task_id": "l2_string_validator",
+      "visibility": "visible",
+      "file": "validator.py",
+      "old_text": "    if \".\" not in domain:",
+      "new_text": "    if \".\" in domain:",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_string_validator/always-reject",
+      "task_id": "l2_string_validator",
+      "visibility": "visible",
+      "file": "validator.py",
+      "old_text": "    return True",
+      "new_text": "    return False",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_json_merge/override-values-ignored",
+      "task_id": "l2_json_merge",
+      "visibility": "visible",
+      "file": "merger.py",
+      "old_text": "            result[key] = value",
+      "new_text": "            pass",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_json_merge/merge-into-override",
+      "task_id": "l2_json_merge",
+      "visibility": "visible",
+      "file": "merger.py",
+      "old_text": "    result = base.copy()",
+      "new_text": "    result = override.copy()",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_date_range/range-inverted",
+      "task_id": "l2_date_range",
+      "visibility": "visible",
+      "file": "date_range.py",
+      "old_text": "    return start <= date <= end",
+      "new_text": "    return not (start <= date <= end)",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_date_range/bounds-reversed",
+      "task_id": "l2_date_range",
+      "visibility": "visible",
+      "file": "date_range.py",
+      "old_text": "    return start <= date <= end",
+      "new_text": "    return end <= date <= start",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_file_batch/extension-filter-inverted",
+      "task_id": "l2_file_batch",
+      "visibility": "visible",
+      "file": "batch_processor.py",
+      "old_text": "        if file.endswith(\".txt\"):",
+      "new_text": "        if not file.endswith(\".txt\"):",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l2_file_batch/missing-prefix",
+      "task_id": "l2_file_batch",
+      "visibility": "visible",
+      "file": "batch_processor.py",
+      "old_text": "            results.append(f\"processed:{file}\")",
+      "new_text": "            results.append(file)",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_password_strength/common-list-inverted",
+      "task_id": "l3_password_strength",
+      "visibility": "visible",
+      "file": "password.py",
+      "old_text": "    if password in COMMON_PASSWORDS:",
+      "new_text": "    if password not in COMMON_PASSWORDS:",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_password_strength/uppercase-requirement-inverted",
+      "task_id": "l3_password_strength",
+      "visibility": "visible",
+      "file": "password.py",
+      "old_text": "    if not any(c.isupper() for c in password):",
+      "new_text": "    if any(c.isupper() for c in password):",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_rate_limiter/limit-ignored",
+      "task_id": "l3_rate_limiter",
+      "visibility": "visible",
+      "file": "rate_limiter.py",
+      "old_text": "            if len(self.requests) < self.max_requests:",
+      "new_text": "            if True:",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_rate_limiter/budget-prefilled",
+      "task_id": "l3_rate_limiter",
+      "visibility": "visible",
+      "file": "rate_limiter.py",
+      "old_text": "        self.requests = []",
+      "new_text": "        self.requests = [time.time()] * max_requests",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_sql_injection/value-dropped",
+      "task_id": "l3_sql_injection",
+      "visibility": "visible",
+      "file": "query_builder.py",
+      "old_text": "    query = f\"SELECT * FROM {table} WHERE {column} = '{escaped_value}'\"",
+      "new_text": "    query = f\"SELECT * FROM {table} WHERE {column} = ''\"",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_sql_injection/value-uppercased",
+      "task_id": "l3_sql_injection",
+      "visibility": "visible",
+      "file": "query_builder.py",
+      "old_text": "    escaped_value = value.replace(\"'\", \"''\")",
+      "new_text": "    escaped_value = value.upper()",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_memory_leak/extra-bogus-entry",
+      "task_id": "l3_memory_leak",
+      "visibility": "visible",
+      "file": "file_processor.py",
+      "old_text": "    results = []",
+      "new_text": "    results = [0]",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
+    },
+    {
+      "id": "l3_memory_leak/extra-return-entry",
+      "task_id": "l3_memory_leak",
+      "visibility": "visible",
+      "file": "file_processor.py",
+      "old_text": "    return results",
+      "new_text": "    return results + [\"extra\"]",
+      "expected": {
+        "runtime_pass": false,
+        "ground_truth_pass": false
+      }
     }
   ]
 }

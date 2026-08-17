@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
@@ -93,7 +94,7 @@ def build_model_client(args: argparse.Namespace, temperature: float):
         # FakeModelClient 不支持多次采样，返回 None 表示需要外部生成脚本
         return None
     
-    load_project_env()
+    load_project_env(ROOT)
     
     if args.model_mode == "ollama":
         return OllamaModelClient(
@@ -104,27 +105,38 @@ def build_model_client(args: argparse.Namespace, temperature: float):
             timeout=args.provider_timeout,
         )
     
+    # OpenAI / Anthropic 兼容接口
+    if not args.model:
+        raise ValueError("--model is required when --model-mode is not fake")
+    if args.provider_timeout < 1:
+        raise ValueError("--provider-timeout must be positive")
+    
+    # 获取 base_url 和 api_key
     if args.model_mode == "openai":
-        return OpenAICompatibleModelClient(
-            model=args.model,
-            base_url=args.base_url,
-            api_key_env=args.api_key_env,
-            temperature=temperature,
-            top_p=args.top_p,
-            timeout=args.provider_timeout,
-        )
+        base_url = args.base_url or os.environ.get("PICO_OPENAI_API_BASE") or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com")
+        api_key_env = args.api_key_env or "PICO_OPENAI_API_KEY"
+        # 向后兼容：如果 PICO_ 前缀的没有，尝试不带前缀的
+        if not os.environ.get(api_key_env):
+            api_key_env = "OPENAI_API_KEY"
+    else:  # anthropic
+        base_url = args.base_url or os.environ.get("PICO_ANTHROPIC_API_BASE") or os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com")
+        api_key_env = args.api_key_env or "PICO_ANTHROPIC_API_KEY"
+        # 向后兼容：如果 PICO_ 前缀的没有，尝试不带前缀的
+        if not os.environ.get(api_key_env):
+            api_key_env = "ANTHROPIC_API_KEY"
     
-    if args.model_mode == "anthropic":
-        return AnthropicCompatibleModelClient(
-            model=args.model,
-            base_url=args.base_url,
-            api_key_env=args.api_key_env,
-            temperature=temperature,
-            top_p=args.top_p,
-            timeout=args.provider_timeout,
-        )
+    api_key = os.environ.get(api_key_env, "")
+    if not api_key:
+        raise ValueError(f"missing API key in environment variable {api_key_env}")
     
-    raise ValueError(f"unknown model_mode: {args.model_mode}")
+    client_class = OpenAICompatibleModelClient if args.model_mode == "openai" else AnthropicCompatibleModelClient
+    return client_class(
+        model=args.model,
+        base_url=base_url,
+        api_key=api_key,
+        temperature=temperature,
+        timeout=args.provider_timeout,
+    )
 
 
 def run_ground_truth(task: dict[str, Any], workspace: Path) -> tuple[bool, str]:
@@ -243,20 +255,22 @@ def run_single_candidate(
 def select_best_candidate(candidates: list[dict[str, Any]]) -> dict[str, Any] | None:
     """从 N 个候选中选出最优的。
     
-    策略：
+    策略：只使用内部 Verifier 结果，不看 Ground Truth。
+    这是"内部 Verifier 与 Ground Truth 必须独立"原则的要求。
+    
     1. 优先选第一个通过内部验证的
-    2. 如果都没通过内部验证，选第一个通过 Ground Truth 的
-    3. 如果都没通过，返回 None
+    2. 如果都没通过内部验证，选第一个候选（不管结果如何）
+    3. 如果没有候选，返回 None
     """
     # 优先选内部验证通过的
     for candidate in candidates:
         if candidate["internal_passed"]:
             return candidate
     
-    # 其次选 Ground Truth 通过的
-    for candidate in candidates:
-        if candidate["ground_truth_passed"]:
-            return candidate
+    # 如果没有内部验证通过的，选第一个候选
+    # 注意：这里不看 Ground Truth，因为 Ground Truth 是独立的外部评分
+    if candidates:
+        return candidates[0]
     
     return None
 

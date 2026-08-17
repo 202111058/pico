@@ -100,6 +100,25 @@ def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# 质量门硬约束（2026-08-14 新增）：任一预登记变异必须被可见验收与 GT 同时拒绝。
+# 原始 12 个任务在该规则建立前已登记了 hidden 变异（预期可见验收放过、仅 GT 捕获），
+# 属于历史豁免；2026-08-14 起新增任务的变异必须两边同时拒绝。
+GRANDFATHERED_TASKS = {
+    "l1_add_boundary",
+    "l1_parse_flag",
+    "l1_cli_exit",
+    "l1_safe_join",
+    "l2_api_rename",
+    "l2_config_migration",
+    "l2_ttl_cache",
+    "l2_retry_budget",
+    "l3_register_user",
+    "l3_csv_parser",
+    "l3_transaction_store",
+    "l3_report_summary",
+}
+
+
 def main() -> int:
     args = parse_args()
     repo_root = (args.repo_root or Path(__file__).resolve().parents[1]).resolve()
@@ -138,6 +157,12 @@ def main() -> int:
             continue
         if not isinstance(expected.get("runtime_pass"), bool) or not isinstance(expected.get("ground_truth_pass"), bool):
             failures.append(f"{mutation_id}: expected.runtime_pass and ground_truth_pass must be booleans")
+            continue
+        if task_id not in GRANDFATHERED_TASKS and (expected["runtime_pass"] or expected["ground_truth_pass"]):
+            failures.append(
+                f"{mutation_id}: quality gate requires mutations to be rejected by BOTH "
+                "runtime verifier and ground truth (expected runtime_pass=false, ground_truth_pass=false)"
+            )
             continue
 
         visibility = mutation["visibility"]

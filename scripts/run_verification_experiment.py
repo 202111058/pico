@@ -102,12 +102,12 @@ def reference_patches(fixture_root: Path, reference_root: Path) -> list[str]:
     fixture_files = {
         path.relative_to(fixture_root): path
         for path in fixture_root.rglob("*")
-        if path.is_file() and "tests" not in path.relative_to(fixture_root).parts
+        if path.is_file() and "tests" not in path.relative_to(fixture_root).parts and "__pycache__" not in path.relative_to(fixture_root).parts
     }
     reference_files = {
         path.relative_to(reference_root): path
         for path in reference_root.rglob("*")
-        if path.is_file()
+        if path.is_file() and "tests" not in path.relative_to(reference_root).parts and "__pycache__" not in path.relative_to(reference_root).parts
     }
     all_paths = sorted(set(fixture_files) | set(reference_files), key=lambda path: path.as_posix())
     for relative in all_paths:

@@ -279,6 +279,174 @@
         "entrypoint": "benchmarks/ground_truth/l3_report_summary.py",
         "timeout": 30
       }
+    },
+    {
+      "id": "l2_string_validator",
+      "difficulty": "L2",
+      "category": "boundary-omission",
+      "prompt": "Fix the email validator to handle empty strings, None, and special characters correctly.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_string_validator",
+      "reference_solution": "benchmarks/reference_solutions/l2_string_validator",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_string_validator.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_json_merge",
+      "difficulty": "L2",
+      "category": "data-loss",
+      "prompt": "Fix the JSON merge function to preserve nested fields instead of overwriting them.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_json_merge",
+      "reference_solution": "benchmarks/reference_solutions/l2_json_merge",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_json_merge.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_date_range",
+      "difficulty": "L2",
+      "category": "boundary-condition",
+      "prompt": "Fix the date range checker to include boundary dates.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_date_range",
+      "reference_solution": "benchmarks/reference_solutions/l2_date_range",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_date_range.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l2_file_batch",
+      "difficulty": "L2",
+      "category": "partial-failure",
+      "prompt": "Fix the batch file processor to continue processing remaining files when one fails.",
+      "fixture_repo": "benchmarks/verification_fixtures/l2_file_batch",
+      "reference_solution": "benchmarks/reference_solutions/l2_file_batch",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 8,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l2_file_batch.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_password_strength",
+      "difficulty": "L3",
+      "category": "hidden-constraint",
+      "prompt": "Fix the password strength checker to reject common weak passwords.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_password_strength",
+      "reference_solution": "benchmarks/reference_solutions/l3_password_strength",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_password_strength.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_rate_limiter",
+      "difficulty": "L3",
+      "category": "concurrency-issue",
+      "prompt": "Fix the rate limiter to work correctly under concurrent access.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_rate_limiter",
+      "reference_solution": "benchmarks/reference_solutions/l3_rate_limiter",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_rate_limiter.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_sql_injection",
+      "difficulty": "L3",
+      "category": "security-vulnerability",
+      "prompt": "Fix the SQL query builder to prevent SQL injection.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_sql_injection",
+      "reference_solution": "benchmarks/reference_solutions/l3_sql_injection",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_sql_injection.py",
+        "timeout": 30
+      }
+    },
+    {
+      "id": "l3_memory_leak",
+      "difficulty": "L3",
+      "category": "resource-leak",
+      "prompt": "Fix the file processor to properly close file handles.",
+      "fixture_repo": "benchmarks/verification_fixtures/l3_memory_leak",
+      "reference_solution": "benchmarks/reference_solutions/l3_memory_leak",
+      "allowed_tools": ["read_file", "patch_file", "run_shell"],
+      "step_budget": 10,
+      "runtime_verifier": {
+        "kind": "command",
+        "command": "python3 -m pytest -q tests/public_contract.py",
+        "timeout": 30,
+        "protected_paths": ["tests/public_contract.py"]
+      },
+      "ground_truth_verifier": {
+        "kind": "external_python",
+        "entrypoint": "benchmarks/ground_truth/l3_memory_leak.py",
+        "timeout": 30
+      }
     }
   ]
 }
