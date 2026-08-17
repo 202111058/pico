@@ -17,6 +17,7 @@ json 里的 workspace 是原实验机器绝对路径，用 --source 的 workspac
         --source artifacts/best-of-n-kimi-k3-20tasks.json:artifacts/best-of-n-workspaces \
         --source artifacts/best-of-n-opus-4-8-20tasks.json:artifacts/best-of-n-opus-4-8-workspaces \
         --output data/dpo/pairs.jsonl \
+        --task-ids <12 个训练任务> \
         --max-pairs-per-task 4
 
 输出每行：{"prompt", "chosen", "rejected", "task_id", "model",
@@ -178,6 +179,12 @@ def main() -> int:
         help="可重复：best-of-n json 路径 + 对应 workspaces 目录，冒号分隔",
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--task-ids",
+        nargs="+",
+        default=None,
+        help="只抽指定任务；用于严格隔离训练集与测试集",
+    )
     parser.add_argument("--max-pairs-per-task", type=int, default=4)
     parser.add_argument(
         "--length-ratio-cap",
@@ -197,7 +204,11 @@ def main() -> int:
         name = model_name(payload)
         stats.setdefault(name, 0)
 
-        for task in load_tasks(payload):
+        selected_tasks = load_tasks(payload)
+        if args.task_ids:
+            wanted = set(args.task_ids)
+            selected_tasks = [task for task in selected_tasks if task.get("task_id") in wanted]
+        for task in selected_tasks:
             chosen, rejected = collect(task, workspace_root)
             if not chosen or not rejected:
                 continue

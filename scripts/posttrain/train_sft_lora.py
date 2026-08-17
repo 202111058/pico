@@ -5,9 +5,9 @@
 
 用法：
     python scripts/posttrain/train_sft_lora.py \
-        --base Qwen/Qwen2.5-Coder-7B-Instruct \
+        --base Qwen/Qwen2.5-Coder-3B-Instruct \
         --data data/sft/agent_sft.jsonl \
-        --out  outputs/sft-lora \
+        --out  outputs/qwen3b-sft-lora \
         --epochs 3 --lr 2e-4 --lora-r 16
 
 依赖：torch transformers peft trl datasets accelerate
@@ -20,7 +20,7 @@ from pathlib import Path
 
 def build_arg_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-7B-Instruct")
+    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-3B-Instruct")
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--epochs", type=float, default=3.0)
@@ -43,6 +43,25 @@ def load_samples(path: Path):
     return rows
 
 
+def expand_assistant_turns(rows):
+    """把多轮轨迹展开成逐 assistant turn 的 prompt/completion 样本。
+
+    prompt-completion 格式让 TRL 只对 completion 计算 loss，不依赖模型 chat
+    template 是否能返回 assistant token mask；每个 completion 只含一个 assistant
+    turn，因此不会把 user/tool 返回值当训练目标。
+    """
+    examples = []
+    for row in rows:
+        messages = row.get("messages", [])
+        for index, message in enumerate(messages):
+            if message.get("role") != "assistant":
+                continue
+            prompt = messages[:index]
+            if prompt:
+                examples.append({"prompt": prompt, "completion": [message]})
+    return examples
+
+
 def main() -> int:
     args = build_arg_parser().parse_args()
 
@@ -61,9 +80,11 @@ def main() -> int:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    # trl 的 SFTTrainer 支持直接吃 messages 字段（conversational format），
-    # 由它按 chat template 渲染并对 assistant turn 做 completion-only masking。
-    dataset = Dataset.from_list([{"messages": row["messages"]} for row in rows])
+    examples = expand_assistant_turns(rows)
+    if not examples:
+        raise SystemExit("no assistant turns found in SFT samples")
+    print(f"expanded to {len(examples)} assistant-turn training examples")
+    dataset = Dataset.from_list(examples)
 
     model_kwargs = {"trust_remote_code": True, "torch_dtype": torch.bfloat16}
     if args.load_4bit:
@@ -96,8 +117,9 @@ def main() -> int:
         save_strategy="epoch",
         bf16=True,
         report_to=[],
-        # 只在 assistant 回复上算 loss
-        assistant_only_loss=True,
+        # 数据已拆成 prompt + 单个 assistant completion，只训练 completion。
+        completion_only_loss=True,
+        model_init_kwargs=model_kwargs,
     )
 
     trainer = SFTTrainer(
@@ -106,7 +128,6 @@ def main() -> int:
         train_dataset=dataset,
         processing_class=tokenizer,
         peft_config=peft_config,
-        model_init_kwargs=model_kwargs,
     )
     trainer.train()
     trainer.save_model(str(args.out))

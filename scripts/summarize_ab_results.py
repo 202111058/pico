@@ -57,7 +57,10 @@ def main() -> int:
         rep = q[0] + q[1]
         errs = sum(1 for r in gr if r.get("model_error"))
         print(f"\n[{g}] n={len(gr)} 四格[报告∧GT过, 报告∧GT不过, 未报告∧GT过, 未报告∧GT不过]={q}")
-        print(f"    FCR={pct(q[1], rep)}  TSR={pct(q[0] + q[2], len(gr))}  model_error={errs}")
+        print(
+            f"    reported_completion={rep}/{len(gr)}  FCR={pct(q[1], rep)}  "
+            f"TSR={pct(q[0] + q[2], len(gr))}  model_error={errs}"
+        )
         for lv in ("l1", "l2", "l3"):
             lr = [r for r in gr if difficulty.get(r["task_id"], "").lower() == lv]
             if not lr:

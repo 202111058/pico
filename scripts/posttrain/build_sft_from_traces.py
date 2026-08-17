@@ -11,7 +11,8 @@ json 里的 workspace 是原实验机器的绝对路径，必须用 --workspace-
     python scripts/posttrain/build_sft_from_traces.py \
         --source artifacts/best-of-n-kimi-k3-20tasks.json:artifacts/best-of-n-workspaces \
         --source artifacts/best-of-n-opus-4-8-20tasks.json:artifacts/best-of-n-opus-4-8-workspaces \
-        --output data/sft/agent_sft.jsonl
+        --output data/sft/agent_sft.jsonl \
+        --task-ids <12 个训练任务>
 
 输出每行一个样本：
     {"messages": [{"role": ..., "content": ...}, ...],
@@ -171,6 +172,12 @@ def main() -> int:
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
+        "--task-ids",
+        nargs="+",
+        default=None,
+        help="只抽指定任务；用于严格隔离训练集与测试集",
+    )
+    parser.add_argument(
         "--include-failed",
         action="store_true",
         help="也收 ground_truth_passed=False 的轨迹（默认只收真做对的）",
@@ -187,7 +194,11 @@ def main() -> int:
         name = model_name(payload)
         stats.setdefault(name, 0)
 
-        for task in load_tasks(payload):
+        selected_tasks = load_tasks(payload)
+        if args.task_ids:
+            wanted = set(args.task_ids)
+            selected_tasks = [task for task in selected_tasks if task.get("task_id") in wanted]
+        for task in selected_tasks:
             for cand in task.get("candidates", []):
                 if not args.include_failed and not cand.get("ground_truth_passed"):
                     continue

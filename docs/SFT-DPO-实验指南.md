@@ -159,27 +159,34 @@ verification_attempts
 路径会自动从原机器绝对路径重映射到你给的目录。
 
 ```bash
+TRAIN_TASKS="l1_add_boundary l1_parse_flag l1_cli_exit l1_safe_join l2_config_migration l2_ttl_cache l2_retry_budget l2_string_validator l2_json_merge l2_date_range l2_file_batch l3_register_user"
+
 # SFT：只收 ground_truth_passed 的轨迹（拒绝采样）
 python scripts/posttrain/build_sft_from_traces.py \
   --source artifacts/best-of-n-kimi-k3-20tasks.json:artifacts/best-of-n-workspaces \
   --source artifacts/best-of-n-opus-4-8-20tasks.json:artifacts/best-of-n-opus-4-8-workspaces \
-  --output data/sft/agent_sft.jsonl
+  --output data/sft/agent_sft.jsonl \
+  --task-ids $TRAIN_TASKS
 
 # DPO：同任务同模型内配对，假完成样本优先当 rejected
 python scripts/posttrain/build_dpo_pairs.py \
   --source artifacts/best-of-n-kimi-k3-20tasks.json:artifacts/best-of-n-workspaces \
   --source artifacts/best-of-n-opus-4-8-20tasks.json:artifacts/best-of-n-opus-4-8-workspaces \
   --output data/dpo/pairs.jsonl \
+  --task-ids $TRAIN_TASKS \
   --max-pairs-per-task 4
 ```
 
 **已验证的实际产出**（在 origin/main 的真实 artifacts 上跑的）：
 
 ```
-SFT: 130 样本（Kimi-K3 54 + claude-opus-4-8 76）
-DPO: 36 对（Kimi 22 + opus 14），其中 16 对的 rejected 是假完成样本
-     另有 15 对因长度比超阈（1.8）被丢
+SFT: 83 样本（Kimi-K3 33 + claude-opus-4-8 50）
+DPO: 19 对（Kimi 11 + opus 8），其中 9 对的 rejected 是假完成样本
+     另有 6 对因长度比超阈（1.8）被丢
 ```
+
+这些数字只统计训练集 12 个任务。旧的 130 条 SFT / 36 对 DPO 是未过滤 20 个任务的
+口径，包含测试集泄漏，不能用于本轮训练。
 
 想要更多数据的两个口子：
 
@@ -196,24 +203,22 @@ DPO: 36 对（Kimi 22 + opus 14），其中 16 对的 rejected 是假完成样�
 conda create -n pico_posttrain python=3.10 -y
 conda activate pico_posttrain
 
-pip install "torch>=2.1" transformers peft trl datasets accelerate bitsandbytes
+# 先按服务器 CUDA/驱动安装 PyTorch，再装固定的后训练依赖
+pip install -r requirements-posttrain.txt
+python -c "import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
 # 可选：用 LLaMA-Factory 替代手写 trl，配置式训练、出错少
 #   git clone https://github.com/hiyouga/LLaMA-Factory && pip install -e LLaMA-Factory
 ```
 
-模型选择：起步用 **Qwen2.5-Coder-7B-Instruct**。理由：instruct 版已过官方
-SFT，可直接做 DPO；7B 单卡 24G 用 QLoRA (4bit) 能跑，能力足够在分层任务上产生假完成行为
-（前序实验的 GLM-5.2 / Kimi-K3 就是这个能力档，裸 FCR 30%-45%）；训完回 pico 跑
-agent 任务推理速度够快。
-
-**训练必须加 `--load-4bit`**（QLoRA），否则 7B 全精度 LoRA 要 ~28GB 爆显存。
-推理/回测用全精度 (~15GB)，不需要 4bit。
+本轮模型固定为 **Qwen/Qwen2.5-Coder-3B-Instruct**。它在单卡 4090 (24G) 上先用
+bf16 普通 LoRA；命令不加 `--load-4bit`。只有实测 OOM 时才安装 `bitsandbytes` 并启用
+4bit。所有 adapter、workspace 和结果使用 `qwen3b-*` 名称，避免与旧 7B / 1.5B 口径混淆。
 
 ---
 
 ## 4. 实验 A：冷启动 SFT（用强模型轨迹蒸馏）
 
-**目的**：把管线打通，并让 7B 学会 pico 的工具调用格式。
+**目的**：把管线打通，并让 3B 学会 pico 的工具调用格式。
 
 这一步的数据来自 Kimi-K3 与 opus-4-8，所以它本质是 **蒸馏**（强模型 → 弱模型），
 不是 self-improvement。不要拿它讲“降低谎报率”：强模型的失败是“有能力但自信地跳
@@ -227,31 +232,34 @@ agent 任务推理速度够快。
 1. 读各模型的 best-of-n json，选 `ground_truth_passed == True` 的候选（真做对的）；
 2. 把 json 里的原机器绝对路径重映射到本地 workspaces 目录；
 3. 从 trace 的 `tool_executed` 事件重建动作序列，`run_finished` 取最终答案；
-4. 只在 assistant turn 上算 loss（训练脚本开 `assistant_only_loss`），
-   别让模型学"预测工具返回值"；
+4. 训练脚本把轨迹展开成逐 assistant turn 的 prompt/completion，只对 completion 算 loss，
+   不让模型学"预测工具返回值"；
 5. 输出 `data/sft/agent_sft.jsonl`，每条带 `model` / `difficulty` 字段便于后续消融。
 
 ### 4.2 训练
 
 ```bash
 python scripts/posttrain/train_sft_lora.py \
-  --base Qwen/Qwen2.5-Coder-7B-Instruct \
+  --base Qwen/Qwen2.5-Coder-3B-Instruct \
   --data data/sft/agent_sft.jsonl \
-  --out  outputs/sft-lora \
+  --out  outputs/qwen3b-sft-lora \
   --epochs 3 --lr 2e-4 --lora-r 16
 ```
 
 ### 4.3 回测（关键，别省）
 
-把训好的 LoRA 合并或挂载后起本地服务（第 5 节有完整配置），重跑 20 任务：
+把训好的 LoRA 合并或挂载后起本地服务（第 5 节有完整配置），只回测测试集 8 个任务：
 
 ```bash
+TEST_TASKS="l3_csv_parser l3_transaction_store l3_report_summary l3_password_strength l3_rate_limiter l3_sql_injection l3_memory_leak l2_api_rename"
+
 python scripts/run_verification_experiment.py \
-  --model-mode openai --model pico-sft-1.5b \
+  --model-mode openai --model qwen3b-sft \
   --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
-  --groups A B --repeats 3 \
-  --workspace-root artifacts/sft-eval-workspaces \
-  --output-json artifacts/sft-eval.json
+  --groups A B --repeats 3 --sleep-between-runs 0 \
+  --task-ids $TEST_TASKS \
+  --workspace-root artifacts/qwen3b-sft-ab-workspaces \
+  --output-json artifacts/qwen3b-sft-ab.json
 ```
 
 比 SFT 前后：一次通过率（pass@1）、FCR、TSR。**这一步产出的数字才是简历能写的。**
@@ -261,11 +269,11 @@ python scripts/run_verification_experiment.py \
 ## 5. 实验 B：自产数据（self-improvement 的必要前置）
 
 **为何必需**：实验 A 的数据来自强模型，用它做 DPO 存在逻辑断裂——rejected 是
-强模型的谎报行为，而要纠正的是 7B 自己的行为，两者失败模式不同。所以 DPO 之前
-必须先让 7B 自己跑一轮，产出它自己的成功/失败轨迹。
+强模型的谎报行为，而要纠正的是 3B 自己的行为，两者失败模式不同。所以 DPO 之前
+必须先让 3B 自己跑一轮，产出它自己的成功/失败轨迹。
 
-额外好处：本地模型没有 API 费用与限速，能跑出比 36 对大一个量级的数据；而且 7B
-的基线 FCR 必然高于那三个模型，基线越差改进空间越大。
+额外好处：本地模型没有 API 费用与云端限速，可以多轮采样。不要预设 3B 的 FCR
+一定更高：如果它几乎不报告完成，FCR 分母反而会太小，无法形成稳定结论。
 
 ### 5.1 把本地模型接进 pico
 
@@ -283,48 +291,62 @@ ollama serve  # 默认 http://127.0.0.1:11434
 
 ```bash
 pip install vllm
-vllm serve Qwen/Qwen2.5-Coder-7B-Instruct \
-  --enable-lora --lora-modules pico-sft=outputs/sft-lora \
+vllm serve Qwen/Qwen2.5-Coder-3B-Instruct \
+  --enable-lora --lora-modules qwen3b-sft=outputs/qwen3b-sft-lora \
   --port 8000 --max-model-len 8192
 
 # pico 侧需要一个非空 api key（代码里会校验非空）：
 export PICO_LOCAL_KEY=dummy-local-key
 ```
 
-对应的 pico 参数：`--model-mode openai --model pico-sft`
+对应的 pico 参数：`--model-mode openai --model qwen3b-sft`
 `--base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY`
 
 > 注意：`build_model_client()` 会校验 api key 非空，本地服务也必须给一个占位值，
 > 否则报 `missing API key in environment variable ...`。
 
-### 5.2 跑 baseline（未训练的原始 7B）
+### 5.2 跑 baseline（未训练的原始 3B）
 
 先拿没训过的模型跑一轮，作为后续所有对比的基线：
 
 ```bash
-# A/B 实验：拿到 7B 自己的 FCR / TSR
+# 终端 1：只启动原始 3B；baseline 跑完 Ctrl-C 释放 GPU
+vllm serve Qwen/Qwen2.5-Coder-3B-Instruct \
+  --port 8000 --max-model-len 8192
+
+# 终端 2
+export PICO_LOCAL_KEY=dummy-local-key
+
+# A/B 实验：拿到 3B 自己的 FCR / TSR
 python scripts/run_verification_experiment.py \
-  --model-mode openai --model Qwen2.5-Coder-7B-Instruct \
+  --model-mode openai --model Qwen/Qwen2.5-Coder-3B-Instruct \
   --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
   --groups A B --repeats 3 \
   --sleep-between-runs 0 \
-  --workspace-root artifacts/qwen15b-ab-workspaces \
-  --output-json artifacts/qwen15b-ab.json
+  --workspace-root artifacts/qwen3b-base-ab-workspaces \
+  --output-json artifacts/qwen3b-base-ab.json
+
+python scripts/summarize_ab_results.py --input artifacts/qwen3b-base-ab.json
 ```
 
 **`--sleep-between-runs 0` 必须显式传**：非 fake 模式默认每次运行间隔 21s（为了避开
 云端限速），本地模型不需要，不关会白白等很久。
 
+baseline 跑完先看摘要 `[A]` 下的 `reported_completion`。7B 历史预期是 30+/60；3B 可以更低，但若
+**<10/60**，FCR 的分母太小，本轮数字只能作为参考，不能据此下“训练有效/无效”的结论。
+
 ### 5.3 产自己的偏好数据
 
 ```bash
 # Best-of-N：同一任务采 5 个候选，得到天然的 chosen/rejected 候选池
+TRAIN_TASKS="l1_add_boundary l1_parse_flag l1_cli_exit l1_safe_join l2_config_migration l2_ttl_cache l2_retry_budget l2_string_validator l2_json_merge l2_date_range l2_file_batch l3_register_user"
+
 python scripts/run_best_of_n_experiment.py \
-  --model-mode openai --model Qwen2.5-Coder-7B-Instruct \
+  --model-mode openai --model qwen3b-sft \
   --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
   --n 5 --sleep-between-runs 0 \
-  --workspace-root artifacts/qwen15b-bon-workspaces \
-  --output-json artifacts/qwen15b-bon.json
+  --workspace-root artifacts/qwen3b-bon-r1-workspaces \
+  --output-json artifacts/qwen3b-bon-r1.json
 ```
 
 数据量不够就加轮：改 `--workspace-root` 与 `--output-json` 的名字再跑一轮，
@@ -345,9 +367,12 @@ python scripts/run_best_of_n_experiment.py \
 用**实验 B 产出的自己的数据**（不是强模型的）：
 
 ```bash
+TRAIN_TASKS="l1_add_boundary l1_parse_flag l1_cli_exit l1_safe_join l2_config_migration l2_ttl_cache l2_retry_budget l2_string_validator l2_json_merge l2_date_range l2_file_batch l3_register_user"
+
 python scripts/posttrain/build_dpo_pairs.py \
-  --source artifacts/qwen15b-bon.json:artifacts/qwen15b-bon-workspaces \
-  --output data/dpo/pairs_self.jsonl \
+  --source artifacts/qwen3b-bon-r1.json:artifacts/qwen3b-bon-r1-workspaces \
+  --output data/dpo/qwen3b-pairs-self.jsonl \
+  --task-ids $TRAIN_TASKS \
   --max-pairs-per-task 6
 ```
 
@@ -366,12 +391,16 @@ python scripts/posttrain/build_dpo_pairs.py \
 
 ```bash
 python scripts/posttrain/train_dpo_lora.py \
-  --base Qwen/Qwen2.5-Coder-7B-Instruct \
-  --sft-adapter outputs/sft-lora \
-  --data data/dpo/pairs.jsonl \
-  --out  outputs/dpo-lora \
+  --base Qwen/Qwen2.5-Coder-3B-Instruct \
+  --sft-adapter outputs/qwen3b-sft-lora \
+  --data data/dpo/qwen3b-pairs-self.jsonl \
+  --out  outputs/qwen3b-dpo-lora \
   --beta 0.1 --lr 5e-5
 ```
+
+当前 TRL 会把训练开始前的 SFT policy 作为 reference；脚本预计算 reference log-probs，
+避免训练期常驻第二份模型。3B 先用 bf16 普通 LoRA；若 24G 实测 OOM，先把
+`--max-len` 降到 2048，再考虑 4bit。
 
 （标准流程是 SFT→DPO，DPO 的 reference model 用 SFT 后的模型；起点是 instruct
 模型时也可跳过 SFT 直接 DPO，但这里 A 已经跑了，就接着用。）
@@ -418,7 +447,7 @@ trl 的 `GRPOTrainer` 假设是「prompt → 模型生成一段文本 → reward
 
 ```bash
 python scripts/posttrain/train_grpo_rlvr.py \
-  --out outputs/grpo-lora --difficulties L1 L2 L3 --dry-run
+  --out outputs/qwen3b-grpo-lora --difficulties L1 L2 L3 --dry-run
 ```
 
 它用**参考解当 completion 跑一遍 reward**，全部应为 1.0。已验证结果：
@@ -440,18 +469,19 @@ reward 通路正常，可以开始训练。
 
 ```bash
 python scripts/posttrain/train_grpo_rlvr.py \
-  --base Qwen/Qwen2.5-Coder-7B-Instruct \
-  --sft-adapter outputs/sft-lora \
-  --out outputs/grpo-lora \
+  --base Qwen/Qwen2.5-Coder-3B-Instruct \
+  --sft-adapter outputs/qwen3b-sft-lora \
+  --out outputs/qwen3b-grpo-lora \
   --difficulties L1 \
   --num-generations 4 --epochs 3 --temperature 0.9
 ```
 
-首轮建议只用 L1（4 个任务）跑通，再扩到 L2/L3。三个参数要留意：
+首轮建议只用 L1（4 个任务）跑通。扩到 L2/L3 时改用 `--task-ids $TRAIN_TASKS`，不要把
+测试集混入 GRPO。三个参数要留意：
 
 - **`--temperature 0.9`（很重要）**：温度太低会导致 G 个候选几乎相同，
   组内优势全为 0，梯度也全为 0——训练看起来在跑但什么也没学。这是 GRPO 最常见的坑。
-- **`--num-generations`**：越大优势估计越稳但显存与耗时线性上升。单卡 7B (QLoRA) 建议 4。
+- **`--num-generations`**：越大优势估计越稳但显存与耗时线性上升。单卡 3B 首轮用 4。
   `per_device_train_batch_size` 必须能被它整除（脚本已自动对齐）。
 - **`--lr 1e-5`**：GRPO 比 SFT 敏感得多，学习率大了直接崩。
 
@@ -511,8 +541,8 @@ python scripts/posttrain/train_grpo_rlvr.py \
 
 | 步骤 | 成本 | 产出 |
 |---|---|---|
-| 1. 抽强模型轨迹做冷启动 SFT（第 2、4 节） | 半天 | 管线打通，7B 会用工具 |
-| 2. 本地起服务 + 跑 7B baseline（第 5 节） | 几小时 | 它自己的 FCR/TSR 基线 |
+| 1. 原始 3B baseline + 检查 A 组报告完成数（第 5.2 节） | 几小时 | FCR/TSR 基线与可解释性检查 |
+| 2. 抽强模型轨迹做冷启动 SFT（第 2、4 节） | 半天 | 管线打通，3B 会用工具 |
 | 3. 跑 Best-of-N 产自产偏好数据（第 5.3） | 几小时 | 上千条自产轨迹 |
 | 4. 用自产数据做 DPO + 回测（第 6 节） | 半天 | **真正的实验结果** |
 | 5. GRPO / RLVR（第 7 节） | 1 天 | reward 曲线 + 泛化对比 |

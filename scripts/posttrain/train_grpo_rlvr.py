@@ -19,9 +19,9 @@ trl 的 GRPOTrainer 假设「prompt → 模型生成一段文本 → reward_func
 
 用法：
     python scripts/posttrain/train_grpo_rlvr.py \
-        --base Qwen/Qwen2.5-Coder-7B-Instruct \
-        --sft-adapter outputs/sft-lora \
-        --out outputs/grpo-lora \
+        --base Qwen/Qwen2.5-Coder-3B-Instruct \
+        --sft-adapter outputs/qwen3b-sft-lora \
+        --out outputs/qwen3b-grpo-lora \
         --difficulties L1 L2 \
         --num-generations 4 --epochs 3
 
@@ -50,7 +50,7 @@ SYSTEM_PROMPT = (
 
 def build_arg_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-7B-Instruct")
+    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-3B-Instruct")
     parser.add_argument("--sft-adapter", type=Path, default=None, help="以 SFT adapter 为起点（推荐）")
     parser.add_argument("--manifest", type=Path, default=ROOT / "benchmarks/verification_tasks.json")
     parser.add_argument("--out", type=Path, required=True)
@@ -65,7 +65,6 @@ def build_arg_parser():
     parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--num-generations", type=int, default=4, help="GRPO 的 G：每个 prompt 采样几个候选")
     parser.add_argument("--max-completion-len", type=int, default=512)
-    parser.add_argument("--max-prompt-len", type=int, default=1024)
     parser.add_argument("--temperature", type=float, default=0.9, help="采样温度，太低会导致组内无差异")
     parser.add_argument("--lora-r", type=int, default=16)
     parser.add_argument("--lora-alpha", type=int, default=32)
@@ -227,6 +226,7 @@ def main() -> int:
     tokenizer = AutoTokenizer.from_pretrained(args.base, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"
 
     # 以 task_id 为索引，reward 函数靠它反查任务配置
     index = {rec["prompt"]: rec for rec in records}
@@ -287,7 +287,6 @@ def main() -> int:
         gradient_accumulation_steps=args.grad_accum,
         gradient_checkpointing=True,
         max_completion_length=args.max_completion_len,
-        max_prompt_length=args.max_prompt_len,
         temperature=args.temperature,
         logging_steps=1,
         save_strategy="epoch",

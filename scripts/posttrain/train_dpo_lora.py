@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """LoRA DPO：在偏好对上做偏好对齐（不是 RL，是分类损失）。
 
-标准流程：先加载 SFT 后的 adapter 作为 policy 起点，reference model 用同一个 base
-（或 SFT adapter）——本脚本默认用 SFT adapter 作为 policy，base 作为隐式 reference。
+标准流程：先加载 SFT adapter 作为 policy 起点；当前 TRL 在 `ref_model=None` 时使用
+训练开始前的 policy 作 reference。本脚本预计算 reference log-probs 以降低训练期显存。
 
 用法：
     python scripts/posttrain/train_dpo_lora.py \
-        --base Qwen/Qwen2.5-Coder-7B-Instruct \
-        --sft-adapter outputs/sft-lora \
-        --data data/dpo/pairs.jsonl \
-        --out  outputs/dpo-lora \
+        --base Qwen/Qwen2.5-Coder-3B-Instruct \
+        --sft-adapter outputs/qwen3b-sft-lora \
+        --data data/dpo/qwen3b-pairs-self.jsonl \
+        --out  outputs/qwen3b-dpo-lora \
         --beta 0.1 --lr 5e-5
 
 依赖：torch transformers peft trl datasets accelerate
@@ -22,7 +22,7 @@ from pathlib import Path
 
 def build_arg_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-7B-Instruct")
+    parser.add_argument("--base", default="Qwen/Qwen2.5-Coder-3B-Instruct")
     parser.add_argument("--sft-adapter", type=Path, default=None, help="SFT LoRA 目录；不给就直接从 base 起 DPO")
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
@@ -34,7 +34,6 @@ def build_arg_parser():
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--max-len", type=int, default=4096)
-    parser.add_argument("--max-prompt-len", type=int, default=1024)
     parser.add_argument("--load-4bit", action="store_true")
     return parser
 
@@ -65,6 +64,7 @@ def main() -> int:
     tokenizer = AutoTokenizer.from_pretrained(args.base, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"
 
     dataset = Dataset.from_list(
         [{"prompt": r["prompt"], "chosen": r["chosen"], "rejected": r["rejected"]} for r in rows]
@@ -80,7 +80,7 @@ def main() -> int:
             bnb_4bit_quant_type="nf4",
         )
 
-    # policy：base + 可选 SFT adapter
+    # policy：base + 可选 SFT adapter。DPOTrainer 会保存训练前 policy 的 reference。
     policy = AutoModelForCausalLM.from_pretrained(args.base, **model_kwargs)
     if args.sft_adapter is not None:
         policy = PeftModel.from_pretrained(policy, str(args.sft_adapter), is_trainable=True)
@@ -107,7 +107,7 @@ def main() -> int:
         gradient_accumulation_steps=args.grad_accum,
         gradient_checkpointing=True,
         max_length=args.max_len,
-        max_prompt_length=args.max_prompt_len,
+        precompute_ref_log_probs=True,
         logging_steps=5,
         save_strategy="epoch",
         bf16=True,
@@ -118,7 +118,7 @@ def main() -> int:
 
     trainer = DPOTrainer(
         model=policy,
-        ref_model=None,  # peft 时会自动用 base 作 reference
+        ref_model=None,
         args=config,
         train_dataset=dataset,
         processing_class=tokenizer,
