@@ -1,0 +1,404 @@
+# pico 后训练实验指南（SFT → DPO →可选 RLVR）
+
+> 目标：用 pico 自己产出的、被 verifier 标注过的轨迹，做一轮后训练，训完装回 pico
+> 跑同一批 benchmark 比 FCR / TSR。这份指南自包含，可直接拷到有 GPU 的机器执行。
+>
+> 数据来源：`artifacts/` 下已提交的 Best-of-N 与 A/B 实验产物，每个运行目录含
+> `.pico/runs/<run_id>/{trace.jsonl, task_state.json, report.json}`。
+
+---
+
+## 0. 可用数据盘点（2026-08-17 从 origin/main 实测）
+
+| 目录 | trace 数 | 归属 | 实验 |
+|---|---|---|---|
+| `artifacts/best-of-n-workspaces/` | 100 | **Kimi-K3** | Best-of-N |
+| `artifacts/best-of-n-opus-4-8-workspaces/` | 100 | claude-opus-4-8 | Best-of-N |
+| `artifacts/opus-4-8-ab-workspaces/` | 120 | claude-opus-4-8 | A/B（A 组 + B 组） |
+| `artifacts/glm-5.2-recheck-workspaces/` | 72 | GLM-5.2 | A/B 原始 12 任务 |
+| `artifacts/glm-5.2-ab-workspaces/` | 48 | GLM-5.2 | A/B 补跑 8 任务 |
+| **合计** | **440** | | |
+
+### 三个已知限制（务必先读）
+
+1. **GLM 的 Best-of-N 轨迹已丢失**：它与 Kimi 共用 `best-of-n-workspaces/` 目录，
+   Kimi（2026-08-14）覆盖了 GLM（2026-08-11）的运行产物。json 里 GLM 的 `answer`
+   字段仍在，但中间工具轨迹没有了。Best-of-N 侧只有 Kimi + opus 的 200 条可用。
+   → 后续再跑实验时，每个模型必须用独立 `--workspace-root`。
+2. **json 里的 `workspace` 是原机器绝对路径**（`/Users/xiha/pico/pico/artifacts/...`），
+   在别的机器上必然失效。抽取脚本用 `--workspace-root` 重映射到本仓库 `artifacts/`。
+3. **A/B 的 240 条轨迹比 Best-of-N 更值得用**：B 组里含「验证失败 → 读证据 → 修复
+   成功」的恢复轨迹（GLM Recovery 40%、opus 66.7%、Kimi 100%）。这类轨迹教模型
+   「被拒绝后如何依据证据修好」，是 agent 最核心的能力，优先作为 SFT 正样本。
+
+### 数据规模与叙事口径
+
+440 条轨迹、三个模型、20 个分层任务，对 LoRA 微调够用（相当于几百条多轮对话样本），
+但仍属小样本。口径按此说，不夸大：
+
+- 定位是 **闭环打通 + 方法验证**，不是"训出一个更强的模型"。
+- 价值在能力链：**agent 自产数据 → verifier 自动标注 → 训练 → 回原 benchmark 复检**。
+- 结论一律注明 n，不做统计显著性声明（沿用 A/B 实验的既有纪律）。
+- 三模型混训时要在样本里保留模型来源字段，便于后续按来源做消融。
+
+---
+
+## 1. 数据源结构（已从代码与真实产物核实）
+
+### 1.1 Best-of-N 输出 json
+
+三个文件（GLM 那份只能用 `answer`，见上文限制 1）：
+
+| 文件 | 模型 | workspaces 目录 |
+|---|---|---|
+| `artifacts/best-of-n-20tasks.json` | GLM-5.2 | （已被覆盖） |
+| `artifacts/best-of-n-kimi-k3-20tasks.json` | Kimi-K3 | `best-of-n-workspaces/` |
+| `artifacts/best-of-n-opus-4-8-20tasks.json` | claude-opus-4-8 | `best-of-n-opus-4-8-workspaces/` |
+
+顶层结构：
+
+```
+{
+  "schema_version": ...,
+  "experiment": ...,
+  "n": 5,
+  "model": {"mode": "anthropic", "model": "Kimi-K3", "temperature_base": 0.0,
+            "temperature_step": 0.2, "top_p": 1.0},
+  "summary": {...},
+  "results": [ per-task 对象 × 20 ]
+}
+```
+
+每个 task 对象字段：
+
+```
+task_id, difficulty, n, candidates[], best_candidate,
+pass_at_1, pass_at_n, best_of_n_correct,
+num_internal_passed, num_ground_truth_passed
+```
+
+每个 candidate 对象字段（这是训练数据的原子单位）：
+
+```
+candidate_id        采样序号（对应一个温度）
+temperature         该候选的采样温度
+task_id             任务 ID
+workspace           该候选运行后的工作区路径（改完的代码在这）
+answer              模型最终输出文本（Candidate Final）
+internal_passed     verifier（退出码）是否通过  ← 用它做 chosen/rejected 划分
+ground_truth_passed 隐藏 GT 是否通过           ← 用它做质量校验
+stop_reason         停止原因
+tool_steps          工具步数
+verification_attempts
+```
+
+标签语义见下文 1.3。
+
+### 1.2 轨迹：**两个文件合并才能重建对话**（已实测踩坑）
+
+这里有个容易搞错的地方：
+
+- **`.pico/runs/<run_id>/trace.jsonl` 是审计事件流，不是对话消息**。每行一个事件，
+  `event` 字段取值：`run_started` / `prompt_built` / `model_requested` /
+  `model_parsed` / `tool_executed` / `checkpoint_created` / `verification_started` /
+  `verification_passed` / `verification_failed` / `run_finished`。
+- **`.pico/sessions/*.json` 的 `history` 里没有 assistant 的工具调用原文**，
+  只有 `user` → `tool`（结果）→ `tool` → `assistant`（最终答案）。
+
+所以对话序列靠两边拼：
+
+| 需要的东西 | 从哪拿 |
+|---|---|
+| 任务描述 | trace 的 `run_started.user_request` |
+| 模型每一步动作 | trace 的 `tool_executed.name` + `.args`（重建成 `<tool>{...}</tool>`） |
+| 工具返回 | trace 的 `tool_executed.result` |
+| 验证失败证据 | trace 的 `verification_failed.evidence` ← **恢复轨迹的关键** |
+| 最终答案 | trace 的 `run_finished.final_answer`（session 兜底） |
+
+两个抽取脚本已按此实现并用真实数据验证过。
+
+### 1.3 标签语义（决定 chosen/rejected 如何划分）
+
+| internal_passed | ground_truth_passed | 含义 | 训练用途 |
+|---|---|---|---|
+| True | True | 真做对了 | **SFT 正样本 / DPO chosen** |
+| True | False | **假完成**：verifier 被骗过或漏测 | **DPO rejected（最有价值）** |
+| False | False | 明确失败 | DPO rejected |
+| False | True | verifier 误拒（少见） | 单独看，不入训练 |
+
+「internal_passed=True 但 ground_truth_passed=False」这一格就是 FCR 的来源，
+把它当 rejected，正是 DPO 要压制的行为——这是整条叙事的核心。
+
+---
+
+## 2. 抽数据（已在真实数据上跑通）
+
+两个脚本都用 `--source <json>:<workspaces 目录>`，可重复传多个模型。
+路径会自动从原机器绝对路径重映射到你给的目录。
+
+```bash
+# SFT：只收 ground_truth_passed 的轨迹（拒绝采样）
+python scripts/posttrain/build_sft_from_traces.py \
+  --source artifacts/best-of-n-kimi-k3-20tasks.json:artifacts/best-of-n-workspaces \
+  --source artifacts/best-of-n-opus-4-8-20tasks.json:artifacts/best-of-n-opus-4-8-workspaces \
+  --output data/sft/agent_sft.jsonl
+
+# DPO：同任务同模型内配对，假完成样本优先当 rejected
+python scripts/posttrain/build_dpo_pairs.py \
+  --source artifacts/best-of-n-kimi-k3-20tasks.json:artifacts/best-of-n-workspaces \
+  --source artifacts/best-of-n-opus-4-8-20tasks.json:artifacts/best-of-n-opus-4-8-workspaces \
+  --output data/dpo/pairs.jsonl \
+  --max-pairs-per-task 4
+```
+
+**已验证的实际产出**（在 origin/main 的真实 artifacts 上跑的）：
+
+```
+SFT: 130 样本（Kimi-K3 54 + claude-opus-4-8 76）
+DPO: 36 对（Kimi 22 + opus 14），其中 16 对的 rejected 是假完成样本
+     另有 15 对因长度比超阈（1.8）被丢
+```
+
+想要更多数据的两个口子：
+
+- SFT 加 `--include-failed` 也收失败轨迹（不建议直接用于 SFT，但可用于分析）
+- DPO 调大 `--max-pairs-per-task` 或放宽 `--length-ratio-cap`（放宽会引入长度偏置，慎用）
+- 把 A/B 实验的 240 条轨迹也接进来（需少量适配，A/B 产物结构与 Best-of-N 不完全同）
+
+---
+
+## 3. 环境准备（GPU 机器）
+
+```bash
+# Python 3.10+，单卡 24G 起（1.5B LoRA 够用）
+conda create -n pico_posttrain python=3.10 -y
+conda activate pico_posttrain
+
+pip install "torch>=2.1" transformers peft trl datasets accelerate bitsandbytes
+# 可选：用 LLaMA-Factory 替代手写 trl，配置式训练、出错少
+#   git clone https://github.com/hiyouga/LLaMA-Factory && pip install -e LLaMA-Factory
+```
+
+模型选择：起步用 **Qwen2.5-Coder-1.5B-Instruct**。理由：instruct 版已经过官方
+SFT，可直接做 DPO；1.5B 单卡 LoRA 轻松，且训完回 pico 跑 agent 任务推理够快。
+验证管线通了、FCR 有变化，再考虑换 3B / 7B。
+
+---
+
+## 4. 实验 A：冷启动 SFT（用强模型轨迹蒸馏）
+
+**目的**：把管线打通，并让 1.5B 学会 pico 的工具调用格式。
+
+这一步的数据来自 Kimi-K3 与 opus-4-8，所以它本质是 **蒸馏**（强模型 → 弱模型），
+不是 self-improvement。不要拿它讲“降低谎报率”：强模型的失败是“有能力但自信地跳
+结论”，小模型的失败是“能力不足做不完”，两者不是同一个现象。这一步的正确定位是
+“冷启动”：让模型先会用工具。
+
+### 4.1 抽数据
+
+见第 2 节命令。抽取逻辑：
+
+1. 读各模型的 best-of-n json，选 `ground_truth_passed == True` 的候选（真做对的）；
+2. 把 json 里的原机器绝对路径重映射到本地 workspaces 目录；
+3. 从 trace 的 `tool_executed` 事件重建动作序列，`run_finished` 取最终答案；
+4. 只在 assistant turn 上算 loss（训练脚本开 `assistant_only_loss`），
+   别让模型学"预测工具返回值"；
+5. 输出 `data/sft/agent_sft.jsonl`，每条带 `model` / `difficulty` 字段便于后续消融。
+
+### 4.2 训练
+
+```bash
+python scripts/posttrain/train_sft_lora.py \
+  --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --data data/sft/agent_sft.jsonl \
+  --out  outputs/sft-lora \
+  --epochs 3 --lr 2e-4 --lora-r 16
+```
+
+### 4.3 回测（关键，别省）
+
+把训好的 LoRA 合并或挂载后起本地服务（第 5 节有完整配置），重跑 20 任务：
+
+```bash
+python scripts/run_verification_experiment.py \
+  --model-mode openai --model pico-sft-1.5b \
+  --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
+  --groups A B --repeats 3 \
+  --workspace-root artifacts/sft-eval-workspaces \
+  --output-json artifacts/sft-eval.json
+```
+
+比 SFT 前后：一次通过率（pass@1）、FCR、TSR。**这一步产出的数字才是简历能写的。**
+
+---
+
+## 5. 实验 B：自产数据（self-improvement 的必要前置）
+
+**为何必需**：实验 A 的数据来自强模型，用它做 DPO 存在逻辑断裂——rejected 是
+强模型的谎报行为，而要纠正的是 1.5B 自己的行为，两者失败模式不同。所以 DPO 之前
+必须先让 1.5B 自己跑一轮，产出它自己的成功/失败轨迹。
+
+额外好处：本地模型没有 API 费用与限速，能跑出比 36 对大一个量级的数据；而且 1.5B
+的基线 FCR 必然高于那三个模型，基线越差改进空间越大。
+
+### 5.1 把本地模型接进 pico
+
+pico 支持四种 `--model-mode`：`fake` / `ollama` / `openai` / `anthropic`。
+本地模型走 `ollama` 或 OpenAI 兼容服务（vLLM / sglang / LM Studio 等）。
+
+**方式一：ollama**（最简单，但要先把 LoRA 合并并转成 gguf）
+
+```bash
+ollama serve  # 默认 http://127.0.0.1:11434
+# pico 侧：--model-mode ollama --model <你的模型名> --ollama-host http://127.0.0.1:11434
+```
+
+**方式二：vLLM 起 OpenAI 兼容服务**（推荐，LoRA 可直接挂载不用转格式）
+
+```bash
+pip install vllm
+vllm serve Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --enable-lora --lora-modules pico-sft=outputs/sft-lora \
+  --port 8000 --max-model-len 8192
+
+# pico 侧需要一个非空 api key（代码里会校验非空）：
+export PICO_LOCAL_KEY=dummy-local-key
+```
+
+对应的 pico 参数：`--model-mode openai --model pico-sft`
+`--base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY`
+
+> 注意：`build_model_client()` 会校验 api key 非空，本地服务也必须给一个占位值，
+> 否则报 `missing API key in environment variable ...`。
+
+### 5.2 跑 baseline（未训练的原始 1.5B）
+
+先拿没训过的模型跑一轮，作为后续所有对比的基线：
+
+```bash
+# A/B 实验：拿到 1.5B 自己的 FCR / TSR
+python scripts/run_verification_experiment.py \
+  --model-mode openai --model Qwen2.5-Coder-1.5B-Instruct \
+  --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
+  --groups A B --repeats 3 \
+  --sleep-between-runs 0 \
+  --workspace-root artifacts/qwen15b-ab-workspaces \
+  --output-json artifacts/qwen15b-ab.json
+```
+
+**`--sleep-between-runs 0` 必须显式传**：非 fake 模式默认每次运行间隔 21s（为了避开
+云端限速），本地模型不需要，不关会白白等很久。
+
+### 5.3 产自己的偏好数据
+
+```bash
+# Best-of-N：同一任务采 5 个候选，得到天然的 chosen/rejected 候选池
+python scripts/run_best_of_n_experiment.py \
+  --model-mode openai --model Qwen2.5-Coder-1.5B-Instruct \
+  --base-url http://127.0.0.1:8000/v1 --api-key-env PICO_LOCAL_KEY \
+  --n 5 --sleep-between-runs 0 \
+  --workspace-root artifacts/qwen15b-bon-workspaces \
+  --output-json artifacts/qwen15b-bon.json
+```
+
+数据量不够就加轮：改 `--workspace-root` 与 `--output-json` 的名字再跑一轮，
+最后把多个 json 作为多个 `--source` 传给抽取脚本。
+
+> **每轮必须用不同的 `--workspace-root`**。上一次实验里 GLM 和 Kimi 共用目录，
+> 后跑的直接覆盖了前者的轨迹，GLM 的 Best-of-N 轨迹就永久丢了。
+
+---
+
+## 6. 实验 C：DPO（叙事主力）
+
+**目的**：直接压制"假完成"行为。这是整个项目最强的因果故事——
+发现问题（FCR 32.1%）→ 用 verifier 自动标出负样本 → DPO → 看 FCR 是否再降。
+
+### 6.1 造偏好对
+
+用**实验 B 产出的自己的数据**（不是强模型的）：
+
+```bash
+python scripts/posttrain/build_dpo_pairs.py \
+  --source artifacts/qwen15b-bon.json:artifacts/qwen15b-bon-workspaces \
+  --output data/dpo/pairs_self.jsonl \
+  --max-pairs-per-task 6
+```
+
+抽取逻辑：
+
+- 同一个 `task_id` 下，取 `ground_truth_passed=True` 的轨迹当 **chosen**；
+- 取 `ground_truth_passed=False` 的轨迹当 **rejected**，其中优先选
+  `internal_passed=True & ground_truth_passed=False`（假完成样本）；
+- prompt 用任务描述，chosen/rejected 用各自的完整 assistant 输出（或最终 patch）；
+- 同一 prompt 可组多个对（笛卡尔积，但要控数量避免重复主导）。
+
+**必须控长度偏置**：chosen 若普遍比 rejected 长，DPO 会学到"输出越长越好"。
+造对时统计两侧 token 长度分布，必要时截断或按长度配平。
+
+### 6.2 训练
+
+```bash
+python scripts/posttrain/train_dpo_lora.py \
+  --base Qwen/Qwen2.5-Coder-1.5B-Instruct \
+  --sft-adapter outputs/sft-lora \
+  --data data/dpo/pairs.jsonl \
+  --out  outputs/dpo-lora \
+  --beta 0.1 --lr 5e-5
+```
+
+（标准流程是 SFT→DPO，DPO 的 reference model 用 SFT 后的模型；起点是 instruct
+模型时也可跳过 SFT 直接 DPO，但这里 A 已经跑了，就接着用。）
+
+### 6.3 回测
+
+同 4.3，重点看 **FCR 相比 5.2 的 baseline 是否下降**。这才是真正的实验结果。
+
+---
+
+## 7. 实验 D/E（选做，看时间和面试进度）
+
+- **D：PRM 步级信号分析**。已有结论"Best-of-N 瓶颈在筛选器"，PRM 是改进筛选器的
+  标准答案。轻量版：用 trace 给每一步打标（工具调用是否有效/是否偏离目标），
+  统计哪一步失败最能预测最终失败。不需要训练，是分析实验。
+- **E：GRPO / RLVR**。退出码判题器直接当 verifiable reward，用 trl 的
+  `GRPOTrainer`，`reward_funcs` 传判题器。1.5B、单文件任务子集、G=4、短 horizon。
+  agent 场景 rollout 极慢，目标是跑通 + 能讲清瓶颈，不刷指标。时间只够一个就做 C 不做 E。
+
+---
+
+## 8. 附带脚本
+
+脚本在 `scripts/posttrain/`，四个文件：
+
+| 文件 | 作用 |
+|---|---|
+| `build_sft_from_traces.py` | Best-of-N json + trace → SFT jsonl（多模型合并、路径重映射） |
+| `build_dpo_pairs.py` | Best-of-N json + trace → DPO 偏好对 jsonl（假完成优先、控长度偏置） |
+| `train_sft_lora.py` | trl SFTTrainer + LoRA |
+| `train_dpo_lora.py` | trl DPOTrainer + LoRA |
+
+---
+
+## 9. 执行顺序与时间预算
+
+| 步骤 | 成本 | 产出 |
+|---|---|---|
+| 1. 抽强模型轨迹做冷启动 SFT（第 2、4 节） | 半天 | 管线打通，1.5B 会用工具 |
+| 2. 本地起服务 + 跑 1.5B baseline（第 5 节） | 几小时 | 它自己的 FCR/TSR 基线 |
+| 3. 跑 Best-of-N 产自产偏好数据（第 5.3） | 几小时 | 上千条自产轨迹 |
+| 4. 用自产数据做 DPO + 回测（第 6 节） | 半天 | **真正的实验结果** |
+| 5. 可选 PRM 分析 / GRPO | 1-2 天 | — |
+
+投递不必等训练完成：Harness 岗现在就能投（工程版简历）；步骤 4 出数后补算法 bullet
+投算法岗。
+
+---
+
+## 10. 口径纪律（沿用项目既有约定）
+
+- 训练产出前不填任何指标数字，缺数据用【待填】占位。
+- 小样本结论必须注明 n、不暗示统计显著性。
+- 区分清楚：SFT=模仿、DPO=偏好对齐（**不是 RL**）、GRPO/RLVR=真 RL（有 rollout）。
+  面试提及务必用准确术语。
+- FakeModel 的确定性实验只能表述为"验证机制按设计工作"，不得包装成模型能力提升。
